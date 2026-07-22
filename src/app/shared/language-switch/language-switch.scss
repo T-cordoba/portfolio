@@ -1,0 +1,42 @@
+@use 'mixins' as *;
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  @include polymer-well(var(--radius-pill));
+}
+
+.switch__option {
+  @include bare-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 6px var(--space-1);
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-text-muted);
+
+  transition:
+    color var(--duration-hover) var(--ease-standard),
+    opacity var(--duration-hover) var(--ease-standard);
+
+  @include focus-visible-ring(2px);
+
+  &:hover:not(.is-active) {
+    color: var(--color-text-secondary);
+  }
+}
+
+// The active segment is lifted out of the track. Only `color` is transitioned:
+// the raised body appears at once, the way a real key snaps rather than swells.
+.switch__option.is-active {
+  @include polymer-surface(var(--radius-pill));
+  color: var(--color-text-primary);
+}
