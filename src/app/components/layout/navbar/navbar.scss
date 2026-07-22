@@ -193,9 +193,6 @@
   opacity: 0;
 
   @include polymer-well(var(--radius-sm));
-  // Breathing neon rim in the accent colour — replaces the static dot the
-  // active link used to carry in its ::after.
-  animation: indicator-breathe 3.2s var(--ease-standard) infinite;
 
   transition:
     transform var(--duration-indicator) var(--ease-settle),
@@ -209,20 +206,16 @@
   opacity: 1;
 }
 
-@keyframes indicator-breathe {
-  0%,
-  100% {
-    box-shadow:
-      var(--shadow-inset-well),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
-      0 0 5px color-mix(in srgb, var(--color-accent) 16%, transparent);
-  }
-  50% {
-    box-shadow:
-      var(--shadow-inset-well),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 78%, transparent),
-      0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent);
-  }
+// Breathing neon rim, on an overlay so the well beneath keeps its own inset
+// shadow — the shared keyframe carries only the accent layers. Same definition
+// and rhythm as the language switch, so the two pulse in step.
+.menu__indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: accent-rim-breathe var(--duration-breathe) var(--ease-standard) infinite;
 }
 
 // --- GitHub icon button ------------------------------------------------------
@@ -443,7 +436,15 @@
 
   .menu__link.is-active {
     @include polymer-well(var(--radius-sm));
-    animation: indicator-breathe 3.2s var(--ease-standard) infinite;
+  }
+
+  .menu__link.is-active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: accent-rim-breathe var(--duration-breathe) var(--ease-standard) infinite;
   }
 
   .navbar__github {
@@ -460,14 +461,11 @@
     transition: none;
   }
 
-  .menu__indicator,
-  .menu__link.is-active {
+  // Hold the rim at the midpoint of the pulse: the accent cue survives, the
+  // motion does not. The well beneath keeps its own shadow either way.
+  .menu__indicator::after,
+  .menu__link.is-active::after {
     animation: none;
-  }
-
-  .menu__indicator {
-    box-shadow:
-      var(--shadow-inset-well),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
   }
 }

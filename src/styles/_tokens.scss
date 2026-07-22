@@ -135,6 +135,9 @@
   --duration-reveal: 1100ms;
   // Distance the active-link indicator travels; matches the link swap feel.
   --duration-indicator: 420ms;
+  // One rhythm for every breathing accent rim, so the navbar's active link and
+  // the language switch pulse together instead of drifting against each other.
+  --duration-breathe: 3.2s;
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
