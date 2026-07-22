@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ToastService } from './toast.service';
 import { UiIcon } from '../icons/ui-icon';
+import { LocaleService } from '../locale.service';
 
 /**
  * Renders the live toast queue in the bottom-right corner. Mounted once, at the
@@ -19,6 +20,7 @@ export class ToastHost {
   private readonly toastService = inject(ToastService);
 
   protected readonly toasts = this.toastService.toasts;
+  protected readonly copy = inject(LocaleService).copy;
 
   protected dismiss(id: number): void {
     this.toastService.dismiss(id);

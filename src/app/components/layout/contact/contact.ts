@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PERSONAL, SOCIAL_LINKS } from '../../../data/site-content';
 import { SectionTitle } from '../../../shared/section-title/section-title';
 import { Button } from '../../../shared/button/button';
@@ -6,6 +6,7 @@ import { BrandIcon } from '../../../shared/icons/brand-icon';
 import { UiIcon } from '../../../shared/icons/ui-icon';
 import { RevealOnScrollDirective } from '../../../directives/reveal-on-scroll.directive';
 import { ScrollFadeDirective } from '../../../directives/scroll-fade.directive';
+import { LocaleService } from '../../../shared/locale.service';
 import { ToastService } from '../../../shared/toast/toast.service';
 
 /**
@@ -32,6 +33,9 @@ export class Contact {
   protected readonly linkedin = SOCIAL_LINKS.linkedin;
 
   private readonly toasts = inject(ToastService);
+  private readonly locales = inject(LocaleService);
+
+  protected readonly copy = computed(() => this.locales.copy().contact);
 
   protected copyEmail(): void {
     const email = this.personal.email;
@@ -47,19 +51,19 @@ export class Contact {
           if (legacyCopy(email)) {
             this.onCopySuccess();
           } else {
-            this.toasts.show('Could not copy — the address is above.');
+            this.toasts.show(this.copy().copyFailure);
           }
         },
       );
     } else if (legacyCopy(email)) {
       this.onCopySuccess();
     } else {
-      this.toasts.show('Could not copy — the address is above.');
+      this.toasts.show(this.copy().copyFailure);
     }
   }
 
   private onCopySuccess(): void {
-    this.toasts.show('Email copied to clipboard', 'success');
+    this.toasts.show(this.copy().copySuccess, 'success');
   }
 }
 

@@ -2,10 +2,10 @@
   <div class="contact__inner" appRevealOnScroll>
     <app-section-title
       class="contact__heading"
-      kicker="Contact"
+      [kicker]="copy().kicker"
       index="03"
-      title="Let’s build something"
-      subtitle="Open to internships, freelance work and interesting collaborations."
+      [title]="copy().title"
+      [subtitle]="copy().subtitle"
       titleId="contact-title"
     />
 
@@ -18,10 +18,10 @@
         <app-button
           [href]="linkedin.url"
           variant="neutral"
-          [ariaLabel]="'Open LinkedIn profile'"
+          [ariaLabel]="copy().openProfileAria"
         >
           <app-brand-icon [name]="linkedin.icon" />
-          Open Profile
+          {{ copy().openProfile }}
         </app-button>
       </div>
 
@@ -29,16 +29,16 @@
 
       <div class="contact__row">
         <div class="contact__field">
-          <span class="contact__label">Email</span>
+          <span class="contact__label">{{ copy().emailLabel }}</span>
           <span class="contact__value">{{ personal.email }}</span>
         </div>
         <app-button
           variant="accent"
-          [ariaLabel]="'Copy email address to clipboard'"
+          [ariaLabel]="copy().copyEmailAria"
           (action)="copyEmail()"
         >
           <app-ui-icon name="copy" />
-          Copy Email
+          {{ copy().copyEmail }}
         </app-button>
       </div>
     </div>

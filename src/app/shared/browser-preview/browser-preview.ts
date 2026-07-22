@@ -17,4 +17,6 @@ export class BrowserPreview {
   readonly href = input<string>();
   readonly imageSrc = input.required<string>();
   readonly imageAlt = input.required<string>();
+  /** Accessible label for the address bar when `href` makes it a real link. */
+  readonly linkLabel = input<string>();
 }
