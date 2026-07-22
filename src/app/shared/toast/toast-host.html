@@ -1,0 +1,36 @@
+<div class="toast-host" role="status" aria-live="polite">
+  @for (toast of toasts(); track toast.id) {
+    <div
+      class="toast"
+      [class]="'toast--' + toast.variant"
+      [class.is-leaving]="toast.leaving"
+      [style.--toast-timeout.ms]="toast.timeout"
+      (click)="dismiss(toast.id)"
+    >
+      <span class="toast__bevel" aria-hidden="true"></span>
+
+      <span class="toast__icon" aria-hidden="true">
+        <app-ui-icon [name]="toast.variant === 'success' ? 'check' : 'info'" />
+      </span>
+
+      <p class="toast__message">{{ toast.message }}</p>
+
+      <button
+        class="toast__close"
+        type="button"
+        aria-label="Dismiss notification"
+        (click)="dismiss(toast.id)"
+      >
+        <app-ui-icon name="close" />
+      </button>
+
+      <!-- Two identical keyframes alternate so a re-triggered duplicate can
+           restart the bar — CSS cannot replay a running animation in place. -->
+      <span
+        class="toast__progress"
+        [class.toast__progress--alt]="toast.cycle % 2 === 1"
+        aria-hidden="true"
+      ></span>
+    </div>
+  }
+</div>

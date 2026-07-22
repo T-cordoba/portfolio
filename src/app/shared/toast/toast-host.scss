@@ -1,0 +1,187 @@
+@use 'mixins' as *;
+
+// Fixed stack in the bottom-right corner. The container itself never captures
+// pointer events, so it cannot block the page beneath it.
+.toast-host {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: var(--z-overlay);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+
+  pointer-events: none;
+
+  @include below('mobile') {
+    right: var(--space-2);
+    bottom: var(--space-2);
+    left: var(--space-2);
+    align-items: stretch;
+  }
+}
+
+// --- The card ----------------------------------------------------------------
+.toast {
+  --toast-accent: var(--color-accent);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+
+  width: min(360px, 100%);
+  padding: 14px var(--space-2);
+  padding-bottom: 16px; // room for the progress bar along the bottom edge
+
+  @include polymer-surface(var(--radius-md));
+  box-shadow:
+    var(--shadow-deep),
+    var(--bevel-top-strong),
+    var(--bevel-bottom);
+
+  animation: toast-in var(--duration-hover) var(--ease-settle) both;
+}
+
+// The exit must be an *animation*, not a transition: `toast-in` fills forwards,
+// and an animated value always beats a transitioned one, so the declared
+// leaving state was simply never reached. Replacing the animation name here
+// hands control to the exit instead. Its duration matches `EXIT_DURATION` in
+// `toast.service.ts`, which is when the card is dropped from the queue.
+.toast.is-leaving {
+  animation: toast-out 220ms var(--ease-standard) forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px) scale(0.94);
+  }
+}
+
+// Fine specular sheen, matching every other physical surface.
+.toast__bevel {
+  @include specular-sheen;
+  z-index: -1;
+}
+
+// --- Contents ----------------------------------------------------------------
+.toast__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  @include polymer-well(var(--radius-xs));
+
+  font-size: var(--text-base);
+  color: var(--toast-accent);
+}
+
+.toast__message {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.toast__close {
+  @include bare-button;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  transition: color var(--duration-hover) var(--ease-standard);
+
+  @include focus-visible-ring(2px);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+// --- Progress ----------------------------------------------------------------
+// Seated in the bottom bevel of the card; shrinks over the toast's lifetime.
+.toast__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left center;
+
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--toast-accent) 55%, transparent) 0%,
+    var(--toast-accent) 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--toast-accent) 45%, transparent);
+
+  animation: toast-progress var(--toast-timeout, 2500ms) linear forwards;
+}
+
+.toast__progress--alt {
+  animation-name: toast-progress-alt;
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+// Deliberately identical to `toast-progress`: alternating between the two
+// names is what restarts the bar when a duplicate toast is re-triggered.
+@keyframes toast-progress-alt {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+// --- Variants ----------------------------------------------------------------
+.toast--success {
+  --toast-accent: var(--color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.is-leaving {
+    animation: none;
+    transform: none;
+  }
+  .toast.is-leaving {
+    opacity: 0;
+  }
+}
