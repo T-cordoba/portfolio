@@ -1,0 +1,101 @@
+@use 'mixins' as *;
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: var(--space-8);
+
+  padding: var(--space-6);
+  @include polymer-surface(var(--radius-card));
+
+  &::before {
+    @include specular-sheen;
+  }
+}
+
+// Mirrored layout: media on the right, body on the left.
+.project-card--reversed .project-card__media {
+  order: 2;
+}
+
+.project-card__media,
+.project-card__body {
+  position: relative;
+  z-index: 1;
+  min-width: 0; // allow content to shrink inside the grid track
+}
+
+// --- Body --------------------------------------------------------------------
+.project-card__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-accent);
+}
+
+.project-card__title {
+  margin-top: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.project-card__description {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+}
+
+// --- Tags --------------------------------------------------------------------
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.tag {
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-pill);
+  @include polymer-well(var(--radius-pill));
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-text-secondary);
+}
+
+// --- Actions -----------------------------------------------------------------
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE — collapse to a single column, media always on top.
+// -----------------------------------------------------------------------------
+@include below('tablet') {
+  .project-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+  .project-card--reversed .project-card__media {
+    order: 0;
+  }
+}
+
+@include below('mobile') {
+  .project-card__title {
+    font-size: var(--text-lg);
+  }
+}

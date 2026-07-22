@@ -1,0 +1,20 @@
+@use 'mixins' as *;
+
+.projects__inner {
+  @include content-container;
+}
+
+.projects__heading {
+  display: block;
+  margin-bottom: var(--space-8);
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+app-project-card {
+  display: block;
+}

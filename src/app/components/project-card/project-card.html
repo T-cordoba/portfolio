@@ -1,0 +1,44 @@
+<article class="project-card" [class.project-card--reversed]="reversed()">
+  <div class="project-card__media">
+    <app-browser-preview
+      [url]="project().previewUrl"
+      [href]="project().liveDemo?.url"
+      [imageSrc]="project().previewImage"
+      [imageAlt]="'Preview of ' + project().title"
+    />
+  </div>
+
+  <div class="project-card__body">
+    <p class="project-card__index">{{ index() }}</p>
+    <h3 class="project-card__title">{{ project().title }}</h3>
+    <p class="project-card__description">{{ project().description }}</p>
+
+    <ul class="project-card__tags" role="list">
+      @for (tag of project().tags; track tag) {
+        <li class="tag">{{ tag }}</li>
+      }
+    </ul>
+
+    <div class="project-card__actions">
+      <app-button
+        [href]="project().repository.url"
+        variant="neutral"
+        [ariaLabel]="project().repository.label + ' — ' + project().title"
+      >
+        <app-brand-icon name="github" />
+        {{ project().repository.label }}
+      </app-button>
+
+      @if (project().liveDemo; as demo) {
+        <app-button
+          [href]="demo.url"
+          variant="accent"
+          [ariaLabel]="demo.label + ' — ' + project().title"
+        >
+          <app-ui-icon name="arrow-up-right" />
+          {{ demo.label }}
+        </app-button>
+      }
+    </div>
+  </div>
+</article>
