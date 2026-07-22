@@ -22,13 +22,6 @@ export class App {
 
   protected readonly copy = inject(LocaleService).copy;
 
-  /**
-   * The edge fades are removed *before* the page physically bottoms out, so a
-   * vignette never lingers over content that is already fully framed:
-   *  - the top fade leaves on the same boundary that expands the navbar
-   *    (the hero dropping below half the viewport);
-   *  - the bottom fade leaves as soon as the footer comes into view.
-   */
   protected readonly hideTopFade = this.viewportState.heroMostlyVisible;
   protected readonly hideBottomFade = this.viewportState.footerVisible;
 

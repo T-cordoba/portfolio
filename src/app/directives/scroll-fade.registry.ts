@@ -9,15 +9,7 @@ const MIN_OPACITY = 0.15;
 /** How far the element drifts up at full fade, in pixels. */
 const DRIFT = 18;
 
-/**
- * Drives every `ScrollFadeDirective` from a *single* rAF-throttled scroll
- * listener.
- *
- * One listener for all sections rather than one observer each: the fade is a
- * continuous function of scroll position, which `IntersectionObserver` cannot
- * express (a section taller than the viewport never leaves ratio 1). Styles are
- * written straight to the element, so this never schedules change detection.
- */
+/** Drives every `ScrollFadeDirective` from one rAF-throttled scroll listener. */
 @Injectable({ providedIn: 'root' })
 export class ScrollFadeRegistry {
   private readonly elements = new Set<HTMLElement>();
@@ -86,8 +78,7 @@ export class ScrollFadeRegistry {
     const end = viewportHeight * FADE_END;
 
     for (const element of this.elements) {
-      // `bottom` is what matters: the fade tracks how much of the section is
-      // left above the fold, which works for sections of any height.
+      // Tracks `bottom`, so it works for sections of any height.
       const { bottom } = element.getBoundingClientRect();
       const progress = clamp((start - bottom) / (start - end), 0, 1);
 

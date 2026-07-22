@@ -61,17 +61,24 @@ src/
 
 ### Comments
 
-**A comment must say something the code does not.** Write them to explain *why*,
-never *what* — the reader can see the *what*.
+**Comments help a reader locate themselves. They are not documentation.**
 
-Worth writing: a non-obvious constraint, a browser/API gotcha, a rejected
-alternative and the reason, a unit or coordinate space, a value that must stay in
-sync with somewhere else. Most comments in this repo exist because the naive
-version was tried and broke — those stay, and the gotchas below are their index.
+Keep them short — a line, occasionally two. A file or section marker naming what
+a block *is*, a unit or coordinate space, a value that must stay in sync with
+somewhere else. Enough to navigate by, and nothing more.
 
-Do **not** write: doc comments that restate the identifier (`/** Visible label. */`
-over `label: string`), class docs that re-list the template, section banners that
-separate two lines of code, or commented-out code.
+Do **not** write:
+
+- explanations of a bug, or why an earlier attempt failed
+- narration of a new implementation, or the alternatives not taken
+- doc comments restating the identifier (`/** Visible label. */` over `label: string`)
+- class docs that re-list the template
+- banners separating two lines of code, or commented-out code
+
+**Rationale lives in this file, not in the source.** The gotchas below are the
+record of what was tried and broke; that is the one place to write it down, and
+it is why the code itself does not need to. When a fix is subtle enough to be at
+risk of regressing, add it to that list — do not narrate it inline.
 
 If a comment is only needed because the code is unclear, rename the thing instead.
 

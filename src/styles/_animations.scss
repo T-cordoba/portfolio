@@ -1,13 +1,5 @@
-// =============================================================================
-// SHARED ENTRANCE ANIMATIONS
-// Drives the `RevealOnScrollDirective`.
-//
-// The entrance is deliberately longer than a plain fade and resolves along
-// several axes at once — it rises, settles out of a slight scale, and sharpens
-// from a soft blur — so content arrives as a composed movement rather than an
-// abrupt appearance. Blur is the one non-cheap property here; it is confined to
-// the first stretch of a one-shot transition and released once it lands.
-// =============================================================================
+// Shared entrance animations. Drives the `RevealOnScrollDirective`: content
+// rises, settles out of a slight scale and sharpens from a blur.
 
 .reveal {
   opacity: 0;
@@ -25,8 +17,7 @@
   opacity: 1;
   transform: none;
   filter: blur(0);
-  // Nothing left to composite once it has landed.
-  will-change: auto;
+  will-change: auto; // nothing left to composite once it has landed
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,14 +29,8 @@
   }
 }
 
-// Breathing accent rim — marks the live control in a monochrome interface.
-//
-// Global rather than per-component so the navbar's active link and the language
-// switch share one definition. It carries *only* the two accent layers, so it
-// can ride on a pseudo-element overlaying a surface that owns its own shadows;
-// an element whose box-shadow this replaced would lose its bevel entirely.
-// Both stops declare the same two layers in the same order, or the list would
-// snap instead of interpolating.
+// Breathing accent rim, shared by the navbar indicator and the language switch.
+// Carries only the accent layers, so it can ride on an overlay.
 @keyframes accent-rim-breathe {
   0%,
   100% {

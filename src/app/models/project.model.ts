@@ -1,9 +1,6 @@
 export type ProjectId = 'ledger' | 'atlas' | 'signal';
 
-/**
- * The locale-independent half of a project: identity, links and assets. The
- * title and description live in the copy dictionaries, keyed by `id`.
- */
+/** Identity, links and assets. The prose lives in the copy, keyed by `id`. */
 export interface Project {
   readonly id: ProjectId;
   readonly tags: readonly string[];

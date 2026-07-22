@@ -1,18 +1,6 @@
 /**
- * A small, self-contained WebGL renderer that draws a procedural water-caustics
- * field across a full-screen quad. The whole pattern is generated in the
- * fragment shader (iterative domain-warped caustics) — no textures, videos or
- * sprites. The class is framework-agnostic; the Angular component owns its
- * lifecycle.
- *
- * All the "feel" of the animation is exposed through {@link CAUSTICS_CONFIG}
- * below — tweak those numbers to vary speed, density, contrast and colour.
- */
-
-/**
- * Tunable parameters for the caustics look. These are the variables to move to
- * change the animation. (The overall on-screen visibility is separate: it is
- * the `--opacity-caustics` CSS token in `src/styles/_tokens.scss`.)
+ * Every tunable for the caustics field. On-screen visibility is separate: the
+ * `--opacity-caustics` token in `src/styles/_tokens.scss`.
  */
 export const CAUSTICS_CONFIG = {
   /** Drift speed. Higher = faster. ~0.10–0.15 gives the slow 35–45s feel. */
@@ -31,10 +19,7 @@ export const CAUSTICS_CONFIG = {
   tintLow: [0.09, 0.32, 0.52] as const,
   /** Colour at the bright vein peaks (interface accent cyan), RGB 0–1. */
   tintHigh: [0.29, 0.91, 0.89] as const,
-  /**
-   * Pointer light. It multiplies the *veins* only — dim water stays dim, so the
-   * cursor reads as light catching the ripples rather than a glowing blob.
-   */
+  /** Pointer light. Multiplies the veins only, so dim water stays dim. */
   mouseGlow: {
     /** Peak extra brightness at the cursor. 0 disables the effect. */
     strength: 2.2,
@@ -54,11 +39,8 @@ void main() {
 }
 `;
 
-// `precision highp float` matters: mobile GPUs default to mediump, which makes
-// the caustic gradients render blocky (per the reference article). The pattern
-// folds the sampling coordinates back on themselves each iteration to build
-// organic, branching caustic veins. Every "magic number" is a uniform so the
-// look is driven entirely by CAUSTICS_CONFIG.
+// `precision highp float` is required: mobile GPUs default to mediump, which
+// renders the gradients blocky.
 function buildFragmentShader(config: CausticsConfig): string {
   return `
 precision highp float;
@@ -105,9 +87,7 @@ void main() {
   // Sharpen into thin, bright veins.
   float veins = pow(abs(c), u_sharpness);
 
-  // Pointer light: a smooth radial falloff that *multiplies* the veins. Water
-  // with no vein there (veins ≈ 0) stays black, so the cursor lights up the
-  // ripples themselves instead of casting a halo over the background.
+  // Radial falloff multiplying the veins, so it never casts a halo.
   float distanceToMouse = length(uv - u_mouse) / max(u_mouseRadius, 0.001);
   float glow = exp(-distanceToMouse * distanceToMouse);
   veins *= 1.0 + u_mouseStrength * glow;
@@ -129,8 +109,7 @@ export class CausticsRenderer {
   private readonly mouseStrengthLocation: WebGLUniformLocation | null;
   private readonly renderScale = 0.5;
 
-  // Pointer light state. The rendered values chase the targets each frame so
-  // the light trails the cursor instead of snapping to it.
+  // Rendered values chase the targets each frame, so the light trails the cursor.
   private mouseTarget: [number, number] = [-1, -1];
   private mouse: [number, number] = [-1, -1];
   private strengthTarget = 0;
@@ -176,13 +155,7 @@ export class CausticsRenderer {
     this.setStaticUniforms();
   }
 
-  /**
-   * Point the light at a viewport position.
-   *
-   * `x`/`y` are CSS pixels relative to the canvas. They are converted into the
-   * shader's aspect-corrected uv space, which is normalised by *height* on both
-   * axes and has its origin at the bottom-left.
-   */
+  /** `x`/`y` are CSS px; the shader's uv space is height-normalised, origin bottom-left. */
   setPointer(x: number, y: number, cssWidth: number, cssHeight: number): void {
     if (cssHeight <= 0) {
       return;
@@ -190,8 +163,7 @@ export class CausticsRenderer {
     this.mouseTarget = [x / cssHeight, 1 - y / cssHeight];
     this.strengthTarget = this.config.mouseGlow.strength;
 
-    // Avoid an initial sweep across the screen the first time the pointer is
-    // seen: start the light where the cursor already is.
+    // Start where the cursor already is, so there is no initial sweep.
     if (this.mouse[0] < 0) {
       this.mouse = [...this.mouseTarget];
     }
@@ -227,7 +199,7 @@ export class CausticsRenderer {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  /** Move the light a fraction of the way towards the cursor, once per frame. */
+  /** Moves the light a fraction of the way towards the cursor, once per frame. */
   private easePointer(): void {
     const { ease } = this.config.mouseGlow;
     this.mouse = [
@@ -242,7 +214,7 @@ export class CausticsRenderer {
     loseContext?.loseContext();
   }
 
-  /** Upload the constant look parameters once (they never change per frame). */
+  /** The look parameters, uploaded once; they never change per frame. */
   private setStaticUniforms(): void {
     const gl = this.gl;
     const { config, program } = this;

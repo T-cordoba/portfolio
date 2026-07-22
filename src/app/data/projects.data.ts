@@ -1,11 +1,6 @@
 import { Project } from '../models/project.model';
 
-/**
- * Showcased projects, rendered as alternating full-width cards.
- *
- * Only the locale-independent half lives here; each project's title and
- * description come from `data/i18n`, keyed by `id`.
- */
+/** The locale-independent half; titles and descriptions come from `i18n`, keyed by `id`. */
 export const PROJECTS: readonly Project[] = [
   {
     id: 'ledger',

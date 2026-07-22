@@ -18,7 +18,7 @@ export class Projects {
 
   protected readonly copy = computed(() => this.locales.copy().projects);
 
-  // The invariant record joined with the active locale's title/description.
+  // The invariant records joined with the active locale's prose.
   protected readonly projects = computed(() => {
     const items = this.copy().items;
     return PROJECTS.map((project) => ({ ...project, ...items[project.id] }));

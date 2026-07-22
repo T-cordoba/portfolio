@@ -1,13 +1,8 @@
-// =============================================================================
-// DESIGN TOKENS
-// Single source of truth for every visual value in the interface.
-// Exposed as CSS custom properties so components never hardcode raw values.
-// =============================================================================
+// Design tokens — the single source of truth for every visual value.
+// Components resolve through these and never hardcode raw values.
 
 :root {
-  // ---------------------------------------------------------------------------
-  // COLOR — surfaces (dark polymer material stack, ambient -> raised)
-  // ---------------------------------------------------------------------------
+  // --- COLOR — surfaces (dark polymer material stack, ambient -> raised) ----
   --color-background: #12191c;
   --color-surface: #1c282d;
   --color-surface-elevated: #25353c;
@@ -27,17 +22,14 @@
   --color-danger: #d95362;
   --color-success: #64d3b6;
 
-  // Derived light/dark values used for bevels and highlights on the polymer.
-  // Kept as tokens so the "material" reads consistently across components.
+  // Bevels and highlights on the polymer.
   --edge-highlight: rgba(255, 255, 255, 0.14);
   --edge-highlight-strong: rgba(255, 255, 255, 0.22);
   --edge-shadow: rgba(0, 0, 0, 0.55);
   --edge-shadow-strong: rgba(0, 0, 0, 0.72);
   --hairline: rgba(255, 255, 255, 0.06);
 
-  // ---------------------------------------------------------------------------
-  // SPACING — strict 8px system
-  // ---------------------------------------------------------------------------
+  // --- SPACING — strict 8px system ---------------------------------------
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -52,16 +44,12 @@
   --section-spacing: var(--space-15);
   --content-max-width: 1400px;
   --content-gutter: var(--space-4);
-  // The navbar bar aligns with the *content box* of a section (i.e. the
-  // container minus its gutters), so it never appears wider than the projects.
+  // The content container minus its gutters.
   --nav-max-width: calc(var(--content-max-width) - 2 * var(--content-gutter));
-  // Vertical room the fixed navbar occupies, plus breathing space: how far down
-  // an anchored section's heading comes to rest. 16px offset + 62px bar + 26px.
+  // Where an anchored section's heading rests: 16px offset + 62px bar + 26px.
   --nav-clearance: 104px;
 
-  // ---------------------------------------------------------------------------
-  // RADIUS
-  // ---------------------------------------------------------------------------
+  // --- RADIUS ------------------------------------------------------------
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -69,9 +57,7 @@
   --radius-card: 32px;
   --radius-pill: 999px;
 
-  // ---------------------------------------------------------------------------
-  // SHADOWS — layered, physically-motivated. Never a single soft blur.
-  // ---------------------------------------------------------------------------
+  // --- SHADOWS — layered, physically-motivated. Never a single soft blur. ----
   // Ambient shadow cast by a raised surface onto the page.
   --shadow-soft:
     0 1px 2px rgba(0, 0, 0, 0.4),
@@ -92,9 +78,7 @@
   --bevel-top-strong: inset 0 1px 0 var(--edge-highlight-strong);
   --bevel-bottom: inset 0 -1px 0 var(--edge-shadow);
 
-  // ---------------------------------------------------------------------------
-  // TYPOGRAPHY
-  // ---------------------------------------------------------------------------
+  // --- TYPOGRAPHY --------------------------------------------------------
   --font-sans: 'Geist Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 
@@ -123,39 +107,29 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  // ---------------------------------------------------------------------------
-  // MOTION
-  // ---------------------------------------------------------------------------
+  // --- MOTION ------------------------------------------------------------
   --duration-pressed: 120ms;
   --duration-hover: 200ms;
   --duration-section: 500ms;
   --duration-entrance: 900ms;
-  // Scroll-triggered reveals: long enough to read as a deliberate, composed
-  // entrance rather than a fade-in.
   --duration-reveal: 1100ms;
-  // Distance the active-link indicator travels; matches the link swap feel.
   --duration-indicator: 420ms;
-  // One rhythm for every breathing accent rim, so the navbar's active link and
-  // the language switch pulse together instead of drifting against each other.
+  // One rhythm for every breathing accent rim, so they pulse together.
   --duration-breathe: 3.2s;
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-press: cubic-bezier(0.34, 1.2, 0.64, 1);
-  // Slight overshoot, for elements that should feel like they *settle*.
+  // Slight overshoot, for elements that should feel like they settle.
   --ease-settle: cubic-bezier(0.22, 1.16, 0.36, 1);
 
-  // ---------------------------------------------------------------------------
-  // Z-INDEX
-  // ---------------------------------------------------------------------------
+  // --- Z-INDEX -----------------------------------------------------------
   --z-background: 0;
   --z-content: 1;
   --z-navbar: 100;
   --z-overlay: 200;
 
-  // ---------------------------------------------------------------------------
-  // OPACITY
-  // ---------------------------------------------------------------------------
+  // --- OPACITY -----------------------------------------------------------
   --opacity-caustics: 0.12; // animated caustic veins — subtle but perceptible
   --opacity-disabled: 0.4;
   --opacity-grain: 0.05;

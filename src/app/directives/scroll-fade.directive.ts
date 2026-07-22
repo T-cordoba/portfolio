@@ -1,13 +1,7 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 import { ScrollFadeRegistry } from './scroll-fade.registry';
 
-/**
- * Fades the host out as it scrolls off the top of the viewport, so a section
- * that has been read recedes instead of hard-cutting at the edge.
- *
- * Entrances are handled by `RevealOnScrollDirective`; this only governs the
- * exit. Both effects stay on `opacity`/`transform`.
- */
+/** Fades the host out as it scrolls off the top. Entrances live in `RevealOnScrollDirective`. */
 @Directive({
   selector: '[appScrollFade]',
 })

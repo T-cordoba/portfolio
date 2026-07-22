@@ -4,15 +4,7 @@
   display: inline-flex;
 }
 
-// -----------------------------------------------------------------------------
-// The button is assembled from three stacked layers:
-//   .button         — the socket/base: ambient shadow, rim, bottom bevel
-//   .button__face   — the convex glossy cap (vertical light-to-dark body)
-//   .button__bevel  — the moving specular reflection near the top edge
-//   .button__content— the label + icon, always on top
-// Per-variant colour is injected through the `--btn-*` custom properties so the
-// structural rules below stay identical across every variant.
-// -----------------------------------------------------------------------------
+// --- The button is assembled from three stacked layers: --------------------
 .button {
   --btn-top: var(--color-surface-elevated);
   --btn-bottom: var(--color-surface);
@@ -44,11 +36,8 @@
   border: 0;
 
   background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
-  // Every state below declares the SAME five layers, in the same order and of
-  // the same type (3 outer, then 2 inset). A `box-shadow` list only interpolates
-  // when the lists match layer for layer — mismatched lengths snap instantly,
-  // which is why hover used to change with no animation at all. The third outer
-  // layer rests at zero size and transparent, then grows on hover.
+  // Every state declares the SAME five layers (3 outer, then 2 inset); the list
+  // only interpolates when they match. The third rests transparent and grows.
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.4),
     0 8px 24px rgba(0, 0, 0, 0.35),
@@ -110,9 +99,7 @@
   // 1em). Custom properties inherit through projection, so the icon components
   // read their size and optical offset from these instead.
   --icon-size: 1.2em;
-  // Centring an icon on the text's line box leaves it sitting a fraction below
-  // the cap-height band the label actually reads on — measurably, and always
-  // downwards. Lift it back onto the caps.
+  // The line box sits below the cap-height band; lift the icon back onto it.
   --icon-optical-shift: -0.03em;
 }
 
@@ -156,17 +143,13 @@
   );
 }
 
-// -----------------------------------------------------------------------------
-// SIZES
-// -----------------------------------------------------------------------------
+// --- SIZES -----------------------------------------------------------------
 .button--lg {
   padding: 18px var(--space-4);
   font-size: var(--text-md);
 }
 
-// -----------------------------------------------------------------------------
-// VARIANTS
-// -----------------------------------------------------------------------------
+// --- VARIANTS --------------------------------------------------------------
 .button--accent {
   --btn-top: var(--color-accent-hover);
   --btn-bottom: var(--color-accent-pressed);
@@ -191,9 +174,7 @@
   --btn-sheen: 0.45;
 }
 
-// -----------------------------------------------------------------------------
-// DISABLED
-// -----------------------------------------------------------------------------
+// --- DISABLED --------------------------------------------------------------
 .button:disabled,
 .button[aria-disabled='true'] {
   cursor: not-allowed;

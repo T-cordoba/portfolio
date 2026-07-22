@@ -4,14 +4,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 export type ButtonVariant = 'neutral' | 'accent' | 'success' | 'danger';
 export type ButtonSize = 'md' | 'lg';
 
-/**
- * A physical, skeuomorphic button — convex polymer body with a top highlight,
- * bottom bevel, layered ambient shadow and a tactile pressed state.
- *
- * Renders a native `<a>` when `href` is provided (navigation / external links)
- * and a native `<button>` otherwise (in which case it emits `action`). Content
- * is projected, so callers compose an optional icon and a label inside it.
- */
+/** Renders a native `<a>` when `href` is set, a `<button>` otherwise. */
 @Component({
   selector: 'app-button',
   changeDetection: ChangeDetectionStrategy.OnPush,

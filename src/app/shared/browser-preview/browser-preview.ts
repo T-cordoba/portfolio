@@ -1,10 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/**
- * A premium desktop-browser mockup: a polymer monitor bezel wrapping a chrome
- * bar (window controls + address pill) and a recessed screen showing a preview
- * image. Designed to feel like a physical display, not a floating screenshot.
- */
+/** A desktop-browser mockup: polymer bezel, chrome bar and a recessed screen. */
 @Component({
   selector: 'app-browser-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,

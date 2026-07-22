@@ -7,11 +7,7 @@ import {
   input,
 } from '@angular/core';
 
-/**
- * Adds a `is-revealed` class the first time the host scrolls into view, driving
- * a subtle CSS entrance transition. Honours `prefers-reduced-motion` by
- * revealing immediately with no animation. Optional stagger via `revealDelay`.
- */
+/** Adds `is-revealed` the first time the host scrolls into view. */
 @Directive({
   selector: '[appRevealOnScroll]',
   host: {
@@ -20,10 +16,7 @@ import {
   },
 })
 export class RevealOnScrollDirective {
-  /**
-   * Per-element delay (ms) to stagger grouped reveals. Accepts the bare
-   * attribute (`appRevealOnScroll`) as a zero delay.
-   */
+  /** Stagger delay in ms; the bare attribute means zero. */
   readonly revealDelay = input(0, {
     alias: 'appRevealOnScroll',
     transform: (value: number | string): number => {

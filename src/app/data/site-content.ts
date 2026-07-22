@@ -1,12 +1,7 @@
 import { SectionId } from '../models/section.model';
 import { SocialLink } from '../models/social-link.model';
 
-/**
- * Locale-independent identity, contact and navigation data.
- *
- * Anything with words in it — the role, taglines, bio, section titles, button
- * labels — lives in `data/i18n/` instead, so nothing is duplicated per language.
- */
+// Locale-independent identity and navigation. Anything with words lives in `i18n/`.
 
 export const PERSONAL = {
   name: 'Tomás Córdoba Urquijo',
@@ -14,15 +9,12 @@ export const PERSONAL = {
   username: 'T-cordoba',
 } as const;
 
-/**
- * Résumé download. `url` is intentionally empty until the file exists — the
- * hero renders the button as a placeholder and explains that in a toast.
- */
+/** `url` is intentionally empty until a CV exists; the hero explains that in a toast. */
 export const RESUME = {
   url: '',
 } as const;
 
-/** Network names are proper nouns, so the labels are the same in every locale. */
+/** Network names are proper nouns, so the labels are locale-independent. */
 export const SOCIAL_LINKS = {
   github: {
     label: 'GitHub',

@@ -3,15 +3,9 @@ import { SectionId } from '../../models/section.model';
 import { TechGroupId } from '../../models/tech-stack.model';
 
 /**
- * Every translatable string on the site.
- *
- * Each locale file declares `satisfies SiteCopy`, so a key added here — or a
- * section, project or tech group added to the unions above — fails to compile
- * until *every* language supplies it. Missing translations cannot ship silently.
- *
- * Strings that interpolate a value are functions rather than templates with
- * placeholders: word order and prepositions differ between languages, and a
- * function lets each locale phrase the whole sentence on its own terms.
+ * Every translatable string. Each locale file is annotated with this type, so a
+ * key added here fails to compile until every language supplies it. Interpolated
+ * strings are functions, so each locale controls its own word order.
  */
 export interface SiteCopy {
   /** Endonym shown on the language switch (always in its own language). */
@@ -36,7 +30,7 @@ export interface SiteCopy {
   };
 
   readonly hero: {
-    /** Cycled by the typing animation; the first is shown under reduced motion. */
+    /** Cycled by the typing animation; the first shows under reduced motion. */
     readonly taglines: readonly string[];
     readonly resumeLabel: string;
     readonly resumePending: string;

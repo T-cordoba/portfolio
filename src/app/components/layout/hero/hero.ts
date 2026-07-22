@@ -18,9 +18,9 @@ import { ToastService } from '../../../shared/toast/toast.service';
 /** Typing cadence, in milliseconds. */
 const TYPE_STEP = 52;
 const DELETE_STEP = 26;
-/** How long a finished phrase stays on screen before it is erased. */
+/** How long a finished phrase holds before it is erased. */
 const HOLD = 1900;
-/** Beat between erasing a phrase and typing the next one. */
+/** Beat between erasing a phrase and typing the next. */
 const GAP = 420;
 
 @Component({
@@ -42,7 +42,7 @@ export class Hero {
   protected readonly typed = signal('');
   /** True only while characters are being added — pauses the caret blink. */
   protected readonly isTyping = signal(false);
-  /** The longest phrase, rendered invisibly to reserve the tagline's height. */
+  /** Rendered invisibly in flow, to reserve the tagline's box. */
   protected readonly longestTagline = computed(() =>
     this.taglines().reduce((longest, phrase) =>
       phrase.length > longest.length ? phrase : longest,
@@ -57,8 +57,7 @@ export class Hero {
   private started = false;
 
   constructor() {
-    // Switching language replaces the phrases mid-cycle, so the loop restarts
-    // from the top rather than erasing a sentence that is no longer on screen.
+    // Restart the loop when the language replaces the phrases.
     effect(() => {
       const taglines = this.taglines();
       this.phraseIndex = 0;
@@ -77,7 +76,7 @@ export class Hero {
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.started = true;
 
-      // Under reduced motion the first (strongest) phrase simply stays put.
+      // Under reduced motion the first phrase simply stays put.
       if (this.reducedMotion) {
         return;
       }
@@ -96,14 +95,12 @@ export class Hero {
     });
   }
 
-  /** The CV is not published yet; explain that instead of a dead download. */
+  /** The CV is not published yet; explain rather than offer a dead download. */
   protected downloadResume(): void {
     this.toasts.show(this.copy().hero.resumePending);
   }
 
-  // --- Typing loop -----------------------------------------------------------
-  // A timeout chain rather than an interval: each phase has its own cadence,
-  // and a single pending timer is trivial to cancel on destroy.
+  // --- Typing loop: a timeout chain, since each phase has its own cadence ----
 
   private type(): void {
     const phrase = this.taglines()[this.phraseIndex];

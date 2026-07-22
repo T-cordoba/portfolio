@@ -1,8 +1,5 @@
-// =============================================================================
-// GLOBAL STYLESHEET ENTRY
-// Design tokens + reset + base page material. Fonts are registered through
-// angular.json `styles` (self-hosted via Fontsource) for optimal loading.
-// =============================================================================
+// Global entry: tokens, reset and the base page material.
+// Fonts are registered in angular.json `styles` (self-hosted via Fontsource).
 
 @use 'styles/tokens';
 @use 'styles/reset';
@@ -16,22 +13,13 @@ body {
   color: var(--color-text-primary);
   letter-spacing: var(--tracking-normal);
 
-  // The page itself is a slab of dark polymer: a soft top-lit vertical gradient
-  // over the base color, plus an almost-invisible plastic grain.
   background-color: var(--color-background);
-  // `clip` prevents horizontal overflow without turning <body> into a scroll
-  // container — which `overflow-x: hidden` would, breaking the sticky navbar.
+  // `clip`, not `hidden`: `hidden` makes <body> a scroll container.
   overflow-x: clip;
 }
 
-// The soft top-lit gradient over the base colour.
-//
-// It lives on a fixed pseudo-element sized to the *large* viewport rather than
-// on `body` with `background-attachment: fixed`. A fixed background is painted
-// against the current viewport, so on mobile it was resized every time the
-// browser bars retracted — the content stopped jumping once the hero moved to
-// `svh`, but the backdrop still did. `lvh` is the bars-hidden height: the
-// largest it ever needs to be, and therefore never re-laid-out while scrolling.
+// The soft top-lit gradient. On a pseudo-element pinned to `lvh` rather than a
+// fixed background, which mobile browser bars would resize mid-scroll.
 body::before {
   content: '';
   position: fixed;
@@ -49,9 +37,7 @@ body::before {
   );
 }
 
-// Subtle fixed plastic grain across the whole surface. Non-interactive, sits
-// beneath content but above the base color and the caustics canvas. Anchored to
-// the same stable height, for the same reason.
+// Plastic grain, above the base colour and the caustics. Same stable height.
 body::after {
   content: '';
   position: fixed;
@@ -71,8 +57,7 @@ body::after {
   color: var(--color-background);
 }
 
-// Respect users who prefer reduced motion globally as a safety net; individual
-// components still gate their own animation logic on the same preference.
+// Global safety net; components still gate their own animation logic too.
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

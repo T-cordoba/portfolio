@@ -2,12 +2,8 @@
 
 .hero {
   position: relative;
-  // `svh` is the viewport with the mobile browser bars *shown* — the smallest
-  // it ever gets, and crucially a value that does not change while scrolling.
-  // `dvh` tracked the bars live, so every time the URL bar hid or reappeared
-  // the hero resized, shoving the rest of the page and reading as a scroll
-  // jump. `svh` never clips the hero either; it just leaves a little slack
-  // underneath once the bars retract. `vh` is the fallback for older engines.
+  // `svh`, not `dvh`: `dvh` tracks the mobile bars live and resizes mid-scroll.
+  // `vh` is the fallback for older engines.
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -62,10 +58,9 @@
   }
 }
 
-// --- Tagline (typed) ---------------------------------------------------------
-// The longest phrase is rendered invisibly, in flow, to reserve the box; the
-// live text is overlaid on top of it. Typing therefore never reflows the page
-// and the copy's centre line stays perfectly still.
+// --- Tagline (typed) --------------------------------------------------------
+// The longest phrase is rendered invisibly in flow to reserve the box; the live
+// text is overlaid on it, so typing never reflows the copy.
 .hero__tagline {
   position: relative;
   margin-top: var(--space-2);
@@ -87,10 +82,7 @@
   justify-content: center;
 }
 
-// A single flex item holding the whole phrase: the text wraps normally inside
-// it and the caret, being inline, rides along to wherever the last character
-// ended up. (As a sibling flex item the caret sat beside the *block*, so it
-// stayed on the first line's centre as soon as the phrase wrapped.)
+// One flex item, so the inline caret rides with the last character as text wraps.
 .hero__tagline-text {
   display: block;
   text-align: center;
@@ -175,12 +167,7 @@
     font-size: 0.625rem;
   }
 
-  // The hint is an affordance, not content, so it yields whenever the hero is
-  // too short to hold it clear of the buttons. Both limits are measured, not
-  // guessed: at these sizes the action row reaches into the hint's band.
-  //  - short windows of any width (landscape phones, squat desktop windows);
-  //  - small phones, where the social buttons wrap onto two rows and the
-  //    hero already overflows — the cut-off content is its own affordance.
+  // An affordance, not content: it yields once the action row reaches its band.
   @media (max-height: 620px) {
     display: none;
   }
@@ -214,10 +201,7 @@
   }
 }
 
-// -----------------------------------------------------------------------------
-// ENTRANCE — a staggered rise that also resolves out of a slight blur and
-// scale, so the page assembles itself instead of simply fading in.
-// -----------------------------------------------------------------------------
+// --- ENTRANCE — a staggered rise that also resolves out of a slight blur and ----
 .anim {
   opacity: 0;
   animation: hero-rise var(--duration-entrance) var(--ease-settle) both;

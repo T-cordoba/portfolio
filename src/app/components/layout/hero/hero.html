@@ -1,10 +1,7 @@
 <section id="home" class="hero" aria-labelledby="hero-name">
   <div class="hero__inner">
-    <!-- Row 1. Sits directly above the copy, but is not part of what gets
-         optically centred — the text block is. -->
+    <!-- Row 1. Above the copy, but not part of what is optically centred. -->
     <div class="hero__lead">
-      <!-- Until a CV is published `RESUME.url` is empty and the button explains
-           itself in a toast; filling the URL in makes it a real download. -->
       @if (resume.url) {
         <app-button
           class="hero__cv anim"
@@ -37,8 +34,7 @@
       <p class="hero__tagline anim">
         <!-- Reserves the box of the longest phrase so typing never reflows. -->
         <span class="hero__tagline-ghost" aria-hidden="true">{{ longestTagline() }}</span>
-        <!-- The caret lives *inside* the text flow, so it follows the last
-             character onto a second line instead of floating beside the block. -->
+        <!-- The caret sits inside the text flow, so it follows the last character. -->
         <span class="hero__tagline-live" aria-hidden="true">
           <span class="hero__tagline-text"
             >{{ typed() }}<span class="hero__caret" [class.is-idle]="!isTyping()"></span

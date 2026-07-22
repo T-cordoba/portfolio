@@ -9,11 +9,7 @@ import { ScrollFadeDirective } from '../../../directives/scroll-fade.directive';
 import { LocaleService } from '../../../shared/locale.service';
 import { ToastService } from '../../../shared/toast/toast.service';
 
-/**
- * Contact section. The email is copied to the clipboard through a physical
- * button (rather than a mailto link); the confirmation is a toast, which is
- * announced to assistive technology by the toast host's live region.
- */
+/** Contact section; the email is copied to the clipboard rather than mailto'd. */
 @Component({
   selector: 'app-contact',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,10 +36,7 @@ export class Contact {
   protected copyEmail(): void {
     const email = this.personal.email;
 
-    // Prefer the async Clipboard API; fall back to the legacy path when it is
-    // unavailable or rejects. The legacy path must run inside the click's
-    // user-gesture context, so it is invoked synchronously when the modern API
-    // is not present.
+    // The legacy path must stay inside the click's user-gesture context.
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(email).then(
         () => this.onCopySuccess(),

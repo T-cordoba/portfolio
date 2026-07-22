@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/**
- * Section heading with a monospaced accent "kicker" above the title.
- * Used consistently at the top of every content section.
- */
+/** Section heading with a monospaced accent kicker above the title. */
 @Component({
   selector: 'app-section-title',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,22 +1,12 @@
-// =============================================================================
-// LAYOUT PRIMITIVES — shared structural rules for page sections.
-// =============================================================================
+// Layout primitives — shared structural rules for page sections.
 
 .section {
-  // A single, consistent vertical rhythm between sections. Held in a custom
-  // property because the scroll anchor below has to subtract the same value.
+  // A custom property because the scroll anchor below subtracts the same value.
   --section-pad-top: var(--section-spacing);
 
   padding-block-start: var(--section-pad-top);
 
-  // Where a section anchor should come to rest.
-  //
-  // Scrolling aligns the section's *border box*, whose top edge sits a whole
-  // rhythm above the heading — so landing it under the navbar left the title
-  // pushed far down the screen. Subtracting the rhythm makes the browser
-  // overshoot by exactly that much, which puts the *heading* just below the
-  // bar instead. The result is a resting place that follows the heading, not
-  // the box, at every breakpoint.
+  // Subtracting the rhythm lands the *heading* under the bar, not the box.
   scroll-margin-top: calc(var(--nav-clearance) - var(--section-pad-top));
 }
 

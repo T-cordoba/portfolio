@@ -9,14 +9,7 @@ import {
 } from '@angular/core';
 import { CausticsRenderer } from './caustics-renderer';
 
-/**
- * Full-viewport procedural caustics background. Sits behind all content at a
- * very low opacity (composited with `screen` blending) so it reads as faint
- * reflected light drifting across the dark polymer, never as decoration.
- *
- * The animation is deliberately imperceptible: reduced resolution, ~30fps, and
- * fully disabled for users who prefer reduced motion or lack WebGL.
- */
+/** Full-viewport procedural caustics, behind all content at a very low opacity. */
 @Component({
   selector: 'app-caustics-background',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,7 +43,7 @@ export class CausticsBackground {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Cached so the pointer handler never has to measure (and force layout).
+    // Cached, so the pointer handler never forces layout.
     let cssWidth = 0;
     let cssHeight = 0;
 
@@ -65,7 +58,7 @@ export class CausticsBackground {
 
     const resizeObserver = new ResizeObserver(() => {
       applySize();
-      // Re-render immediately so a resize never leaves a stale/blank frame.
+      // Re-render, so a resize never leaves a blank frame.
       if (prefersReducedMotion.matches) {
         this.renderer?.render(0);
       }
@@ -92,8 +85,7 @@ export class CausticsBackground {
     document.addEventListener('visibilitychange', onVisibilityChange);
     prefersReducedMotion.addEventListener('change', onMotionPreferenceChange);
 
-    // Pointer light. Mouse-driven only: on touch there is no hover position to
-    // follow, and the light would just flash wherever the user last tapped.
+    // Mouse only: on touch there is no hover position to follow.
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     const onPointerMove = (event: PointerEvent) =>
       this.renderer?.setPointer(event.clientX, event.clientY, cssWidth, cssHeight);
@@ -104,7 +96,6 @@ export class CausticsBackground {
       document.addEventListener('pointerleave', onPointerLeave);
     }
 
-    // Kick off in the correct mode.
     onMotionPreferenceChange();
 
     this.destroyRef.onDestroy(() => {

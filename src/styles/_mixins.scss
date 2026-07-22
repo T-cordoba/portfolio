@@ -1,12 +1,6 @@
-// =============================================================================
-// MIXINS
-// Reusable material recipes and responsive helpers. Every mixin composes only
-// design tokens — no raw values leak in here.
-// =============================================================================
+// --- MIXINS ----------------------------------------------------------------
 
-// ---------------------------------------------------------------------------
-// BREAKPOINTS (desktop-first: `max-width` queries step down)
-// ---------------------------------------------------------------------------
+// --- BREAKPOINTS (desktop-first: `max-width` queries step down) ------------
 $breakpoints: (
   'laptop': 1200px,
   'tablet': 900px,
@@ -25,11 +19,7 @@ $breakpoints: (
   }
 }
 
-// ---------------------------------------------------------------------------
-// MATERIAL: raised polymer surface
-// A convex panel of premium matte polymer — top highlight, bottom bevel,
-// layered ambient shadow, and a soft top-lit gradient body.
-// ---------------------------------------------------------------------------
+// --- MATERIAL: raised polymer surface --------------------------------------
 @mixin polymer-surface($radius: var(--radius-card)) {
   position: relative;
   border-radius: $radius;
@@ -70,15 +60,9 @@ $breakpoints: (
     );
 }
 
-// ---------------------------------------------------------------------------
-// MATERIAL: tactile hover + press for small physical controls.
-//
-// Gives icon buttons the same behaviour as the `Button` component: they lift on
-// hover and sink into their socket when pressed. Every state declares the same
-// four shadow layers, in the same order — a `box-shadow` list only interpolates
-// when the lists match layer for layer, otherwise the change snaps with no
-// animation at all.
-// ---------------------------------------------------------------------------
+// --- MATERIAL: tactile hover + press, matching the `Button` component -------
+// Every state declares the same four layers; a `box-shadow` list only
+// interpolates when the lists match layer for layer.
 @mixin physical-press {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.4),
@@ -122,9 +106,7 @@ $breakpoints: (
   }
 }
 
-// ---------------------------------------------------------------------------
-// FOCUS: consistent, visible, accessible focus ring on the accent color.
-// ---------------------------------------------------------------------------
+// --- FOCUS: consistent, visible, accessible focus ring on the accent color. ----
 @mixin focus-ring($offset: 3px) {
   outline: 2px solid var(--color-accent);
   outline-offset: $offset;
@@ -136,9 +118,7 @@ $breakpoints: (
   }
 }
 
-// ---------------------------------------------------------------------------
-// LAYOUT: centered content container with responsive gutters.
-// ---------------------------------------------------------------------------
+// --- LAYOUT: centered content container with responsive gutters. -----------
 @mixin content-container {
   width: 100%;
   max-width: var(--content-max-width);

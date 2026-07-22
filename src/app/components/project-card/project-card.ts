@@ -6,10 +6,7 @@ import { Button } from '../../shared/button/button';
 import { BrandIcon } from '../../shared/icons/brand-icon';
 import { UiIcon } from '../../shared/icons/ui-icon';
 
-/**
- * A full-width project showcase: a browser mockup on one side and the project
- * details on the other. The layout mirrors on alternate cards via `reversed`.
- */
+/** A browser mockup on one side, the project details on the other. */
 @Component({
   selector: 'app-project-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,7 +16,7 @@ import { UiIcon } from '../../shared/icons/ui-icon';
 })
 export class ProjectCard {
   readonly project = input.required<ProjectView>();
-  /** When true, the media column moves to the right (mirrored layout). */
+  /** Mirrors the layout: the media column moves to the right. */
   readonly reversed = input(false);
   /** Two-digit ordinal shown as a label (e.g. "01"). */
   readonly index = input.required<string>();

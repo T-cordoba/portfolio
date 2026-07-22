@@ -24,8 +24,7 @@
         <app-ui-icon name="close" />
       </button>
 
-      <!-- Two identical keyframes alternate so a re-triggered duplicate can
-           restart the bar — CSS cannot replay a running animation in place. -->
+      <!-- Two identical keyframes alternate, so a duplicate restarts the bar. -->
       <span
         class="toast__progress"
         [class.toast__progress--alt]="toast.cycle % 2 === 1"

@@ -51,11 +51,8 @@
   animation: toast-in var(--duration-hover) var(--ease-settle) both;
 }
 
-// The exit must be an *animation*, not a transition: `toast-in` fills forwards,
-// and an animated value always beats a transitioned one, so the declared
-// leaving state was simply never reached. Replacing the animation name here
-// hands control to the exit instead. Its duration matches `EXIT_DURATION` in
-// `toast.service.ts`, which is when the card is dropped from the queue.
+// An animation, not a transition: `toast-in` fills forwards and would win.
+// The duration matches `EXIT_DURATION` in `toast.service.ts`.
 .toast.is-leaving {
   animation: toast-out 220ms var(--ease-standard) forwards;
 }

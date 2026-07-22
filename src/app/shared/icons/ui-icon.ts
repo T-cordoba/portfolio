@@ -13,10 +13,7 @@ export type UiIconName =
   | 'download'
   | 'arrow-down';
 
-/**
- * Functional line icons (Lucide-style, 24px grid, stroked with currentColor).
- * Kept separate from brand glyphs, which are filled and multi-colour.
- */
+/** Functional line icons: Lucide-style, 24px grid, stroked with `currentColor`. */
 @Component({
   selector: 'app-ui-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,8 +76,7 @@ export type UiIconName =
   `,
   styles: [
     `
-      /* Sized through custom properties so a host component can control
-         projected icons — see the note in brand-icon.ts. */
+      /* Sized through custom properties — see the note in brand-icon.ts. */
       :host {
         display: inline-flex;
         width: var(--icon-size, 1em);

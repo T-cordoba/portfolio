@@ -7,18 +7,11 @@ interface LanguageOption {
   readonly locale: Locale;
   /** Two-letter code shown on the segment. */
   readonly code: string;
-  /** Endonym, used for the accessible label — always in its own language. */
+  /** Endonym — always written in its own language. */
   readonly name: string;
 }
 
-/**
- * Two-segment language selector: a recessed track with the active locale raised
- * out of it, so the current choice reads as a physically depressed key.
- *
- * Both options are always rendered as real buttons — a single toggle would have
- * to name the language it switches *to*, which is unreadable to anyone who does
- * not already speak it.
- */
+/** Two-segment language selector; the active locale sits raised out of the track. */
 @Component({
   selector: 'app-language-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,

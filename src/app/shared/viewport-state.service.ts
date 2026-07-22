@@ -1,13 +1,7 @@
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 
 /**
- * Shared, read-only observations about what is currently on screen.
- *
- * Several unrelated pieces of chrome need the *same* answers — the navbar
- * collapses while the hero is on screen, and the top edge fade must disappear
- * on exactly that boundary — so the observers live here once instead of being
- * duplicated (and drifting) per component.
- *
+ * Shared observations about what is on screen, so nothing is observed twice.
  * `init()` is called once by the app shell, after the sections have rendered.
  */
 @Injectable({ providedIn: 'root' })
@@ -36,9 +30,7 @@ export class ViewportStateService {
       return;
     }
 
-    // `isIntersecting` is true for ANY overlap, so it ignores the threshold —
-    // compare `intersectionRatio` instead. Dense thresholds make the callback
-    // fire often enough that the 0.5 midpoint flips cleanly.
+    // Dense thresholds: `isIntersecting` ignores them, so the ratio is compared.
     const thresholds = Array.from({ length: 21 }, (_, index) => index / 20);
     const observer = new IntersectionObserver(
       ([entry]) => this.heroMostlyVisible.set(entry.intersectionRatio >= 0.5),
