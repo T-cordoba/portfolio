@@ -15,6 +15,33 @@
   }
 }
 
+// --- Language switch ---------------------------------------------------------
+// Only on the hero, on the same boundary that collapses the bar: once the page
+// is scrolled the navbar owns the top edge and a second floating control there
+// reads as clutter.
+//
+// Spans the nav's content box vertically (its `top`/`bottom` are the nav's own
+// padding) and centres the switch inside, so it lines up with the bar without
+// anyone hardcoding the bar's height.
+.navbar__language {
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  right: var(--content-gutter);
+  display: grid;
+  place-items: center;
+
+  transition:
+    opacity var(--duration-section) var(--ease-out),
+    transform var(--duration-section) var(--ease-out);
+}
+
+.navbar__language.is-hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
 // The floating polymer pill. Laid out as a 3-track grid:
 //   [ brandmark ] [ spacer ] [ links ]
 // Expanding between compact and full is a genuine motion: the spacer track
@@ -247,6 +274,22 @@
 @include below('tablet') {
   .navbar__toggle {
     display: grid;
+  }
+
+  // Centred between the two floating controls (badge left, hamburger right).
+  // `inset-inline` + `margin-inline: auto` rather than a 50% offset with a
+  // translate, which drifts against the nav's padding box.
+  .navbar__language {
+    inset-inline: 0;
+    margin-inline: auto;
+    width: fit-content;
+  }
+
+  // Once the bar materialises it spans the full width and would sit underneath
+  // the switch, so the switch leaves on exactly that boundary.
+  .navbar__bar.is-menu-open ~ .navbar__language {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .navbar__bar,

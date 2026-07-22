@@ -14,6 +14,9 @@ import {
 import { NAVIGATION_ITEMS, PERSONAL, SOCIAL_LINKS } from '../../../data/site-content';
 import { BrandIcon } from '../../../shared/icons/brand-icon';
 import { UiIcon } from '../../../shared/icons/ui-icon';
+import { LanguageSwitch } from '../../../shared/language-switch/language-switch';
+import { LocaleService } from '../../../shared/locale.service';
+import { SectionId } from '../../../models/section.model';
 import { ViewportStateService } from '../../../shared/viewport-state.service';
 
 /** Geometry of the sliding active-link background, relative to the menu list. */
@@ -43,7 +46,7 @@ interface IndicatorBox {
 @Component({
   selector: 'app-navbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BrandIcon, UiIcon],
+  imports: [BrandIcon, UiIcon, LanguageSwitch],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
   host: {
@@ -57,8 +60,9 @@ export class Navbar {
   protected readonly github = SOCIAL_LINKS.github;
   protected readonly personal = PERSONAL;
   protected readonly initials = deriveInitials(PERSONAL.name);
+  protected readonly copy = inject(LocaleService).copy;
 
-  protected readonly activeSection = signal(NAVIGATION_ITEMS[0].sectionId);
+  protected readonly activeSection = signal<SectionId>(NAVIGATION_ITEMS[0]);
   protected readonly isMenuOpen = signal(false);
   /** Measured width the compact pill needs to hug its content (px). */
   protected readonly compactWidth = signal<number | null>(null);
@@ -88,6 +92,9 @@ export class Navbar {
   /** Bumped whenever something that can move the links has settled. */
   private readonly layoutVersion = signal(0);
 
+  /** Set once the view exists; re-runs the width measurement on demand. */
+  private remeasure?: () => void;
+
   constructor() {
     // Re-place the indicator whenever the active link changes or the layout
     // settles. Reads geometry only, so running inside an effect is safe.
@@ -95,6 +102,18 @@ export class Navbar {
       this.activeSection();
       this.layoutVersion();
       this.placeIndicator();
+    });
+
+    // Translated labels are a different width, which moves both the links and
+    // the compact pill that hugs them — so a language change is a layout change.
+    // Deferred a frame: the effect runs before the new labels are in the DOM,
+    // and measuring the old text would just re-apply the old widths.
+    effect(() => {
+      this.copy();
+      const measure = this.remeasure;
+      if (measure) {
+        requestAnimationFrame(measure);
+      }
     });
 
     afterNextRender(() => {
@@ -125,7 +144,7 @@ export class Navbar {
   /** Highlight the link for whichever section is currently in view. */
   private trackActiveSection(): void {
     const sections = this.items
-      .map((item) => document.getElementById(item.sectionId))
+      .map((sectionId) => document.getElementById(sectionId))
       .filter((element): element is HTMLElement => element !== null);
 
     if (!('IntersectionObserver' in window) || sections.length === 0) {
@@ -136,7 +155,7 @@ export class Navbar {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            this.activeSection.set(entry.target.id);
+            this.activeSection.set(entry.target.id as SectionId);
           }
         }
       },
@@ -160,7 +179,7 @@ export class Navbar {
       return;
     }
 
-    const index = this.items.findIndex((item) => item.sectionId === this.activeSection());
+    const index = this.items.indexOf(this.activeSection());
     const element = links[index]?.nativeElement;
     if (!element || element.offsetWidth === 0) {
       return;
@@ -207,6 +226,7 @@ export class Navbar {
       this.layoutVersion.update((version) => version + 1);
     };
 
+    this.remeasure = measure;
     measure();
     window.addEventListener('resize', measure, { passive: true });
     document.fonts?.ready.then(measure);

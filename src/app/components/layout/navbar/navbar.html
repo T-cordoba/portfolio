@@ -1,10 +1,10 @@
-<nav class="navbar" aria-label="Primary">
+<nav class="navbar" [attr.aria-label]="copy().nav.landmark">
   <div class="navbar__bar" [class.is-compact]="isCompact()" [class.is-menu-open]="isMenuOpen()">
     <a
       #brandmark
       class="brandmark"
       href="#home"
-      [attr.aria-label]="personal.name + ' — back to top'"
+      [attr.aria-label]="personal.name + ' — ' + copy().nav.backToTop"
       [attr.tabindex]="brandmarkHidden() ? -1 : null"
       [attr.aria-hidden]="brandmarkHidden() ? 'true' : null"
       (click)="closeMenu()"
@@ -12,7 +12,7 @@
       <span class="brandmark__badge" aria-hidden="true">{{ initials }}</span>
       <span class="brandmark__meta" aria-hidden="true">
         <span class="brandmark__name">{{ personal.name }}</span>
-        <span class="brandmark__role">{{ personal.role }}</span>
+        <span class="brandmark__role">{{ copy().role }}</span>
       </span>
     </a>
 
@@ -21,7 +21,7 @@
       type="button"
       [attr.aria-expanded]="isMenuOpen()"
       aria-controls="primary-menu"
-      aria-label="Toggle navigation menu"
+      [attr.aria-label]="copy().nav.toggleMenu"
       (click)="toggleMenu()"
     >
       <app-ui-icon [name]="isMenuOpen() ? 'close' : 'menu'" />
@@ -43,17 +43,17 @@
           aria-hidden="true"
         ></li>
 
-        @for (item of items; track item.sectionId) {
+        @for (sectionId of items; track sectionId) {
           <li>
             <a
               #menuLink
               class="menu__link"
-              [href]="'#' + item.sectionId"
-              [class.is-active]="activeSection() === item.sectionId"
-              [attr.aria-current]="activeSection() === item.sectionId ? 'true' : null"
+              [href]="'#' + sectionId"
+              [class.is-active]="activeSection() === sectionId"
+              [attr.aria-current]="activeSection() === sectionId ? 'true' : null"
               (click)="closeMenu()"
             >
-              {{ item.label }}
+              {{ copy().nav.items[sectionId] }}
             </a>
           </li>
         }
@@ -64,11 +64,23 @@
         [href]="github.url"
         target="_blank"
         rel="noopener noreferrer"
-        [attr.aria-label]="github.label"
+        [attr.aria-label]="copy().hero.profileAria(github.label)"
         (click)="closeMenu()"
       >
         <app-brand-icon [name]="github.icon" />
       </a>
     </div>
+  </div>
+
+  <!-- Anchored to the fixed nav, not placed inside the bar: on desktop the bar
+       is a narrow centred pill, so its right edge is nowhere near the page's.
+       Absolute in both shapes, so it never adds a grid track either. Declared
+       after the bar because the mobile rules key off it as a sibling. -->
+  <div
+    class="navbar__language"
+    [class.is-hidden]="!isCompact()"
+    [attr.inert]="isCompact() ? null : ''"
+  >
+    <app-language-switch />
   </div>
 </nav>
