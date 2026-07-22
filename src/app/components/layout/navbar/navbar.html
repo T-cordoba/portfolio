@@ -75,8 +75,9 @@
        rules select it as a sibling. -->
   <div
     class="navbar__language"
-    [class.is-hidden]="!isCompact()"
-    [attr.inert]="isCompact() ? null : ''"
+    [class.is-below]="!isMobile() && !isCompact()"
+    [class.is-hidden]="isMobile() && !isCompact()"
+    [attr.inert]="isMobile() && !isCompact() ? '' : null"
   >
     <app-language-switch />
   </div>

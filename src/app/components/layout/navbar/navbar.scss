@@ -14,9 +14,10 @@
   }
 }
 
-// --- Language switch (hero only, on the boundary that collapses the bar) ------
-// Spans the nav's content box vertically, so it aligns with the bar without
-// hardcoding the bar's height.
+// --- Language switch ---------------------------------------------------------
+// Always on screen on desktop; mobile hides it off the hero, where the bar
+// would otherwise sit underneath it. Spans the nav's content box vertically, so
+// it aligns with the bar without hardcoding the bar's height.
 .navbar__language {
   position: absolute;
   top: var(--space-2);
@@ -28,6 +29,14 @@
   transition:
     opacity var(--duration-section) var(--ease-out),
     transform var(--duration-section) var(--ease-out);
+}
+
+// The expanded bar spans the whole content width, up to the same gutter the
+// switch sits on, and would cover its GitHub button. Drop the switch clear
+// instead of hiding it. `100%` is its own height, which is the bar's: both span
+// the nav's content box, so nothing hardcodes the bar's height.
+.navbar__language.is-below {
+  transform: translateY(calc(100% + var(--space-1)));
 }
 
 .navbar__language.is-hidden {
