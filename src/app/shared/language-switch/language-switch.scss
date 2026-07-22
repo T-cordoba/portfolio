@@ -1,16 +1,51 @@
 @use 'mixins' as *;
 
 .switch {
+  --switch-pad: 3px;
+  --switch-gap: 2px;
+
+  position: relative; // containing block for the sliding thumb
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: var(--switch-gap);
+  padding: var(--switch-pad);
   @include polymer-well(var(--radius-pill));
+}
+
+// The raised body, shared by both segments: changing language translates it
+// onto the other one, so it travels the way the navbar's indicator does.
+// Its width is derived, not measured — every segment is the same two-letter
+// width, so the track's own geometry is enough.
+.switch__thumb {
+  @include polymer-surface(var(--radius-pill));
+  // MUST follow the mixin, which sets `position: relative`.
+  position: absolute;
+  top: var(--switch-pad);
+  bottom: var(--switch-pad);
+  left: var(--switch-pad);
+  width: calc(
+    (100% - 2 * var(--switch-pad) - (var(--switch-count) - 1) * var(--switch-gap)) /
+      var(--switch-count)
+  );
+  transform: translateX(calc(var(--switch-active, 0) * (100% + var(--switch-gap))));
+  pointer-events: none;
+
+  transition: transform var(--duration-indicator) var(--ease-settle);
+}
+
+// The navbar's breathing rim, on an overlay so the thumb keeps its own shadows.
+.switch__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: accent-rim-breathe var(--duration-breathe) var(--ease-standard) infinite;
 }
 
 .switch__option {
   @include bare-button;
-  position: relative; // containing block for the accent rim overlay
+  position: relative;
+  z-index: 1; // above the thumb sliding beneath it
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,9 +59,7 @@
   letter-spacing: var(--tracking-mono);
   color: var(--color-text-muted);
 
-  transition:
-    color var(--duration-hover) var(--ease-standard),
-    opacity var(--duration-hover) var(--ease-standard);
+  transition: color var(--duration-hover) var(--ease-standard);
 
   @include focus-visible-ring(2px);
 
@@ -35,24 +68,16 @@
   }
 }
 
-// Lifted out of the track. Only `color` transitions; the body snaps.
 .switch__option.is-active {
-  @include polymer-surface(var(--radius-pill));
   color: var(--color-text-primary);
 }
 
-// The navbar's breathing rim, on an overlay so the segment keeps its own shadows.
-.switch__option.is-active::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  animation: accent-rim-breathe var(--duration-breathe) var(--ease-standard) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .switch__option.is-active::after {
+  .switch__thumb {
+    transition: none;
+  }
+
+  .switch__thumb::after {
     animation: none;
     // Hold the rim at the midpoint of the pulse.
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);

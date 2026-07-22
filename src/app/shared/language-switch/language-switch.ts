@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { SITE_COPY } from '../../data/i18n/site-copy';
 import { Locale, LOCALES } from '../../models/locale.model';
 import { LocaleService } from '../locale.service';
@@ -16,7 +16,15 @@ interface LanguageOption {
   selector: 'app-language-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="switch" role="group" [attr.aria-label]="copy().nav.language">
+    <div
+      class="switch"
+      role="group"
+      [attr.aria-label]="copy().nav.language"
+      [style.--switch-count]="options.length"
+      [style.--switch-active]="activeIndex()"
+    >
+      <span class="switch__thumb" aria-hidden="true"></span>
+
       @for (option of options; track option.locale) {
         <button
           class="switch__option"
@@ -44,6 +52,11 @@ export class LanguageSwitch {
     code: locale.toUpperCase(),
     name: SITE_COPY[locale].localeName,
   }));
+
+  /** Which segment the sliding thumb sits on. */
+  protected readonly activeIndex = computed(() =>
+    this.options.findIndex((option) => option.locale === this.locale()),
+  );
 
   protected select(locale: Locale): void {
     this.locales.set(locale);
