@@ -7,6 +7,7 @@ import { Projects } from './components/layout/projects/projects';
 import { Contact } from './components/layout/contact/contact';
 import { Footer } from './components/layout/footer/footer';
 import { ToastHost } from './shared/toast/toast-host';
+import { LocaleService } from './shared/locale.service';
 import { ViewportStateService } from './shared/viewport-state.service';
 
 @Component({
@@ -18,6 +19,8 @@ import { ViewportStateService } from './shared/viewport-state.service';
 })
 export class App {
   private readonly viewportState = inject(ViewportStateService);
+
+  protected readonly copy = inject(LocaleService).copy;
 
   /**
    * The edge fades are removed *before* the page physically bottoms out, so a
