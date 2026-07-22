@@ -1,7 +1,7 @@
 <div class="stack">
-  @for (group of groups; track group.title; let groupIndex = $index) {
-    <section class="stack-group" [attr.aria-label]="group.title">
-      <h3 class="stack-group__title">{{ group.title }}</h3>
+  @for (group of groups; track group.id; let groupIndex = $index) {
+    <section class="stack-group" [attr.aria-label]="groupTitles()[group.id]">
+      <h3 class="stack-group__title">{{ groupTitles()[group.id] }}</h3>
 
       <ul class="tiles" role="list">
         @for (tech of group.technologies; track tech.name; let i = $index) {

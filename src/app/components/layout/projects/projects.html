@@ -3,15 +3,15 @@
     <app-section-title
       class="projects__heading"
       appRevealOnScroll
-      kicker="Projects"
+      [kicker]="copy().kicker"
       index="02"
-      title="Selected work"
-      subtitle="A few projects where design and engineering had to meet in the middle."
+      [title]="copy().title"
+      [subtitle]="copy().subtitle"
       titleId="projects-title"
     />
 
     <div class="projects__list">
-      @for (project of projects; track project.id; let i = $index) {
+      @for (project of projects(); track project.id; let i = $index) {
         <app-project-card
           [appRevealOnScroll]="i * 90"
           [project]="project"

@@ -2,9 +2,10 @@
   <div class="project-card__media">
     <app-browser-preview
       [url]="project().previewUrl"
-      [href]="project().liveDemo?.url"
+      [href]="project().liveDemo"
       [imageSrc]="project().previewImage"
-      [imageAlt]="'Preview of ' + project().title"
+      [imageAlt]="copy().previewAlt(project().title)"
+      [linkLabel]="copy().openInNewTab(project().previewUrl)"
     />
   </div>
 
@@ -21,22 +22,22 @@
 
     <div class="project-card__actions">
       <app-button
-        [href]="project().repository.url"
+        [href]="project().repository"
         variant="neutral"
-        [ariaLabel]="project().repository.label + ' — ' + project().title"
+        [ariaLabel]="copy().actionAria(copy().repositoryLabel, project().title)"
       >
         <app-brand-icon name="github" />
-        {{ project().repository.label }}
+        {{ copy().repositoryLabel }}
       </app-button>
 
       @if (project().liveDemo; as demo) {
         <app-button
-          [href]="demo.url"
+          [href]="demo"
           variant="accent"
-          [ariaLabel]="demo.label + ' — ' + project().title"
+          [ariaLabel]="copy().actionAria(copy().liveDemoLabel, project().title)"
         >
           <app-ui-icon name="arrow-up-right" />
-          {{ demo.label }}
+          {{ copy().liveDemoLabel }}
         </app-button>
       }
     </div>

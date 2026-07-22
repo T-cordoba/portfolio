@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ABOUT_PARAGRAPHS } from '../../../data/site-content';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { SectionTitle } from '../../../shared/section-title/section-title';
 import { TechStack } from '../tech-stack/tech-stack';
 import { RevealOnScrollDirective } from '../../../directives/reveal-on-scroll.directive';
 import { ScrollFadeDirective } from '../../../directives/scroll-fade.directive';
+import { LocaleService } from '../../../shared/locale.service';
 
 @Component({
   selector: 'app-about',
@@ -13,5 +13,7 @@ import { ScrollFadeDirective } from '../../../directives/scroll-fade.directive';
   styleUrl: './about.scss',
 })
 export class About {
-  protected readonly paragraphs = ABOUT_PARAGRAPHS;
+  private readonly locales = inject(LocaleService);
+
+  protected readonly copy = computed(() => this.locales.copy().about);
 }

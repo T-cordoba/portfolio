@@ -3,14 +3,14 @@
     <app-section-title
       class="about__heading"
       appRevealOnScroll
-      kicker="About Me"
+      [kicker]="copy().kicker"
       index="01"
-      title="Engineering with intent"
+      [title]="copy().title"
       titleId="about-title"
     />
 
     <div class="about__bio" appRevealOnScroll>
-      @for (paragraph of paragraphs; track $index) {
+      @for (paragraph of copy().paragraphs; track $index) {
         <p class="about__paragraph">{{ paragraph }}</p>
       }
     </div>
