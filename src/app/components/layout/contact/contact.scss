@@ -73,9 +73,15 @@
 }
 
 @include below('mobile') {
+  // Stacked, there is no second column to align against, so the panel reads as
+  // a centred card like the heading above it.
+  .contact__panel {
+    text-align: center;
+  }
+
   .contact__row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-2);
   }
 }
