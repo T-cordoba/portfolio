@@ -1,0 +1,25 @@
+<app-caustics-background />
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<app-navbar />
+
+<main id="main">
+  <app-hero />
+  <app-about />
+  <app-projects />
+  <app-contact />
+</main>
+
+<app-footer />
+
+<!-- Edge vignette fades; removed shortly *before* the matching end of the page,
+     driven by the same viewport observations that reshape the navbar. -->
+<div class="edge-fade edge-fade--top" [class.is-hidden]="hideTopFade()" aria-hidden="true"></div>
+<div
+  class="edge-fade edge-fade--bottom"
+  [class.is-hidden]="hideBottomFade()"
+  aria-hidden="true"
+></div>
+
+<app-toast-host />

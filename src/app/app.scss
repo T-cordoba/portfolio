@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+main {
+  display: block;
+}
+
+// Subtle black vignette at the top and bottom edges. Sits above the content but
+// below the navbar, and fades away as the corresponding end of the page comes
+// into view (driven by `is-hidden`, see `ViewportStateService`).
+.edge-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: calc(var(--z-navbar) - 10);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--duration-section) var(--ease-out);
+}
+
+.edge-fade--top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.edge-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.edge-fade.is-hidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-fade {
+    transition: none;
+  }
+}
+
+// Keyboard-only skip link: hidden until focused, then a physical accent chip.
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-overlay);
+
+  padding: 10px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #06201f;
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-soft);
+
+  transform: translateY(calc(-100% - var(--space-4)));
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
