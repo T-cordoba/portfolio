@@ -151,19 +151,52 @@ export class Navbar {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            this.activeSection.set(entry.target.id as SectionId);
-          }
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-    );
+    // The observer only decides *when* to re-evaluate, never what won.
+    //
+    // Reading the entries directly is the obvious version and it is wrong: a
+    // batch is a set of snapshots taken when the crossing was observed, in no
+    // guaranteed order and possibly already stale by the time the callback
+    // runs. Scrolling fast delivers the section being left and the one being
+    // entered together, so `the last intersecting entry` could be the one just
+    // left — and the pill stayed a section behind.
+    const observer = new IntersectionObserver(() => this.resolveActiveSection(sections), {
+      rootMargin: '-45% 0px -45% 0px',
+      threshold: 0,
+    });
 
     sections.forEach((section) => observer.observe(section));
     this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  /**
+   * Pick the section nearest the viewport's midline, measured live.
+   *
+   * Resolving from current geometry rather than from the callback's snapshots
+   * makes the result independent of batch order and of how fast the page moved.
+   * It also covers a fling that carries a section clean through the band
+   * without it ever being sampled as intersecting: there is always a nearest
+   * section, so the pill can never be left pointing at nothing.
+   */
+  private resolveActiveSection(sections: readonly HTMLElement[]): void {
+    const midline = window.innerHeight / 2;
+    let winner: HTMLElement | null = null;
+    let shortest = Infinity;
+
+    for (const section of sections) {
+      const { top, bottom } = section.getBoundingClientRect();
+      // Zero while the section spans the midline — true for exactly one of
+      // them, since sections do not overlap.
+      const distance = top > midline ? top - midline : bottom < midline ? midline - bottom : 0;
+
+      if (distance < shortest) {
+        shortest = distance;
+        winner = section;
+      }
+    }
+
+    if (winner) {
+      this.activeSection.set(winner.id as SectionId);
+    }
   }
 
   /**
