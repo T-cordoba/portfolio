@@ -1,0 +1,31 @@
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  // Pinned to the *large* viewport (bars hidden) instead of `inset: 0`. With
+  // `inset: 0` the host resized whenever a mobile browser bar retracted, which
+  // fired the ResizeObserver, re-sized the drawing buffer and remapped the
+  // shader's uv space — the whole caustic field visibly jumped mid-scroll.
+  height: 100vh;
+  height: 100lvh;
+  z-index: var(--z-background);
+  pointer-events: none;
+  // Faint reflected light added onto the dark surface beneath it.
+  mix-blend-mode: screen;
+  opacity: var(--opacity-caustics);
+}
+
+.caustics {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    // Keep the single static frame, but pull it even further back so it is
+    // effectively imperceptible for motion-sensitive users.
+    opacity: calc(var(--opacity-caustics) * 0.6);
+  }
+}
