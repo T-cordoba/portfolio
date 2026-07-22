@@ -1,18 +1,23 @@
-/** An external link rendered as a physical button on a project card. */
-export interface ProjectLink {
-  readonly label: string;
-  readonly url: string;
-}
+export type ProjectId = 'ledger' | 'atlas' | 'signal';
 
-/** A showcased project rendered as a full-width alternating card. */
+/**
+ * The locale-independent half of a project: identity, links and assets. The
+ * title and description live in the copy dictionaries, keyed by `id`.
+ */
 export interface Project {
-  readonly id: string;
-  readonly title: string;
-  readonly description: string;
+  readonly id: ProjectId;
   readonly tags: readonly string[];
   /** Shown in the browser-preview address bar; display only unless `liveDemo` is set. */
   readonly previewUrl: string;
   readonly previewImage: string;
-  readonly repository: ProjectLink;
-  readonly liveDemo?: ProjectLink;
+  readonly repository: string;
+  readonly liveDemo?: string;
 }
+
+/** The translated half, merged onto `Project` for rendering. */
+export interface ProjectCopy {
+  readonly title: string;
+  readonly description: string;
+}
+
+export type ProjectView = Project & ProjectCopy;

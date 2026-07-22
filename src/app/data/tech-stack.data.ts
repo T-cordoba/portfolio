@@ -1,9 +1,9 @@
 import { TechnologyGroup } from '../models/tech-stack.model';
 
-/** Grouped technology stacks shown in the About section. */
+/** Grouped technology stacks shown in the About section. Titles come from the copy. */
 export const TECH_STACK_GROUPS: readonly TechnologyGroup[] = [
   {
-    title: 'Languages',
+    id: 'languages',
     technologies: [
       { icon: 'typescript', name: 'TypeScript' },
       { icon: 'javascript', name: 'JavaScript' },
@@ -13,7 +13,7 @@ export const TECH_STACK_GROUPS: readonly TechnologyGroup[] = [
     ],
   },
   {
-    title: 'Frameworks',
+    id: 'frameworks',
     technologies: [
       { icon: 'nextdotjs', name: 'Next.js' },
       { icon: 'angular', name: 'Angular' },
@@ -23,7 +23,7 @@ export const TECH_STACK_GROUPS: readonly TechnologyGroup[] = [
     ],
   },
   {
-    title: 'Tools',
+    id: 'tools',
     technologies: [
       { icon: 'vscode', name: 'VS Code' },
       { icon: 'git', name: 'Git' },
