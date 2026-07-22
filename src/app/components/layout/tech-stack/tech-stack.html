@@ -1,0 +1,20 @@
+<div class="stack">
+  @for (group of groups; track group.title; let groupIndex = $index) {
+    <section class="stack-group" [attr.aria-label]="group.title">
+      <h3 class="stack-group__title">{{ group.title }}</h3>
+
+      <ul class="tiles" role="list">
+        @for (tech of group.technologies; track tech.name; let i = $index) {
+          <li
+            class="tile"
+            [appRevealOnScroll]="groupIndex * 120 + i * 45"
+            [attr.aria-label]="tech.name"
+          >
+            <app-brand-icon class="tile__icon" [name]="tech.icon" [colored]="true" />
+            <span class="tile__label" aria-hidden="true">{{ tech.name }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

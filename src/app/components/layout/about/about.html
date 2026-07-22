@@ -1,0 +1,22 @@
+<section id="about" class="section about" aria-labelledby="about-title" appScrollFade>
+  <div class="about__inner">
+    <app-section-title
+      class="about__heading"
+      appRevealOnScroll
+      kicker="About Me"
+      index="01"
+      title="Engineering with intent"
+      titleId="about-title"
+    />
+
+    <div class="about__bio" appRevealOnScroll>
+      @for (paragraph of paragraphs; track $index) {
+        <p class="about__paragraph">{{ paragraph }}</p>
+      }
+    </div>
+
+    <div class="about__stack">
+      <app-tech-stack />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+@use 'mixins' as *;
+
+.about__inner {
+  @include content-container;
+}
+
+.about__heading {
+  display: block;
+  margin-bottom: var(--space-6);
+}
+
+// Bio seated on a raised polymer panel so the copy has material weight.
+.about__bio {
+  max-width: 760px;
+  margin-bottom: var(--space-10);
+  padding: var(--space-6);
+  @include polymer-surface(var(--radius-card));
+
+  &::before {
+    @include specular-sheen;
+  }
+}
+
+.about__paragraph {
+  position: relative;
+  z-index: 1;
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+
+  & + & {
+    margin-top: var(--space-3);
+  }
+}
+
+.about__paragraph:first-child {
+  color: var(--color-text-primary);
+}
+
+@include below('mobile') {
+  .about__bio {
+    padding: var(--space-4);
+  }
+}
