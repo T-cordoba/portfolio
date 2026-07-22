@@ -43,13 +43,22 @@
   gap: var(--space-2);
 }
 
+// Declares no `transition` of its own: this element carries `.reveal`, and a
+// `transition` shorthand here would replace the reveal's outright.
 .tile {
   position: relative;
   display: grid;
-  place-items: center;
   width: 64px;
   height: 64px;
   font-size: 30px; // drives icon size (icon is 1em)
+
+  // Read by `.reveal`; the tiles land slower than a standard reveal.
+  --duration-reveal: var(--duration-reveal-slow);
+}
+
+.tile__surface {
+  display: grid;
+  place-items: center;
   @include polymer-surface(var(--radius-md));
 
   transition:
@@ -59,14 +68,14 @@
   &::before {
     @include specular-sheen;
   }
+}
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      var(--shadow-deep),
-      var(--bevel-top-strong),
-      var(--bevel-bottom);
-  }
+.tile:hover .tile__surface {
+  transform: translateY(-3px);
+  box-shadow:
+    var(--shadow-deep),
+    var(--bevel-top-strong),
+    var(--bevel-bottom);
 }
 
 .tile__icon {
@@ -115,7 +124,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile,
+  .tile__surface,
   .tile__label {
     transition: none;
   }

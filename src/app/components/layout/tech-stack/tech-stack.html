@@ -7,10 +7,14 @@
         @for (tech of group.technologies; track tech.name; let i = $index) {
           <li
             class="tile"
-            [appRevealOnScroll]="groupIndex * 120 + i * 45"
+            [appRevealOnScroll]="groupIndex * 140 + i * 65"
             [attr.aria-label]="tech.name"
           >
-            <app-brand-icon class="tile__icon" [name]="tech.icon" [colored]="true" />
+            <!-- The surface carries the hover; the tile itself carries the
+                 reveal. Sharing one element made the two fight over `transform`. -->
+            <span class="tile__surface">
+              <app-brand-icon class="tile__icon" [name]="tech.icon" [colored]="true" />
+            </span>
             <span class="tile__label" aria-hidden="true">{{ tech.name }}</span>
           </li>
         }

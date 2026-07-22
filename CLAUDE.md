@@ -224,6 +224,15 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
 16. Two components must never observe the same thing twice. Hero/footer
     visibility lives in `ViewportStateService`; the navbar's compact state and
     the edge fades both read those signals.
+17. **A component's `transition` shorthand silently replaces the one
+    `appRevealOnScroll` sets.** `transition` is a single property: a
+    component-scoped rule wins over the global `.reveal` on specificity
+    (Angular's `[_ngcontent]` attribute adds to it) and takes the
+    `transition-delay` with it — so the entrance runs at the *hover* duration
+    with no stagger at all. The tech tiles hid this for a long time: they looked
+    like they animated, just far too fast. Entrance and interaction must not
+    share an element when both animate `transform` — the tile carries `.reveal`
+    and declares no transition, and `.tile__surface` owns the hover.
 
 ## Navbar: compact ↔ expanded
 

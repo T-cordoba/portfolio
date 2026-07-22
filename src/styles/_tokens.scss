@@ -113,6 +113,9 @@
   --duration-section: 500ms;
   --duration-entrance: 900ms;
   --duration-reveal: 1100ms;
+  // For reveals that arrive in a long cascade, where the standard duration
+  // passes before the eye reaches the tile.
+  --duration-reveal-slow: 1800ms;
   --duration-indicator: 420ms;
   // One rhythm for every breathing accent rim, so they pulse together.
   --duration-breathe: 3.2s;
