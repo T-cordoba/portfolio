@@ -1,0 +1,163 @@
+// =============================================================================
+// MIXINS
+// Reusable material recipes and responsive helpers. Every mixin composes only
+// design tokens — no raw values leak in here.
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// BREAKPOINTS (desktop-first: `max-width` queries step down)
+// ---------------------------------------------------------------------------
+$breakpoints: (
+  'laptop': 1200px,
+  'tablet': 900px,
+  'mobile': 600px,
+);
+
+@mixin below($name) {
+  $value: map-get($breakpoints, $name);
+
+  @if $value {
+    @media (max-width: $value) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+}
+
+// ---------------------------------------------------------------------------
+// MATERIAL: raised polymer surface
+// A convex panel of premium matte polymer — top highlight, bottom bevel,
+// layered ambient shadow, and a soft top-lit gradient body.
+// ---------------------------------------------------------------------------
+@mixin polymer-surface($radius: var(--radius-card)) {
+  position: relative;
+  border-radius: $radius;
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-surface-raised) 0%,
+      var(--color-surface-elevated) 55%,
+      var(--color-surface) 100%
+    );
+  box-shadow:
+    var(--shadow-soft),
+    var(--bevel-top-strong),
+    var(--bevel-bottom);
+}
+
+// A subtly recessed well carved into the material (used for insets/tracks).
+@mixin polymer-well($radius: var(--radius-md)) {
+  border-radius: $radius;
+  background:
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-elevated) 100%);
+  box-shadow: var(--shadow-inset-well);
+}
+
+// Fine plastic grain / specular sheen overlay. Apply to a ::before/::after that
+// covers the element. Purely a material detail — has no layout impact.
+@mixin specular-sheen {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 80% at 50% -10%,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 45%
+    );
+}
+
+// ---------------------------------------------------------------------------
+// MATERIAL: tactile hover + press for small physical controls.
+//
+// Gives icon buttons the same behaviour as the `Button` component: they lift on
+// hover and sink into their socket when pressed. Every state declares the same
+// four shadow layers, in the same order — a `box-shadow` list only interpolates
+// when the lists match layer for layer, otherwise the change snaps with no
+// animation at all.
+// ---------------------------------------------------------------------------
+@mixin physical-press {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    var(--bevel-top-strong),
+    var(--bevel-bottom);
+  transition:
+    color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-out),
+    filter var(--duration-hover) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 12px 32px rgba(0, 0, 0, 0.45),
+      var(--bevel-top-strong),
+      var(--bevel-bottom);
+  }
+
+  &:active {
+    transform: translateY(1px);
+    transition-duration: var(--duration-pressed);
+    filter: brightness(0.96);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 0 0 rgba(0, 0, 0, 0),
+      inset 0 2px 5px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// FOCUS: consistent, visible, accessible focus ring on the accent color.
+// ---------------------------------------------------------------------------
+@mixin focus-ring($offset: 3px) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: $offset;
+}
+
+@mixin focus-visible-ring($offset: 3px) {
+  &:focus-visible {
+    @include focus-ring($offset);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// LAYOUT: centered content container with responsive gutters.
+// ---------------------------------------------------------------------------
+@mixin content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+
+  @include below('mobile') {
+    padding-inline: var(--space-3);
+  }
+}
+
+// Utility: strip default button chrome without losing accessibility.
+@mixin bare-button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

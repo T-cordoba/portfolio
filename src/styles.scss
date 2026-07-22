@@ -1,0 +1,84 @@
+// =============================================================================
+// GLOBAL STYLESHEET ENTRY
+// Design tokens + reset + base page material. Fonts are registered through
+// angular.json `styles` (self-hosted via Fontsource) for optimal loading.
+// =============================================================================
+
+@use 'styles/tokens';
+@use 'styles/reset';
+@use 'styles/layout';
+@use 'styles/animations';
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-normal);
+
+  // The page itself is a slab of dark polymer: a soft top-lit vertical gradient
+  // over the base color, plus an almost-invisible plastic grain.
+  background-color: var(--color-background);
+  // `clip` prevents horizontal overflow without turning <body> into a scroll
+  // container — which `overflow-x: hidden` would, breaking the sticky navbar.
+  overflow-x: clip;
+}
+
+// The soft top-lit gradient over the base colour.
+//
+// It lives on a fixed pseudo-element sized to the *large* viewport rather than
+// on `body` with `background-attachment: fixed`. A fixed background is painted
+// against the current viewport, so on mobile it was resized every time the
+// browser bars retracted — the content stopped jumping once the hero moved to
+// `svh`, but the backdrop still did. `lvh` is the bars-hidden height: the
+// largest it ever needs to be, and therefore never re-laid-out while scrolling.
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    140% 90% at 50% -20%,
+    var(--color-surface-raised) 0%,
+    transparent 60%
+  );
+}
+
+// Subtle fixed plastic grain across the whole surface. Non-interactive, sits
+// beneath content but above the base color and the caustics canvas. Anchored to
+// the same stable height, for the same reason.
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: var(--z-background);
+  pointer-events: none;
+  opacity: var(--opacity-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-accent-pressed);
+  color: var(--color-background);
+}
+
+// Respect users who prefer reduced motion globally as a safety net; individual
+// components still gate their own animation logic on the same preference.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

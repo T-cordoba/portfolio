@@ -1,0 +1,39 @@
+// =============================================================================
+// SHARED ENTRANCE ANIMATIONS
+// Drives the `RevealOnScrollDirective`.
+//
+// The entrance is deliberately longer than a plain fade and resolves along
+// several axes at once — it rises, settles out of a slight scale, and sharpens
+// from a soft blur — so content arrives as a composed movement rather than an
+// abrupt appearance. Blur is the one non-cheap property here; it is confined to
+// the first stretch of a one-shot transition and released once it lands.
+// =============================================================================
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.97);
+  filter: blur(12px);
+  transition:
+    opacity calc(var(--duration-reveal) * 0.6) var(--ease-out),
+    filter calc(var(--duration-reveal) * 0.45) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-settle);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  // Nothing left to composite once it has landed.
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,159 @@
+// =============================================================================
+// DESIGN TOKENS
+// Single source of truth for every visual value in the interface.
+// Exposed as CSS custom properties so components never hardcode raw values.
+// =============================================================================
+
+:root {
+  // ---------------------------------------------------------------------------
+  // COLOR — surfaces (dark polymer material stack, ambient -> raised)
+  // ---------------------------------------------------------------------------
+  --color-background: #12191c;
+  --color-surface: #1c282d;
+  --color-surface-elevated: #25353c;
+  --color-surface-raised: #31515a;
+
+  // Text
+  --color-text-primary: #f1efee;
+  --color-text-secondary: #c5c0be;
+  --color-text-muted: #8b9498;
+
+  // Accent (used sparingly)
+  --color-accent: #d45488;
+  --color-accent-hover: #df6998;
+  --color-accent-pressed: #bb3f72;
+
+  // Semantic
+  --color-danger: #d95362;
+  --color-success: #64d3b6;
+
+  // Derived light/dark values used for bevels and highlights on the polymer.
+  // Kept as tokens so the "material" reads consistently across components.
+  --edge-highlight: rgba(255, 255, 255, 0.14);
+  --edge-highlight-strong: rgba(255, 255, 255, 0.22);
+  --edge-shadow: rgba(0, 0, 0, 0.55);
+  --edge-shadow-strong: rgba(0, 0, 0, 0.72);
+  --hairline: rgba(255, 255, 255, 0.06);
+
+  // ---------------------------------------------------------------------------
+  // SPACING — strict 8px system
+  // ---------------------------------------------------------------------------
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-15: 120px; // canonical section spacing
+
+  --section-spacing: var(--space-15);
+  --content-max-width: 1400px;
+  --content-gutter: var(--space-4);
+  // The navbar bar aligns with the *content box* of a section (i.e. the
+  // container minus its gutters), so it never appears wider than the projects.
+  --nav-max-width: calc(var(--content-max-width) - 2 * var(--content-gutter));
+  // Vertical room the fixed navbar occupies, plus breathing space: how far down
+  // an anchored section's heading comes to rest. 16px offset + 62px bar + 26px.
+  --nav-clearance: 104px;
+
+  // ---------------------------------------------------------------------------
+  // RADIUS
+  // ---------------------------------------------------------------------------
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-button: 22px;
+  --radius-card: 32px;
+  --radius-pill: 999px;
+
+  // ---------------------------------------------------------------------------
+  // SHADOWS — layered, physically-motivated. Never a single soft blur.
+  // ---------------------------------------------------------------------------
+  // Ambient shadow cast by a raised surface onto the page.
+  --shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+
+  --shadow-deep:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 32px 64px rgba(0, 0, 0, 0.4);
+
+  // Inner shadows that carve the concave recesses (wells) into the material.
+  --shadow-inset-well:
+    inset 0 2px 4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(0, 0, 0, 0.6);
+
+  // Top highlight / bottom bevel used across every physical component.
+  --bevel-top: inset 0 1px 0 var(--edge-highlight);
+  --bevel-top-strong: inset 0 1px 0 var(--edge-highlight-strong);
+  --bevel-bottom: inset 0 -1px 0 var(--edge-shadow);
+
+  // ---------------------------------------------------------------------------
+  // TYPOGRAPHY
+  // ---------------------------------------------------------------------------
+  --font-sans: 'Geist Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  // Modular type scale
+  --text-xs: 0.75rem; // 12px
+  --text-sm: 0.875rem; // 14px
+  --text-base: 1rem; // 16px
+  --text-md: 1.125rem; // 18px
+  --text-lg: 1.375rem; // 22px
+  --text-xl: 1.75rem; // 28px
+  --text-2xl: 2.5rem; // 40px
+  --text-3xl: 3.5rem; // 56px
+  --text-hero: clamp(2.75rem, 6vw, 4.75rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-mono: 0.02em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  // ---------------------------------------------------------------------------
+  // MOTION
+  // ---------------------------------------------------------------------------
+  --duration-pressed: 120ms;
+  --duration-hover: 200ms;
+  --duration-section: 500ms;
+  --duration-entrance: 900ms;
+  // Scroll-triggered reveals: long enough to read as a deliberate, composed
+  // entrance rather than a fade-in.
+  --duration-reveal: 1100ms;
+  // Distance the active-link indicator travels; matches the link swap feel.
+  --duration-indicator: 420ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.34, 1.2, 0.64, 1);
+  // Slight overshoot, for elements that should feel like they *settle*.
+  --ease-settle: cubic-bezier(0.22, 1.16, 0.36, 1);
+
+  // ---------------------------------------------------------------------------
+  // Z-INDEX
+  // ---------------------------------------------------------------------------
+  --z-background: 0;
+  --z-content: 1;
+  --z-navbar: 100;
+  --z-overlay: 200;
+
+  // ---------------------------------------------------------------------------
+  // OPACITY
+  // ---------------------------------------------------------------------------
+  --opacity-caustics: 0.12; // animated caustic veins — subtle but perceptible
+  --opacity-disabled: 0.4;
+  --opacity-grain: 0.05;
+}
