@@ -37,10 +37,12 @@ src/
                    footer · caustics-background
       project-card/
     shared/        button · section-title · browser-preview · icons · toast ·
+                   language-switch · locale.service (active language + copy) ·
                    viewport-state.service (shared hero/footer visibility)
     directives/    reveal-on-scroll (IntersectionObserver entrance) ·
                    scroll-fade (+ registry: one rAF loop dims departing sections)
-    data/          site-content · projects.data · tech-stack.data
+    data/          site-content · projects.data · tech-stack.data ·
+                   i18n/ (en · es · site-copy.model — the translation contract)
     models/        typed interfaces
   styles/          _tokens · _mixins · _reset · _layout · _animations
   public/images/projects/   preview mockups (SVG)
@@ -326,18 +328,55 @@ require('fs').writeFileSync('src/app/shared/icons/brand-icon-data.generated.ts',
 - `BrandIcon` auto-lightens near-black marks (Vercel, Next.js, Cursor, Angular)
   to `--color-text-primary` via a luminance check, so they stay visible.
 
+## Internationalisation
+
+English and Spanish, resolved at **runtime** through signals — not
+`@angular/localize`, which builds one bundle per locale and cannot switch
+without a reload (that would restart the hero entrance and drop the shader).
+
+- `LocaleService` (`shared/`) holds the `locale` signal and exposes
+  `copy = computed(() => SITE_COPY[locale()])`. Components read `copy()`, so a
+  switch re-renders only the bindings that touch it.
+- **Detection order**: stored choice → `navigator.languages` matched on the
+  primary subtag (`es-CO` → `es`) → `en`. The choice is persisted to
+  `localStorage`; every access is wrapped, since it throws outright in Safari
+  private mode.
+- An `effect` mirrors the locale onto `<html lang>`, `document.title` and the
+  meta description — the document is translated content too.
+- **The type is the contract.** Every locale file is annotated `: SiteCopy`, so
+  a key added to `site-copy.model.ts` — or a new `SectionId` / `ProjectId` /
+  `TechGroupId` — fails to compile until *both* languages supply it. Missing
+  translations cannot ship silently.
+- Interpolated strings are **functions**, not templates with placeholders
+  (`profileAria: (network) => …`), so each language controls its own word order.
+- **Split invariant from translatable.** URLs, icon keys, image paths, tags and
+  product names live in `data/*.data.ts` keyed by `id`; only prose lives in
+  `data/i18n/`. Nothing is duplicated per language. `projects.ts` joins the two
+  halves in a `computed`.
+- The switch shows **only over the hero**, on the same `heroMostlyVisible`
+  boundary that collapses the navbar: top-right on desktop, centred between the
+  two floating controls on mobile. It carries `inert` when hidden, so it leaves
+  the tab order rather than just fading.
+- Translated labels are a different width, so a locale change is a **layout
+  change**: the navbar re-runs its width measurement a frame later (the effect
+  fires before the new labels are in the DOM).
+
 ## Editing content
 
 All copy and data live in `src/app/data/` — the only files to touch for content:
 
-- `site-content.ts` — `PERSONAL` (name, role, tagline, email, username),
-  `TAGLINES` (the hero's typed rotation), `RESUME`, `ABOUT_PARAGRAPHS`,
-  `SOCIAL_LINKS`, `NAVIGATION_ITEMS`.
+- `i18n/en.ts` · `i18n/es.ts` — **all prose**: role, taglines, bio, section
+  titles, button labels, toasts and every ARIA string. Edit both, or the build
+  fails (see Internationalisation above).
+- `site-content.ts` — locale-independent identity: `PERSONAL` (name, email,
+  username), `RESUME`, `SOCIAL_LINKS`, `NAVIGATION_ITEMS` (section order).
   - `RESUME.url` is empty on purpose: until a CV is published the hero button
     explains itself in a toast. Filling the URL in is the whole change needed.
-- `projects.data.ts` — project cards (alternate layout automatically). A project
-  with a `liveDemo` also turns its browser-mockup address bar into a real link.
-- `tech-stack.data.ts` — grouped technologies (see Icons above).
+- `projects.data.ts` — links, tags and assets per project (alternate layout
+  automatically); the title and description live in `i18n`, keyed by `id`. A
+  project with a `liveDemo` turns its browser-mockup address bar into a link.
+- `tech-stack.data.ts` — grouped technologies (see Icons above); group titles
+  live in `i18n`, keyed by `id`.
 
 ## Accessibility & performance targets
 
