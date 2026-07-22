@@ -31,7 +31,7 @@ export const TECH_STACK_GROUPS: readonly TechnologyGroup[] = [
       { icon: 'npm', name: 'npm' },
       { icon: 'pnpm', name: 'pnpm' },
       { icon: 'vite', name: 'Vite' },
-      { icon: 'mysql', name: 'mysql' },
+      { icon: 'mysql', name: 'MySQL' },
       { icon: 'supabase', name: 'Supabase' },
       { icon: 'mongodb', name: 'MongoDB' },
       { icon: 'vercel', name: 'Vercel' },
