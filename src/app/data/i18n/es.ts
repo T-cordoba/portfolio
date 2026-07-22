@@ -65,33 +65,40 @@ export const ES: SiteCopy = {
     subtitle: 'Algunos proyectos donde el diseño y la ingeniería tuvieron que encontrarse.',
     repositoryLabel: 'Repositorio',
     liveDemoLabel: 'Ver demo',
+    privateSourceLabel: 'Código privado',
+    privateSiteLabel: 'Producto privado',
     previewAlt: (project) => `Vista previa de ${project}`,
     openInNewTab: (url) => `Abrir ${url} en una pestaña nueva`,
     actionAria: (action, project) => `${action} — ${project}`,
     items: {
-      ledger: {
-        title: 'Ledger — Finanzas personales',
+      lymon: {
+        title: 'Lymon — Plataforma de reserva directa',
         description:
-          'Un espacio de presupuesto que convierte los extractos bancarios en ' +
-          'información clara y accionable. Construido con un front end tipado en ' +
-          'Angular y una API en NestJS, prioriza el registro rápido, las cifras ' +
-          'honestas y una interfaz calmada y sin distracciones.',
+          'Una plataforma hotelera que permite a los alojamientos independientes recibir ' +
+          'reservas directas, sin intermediarios ni comisiones ocultas. Su panel LyHost ' +
+          'reúne reservas, historial de huéspedes, turnos del equipo y finanzas en un ' +
+          'solo sistema, y da a cada propiedad su propia página de reservas con su ' +
+          'identidad. Construida en una startup con Angular sobre arquitectura limpia, ' +
+          'de modo que el dominio no depende del framework que lo rodea.',
       },
-      atlas: {
-        title: 'Atlas — Planificador de estudio',
+      'beverage-ledger': {
+        title: 'Beverage Ledger — Inventario para casinos',
         description:
-          'Una herramienta de planificación para estudiantes universitarios que ubica ' +
-          'materias, entregas y sesiones de estudio en una sola línea de tiempo. ' +
-          'Diseñada sobre flujos académicos reales, mantiene legible un semestre ' +
-          'completo de un vistazo.',
+          'Un sistema de inventario para operaciones de bebidas en casinos premium: ' +
+          'control de botellas y cajas, trazabilidad completa de cada movimiento, ' +
+          'analítica sobre rangos de fechas y facturación en PDF con la identidad del ' +
+          'casino. Next.js con server actions sobre una base Postgres serverless, en una ' +
+          'interfaz en negro y dorado a la altura del salón donde opera.',
       },
-      signal: {
-        title: 'Signal — Monitor de APIs',
+      'notarias-sabado': {
+        title: 'Notarías Sábado — Consulta de atención sabatina',
         description:
-          'Un monitor ligero de disponibilidad y latencia para equipos pequeños. ' +
-          'Consulta los endpoints de forma programada, registra la salud de las ' +
-          'respuestas en el tiempo y expone los incidentes en un panel compacto y ' +
-          'denso en información.',
+          'El Supernotariado publica qué notarías atienden los sábados, pero su sitio ' +
+          'oficial es difícil de navegar y los registros llegan duplicados y ' +
+          'desactualizados. Esta app consulta esa fuente en vivo, filtra el ruido y la ' +
+          'hace buscable por fecha, departamento y ciudad. Open source, con 100 en todas ' +
+          'las categorías de Lighthouse y presencia en el top 50 de Google al día ' +
+          'siguiente del lanzamiento.',
       },
     },
   },

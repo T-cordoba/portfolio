@@ -65,30 +65,40 @@ export const EN: SiteCopy = {
     subtitle: 'A few projects where design and engineering had to meet in the middle.',
     repositoryLabel: 'Repository',
     liveDemoLabel: 'Live Demo',
+    privateSourceLabel: 'Private source',
+    privateSiteLabel: 'Private product',
     previewAlt: (project) => `Preview of ${project}`,
     openInNewTab: (url) => `Open ${url} in a new tab`,
     actionAria: (action, project) => `${action} — ${project}`,
     items: {
-      ledger: {
-        title: 'Ledger — Personal Finance',
+      lymon: {
+        title: 'Lymon — Direct Booking Platform',
         description:
-          'A focused budgeting workspace that turns raw bank exports into clear, ' +
-          'actionable insight. Built with a typed Angular front end and a NestJS API, ' +
-          'it emphasises fast entry, honest numbers and a calm, distraction-free UI.',
+          'A hospitality platform that lets independent hotels take bookings directly, ' +
+          'without intermediaries or hidden commission. Its LyHost panel joins ' +
+          'reservations, guest history, staff shifts and finances into one system, and ' +
+          'gives every property its own branded booking page. Built at a startup with ' +
+          'Angular on a clean architecture, so the domain stays independent of the ' +
+          'framework around it.',
       },
-      atlas: {
-        title: 'Atlas — Study Planner',
+      'beverage-ledger': {
+        title: 'Beverage Ledger — Casino Inventory System',
         description:
-          'A planning tool for university students that maps courses, deadlines and ' +
-          'study sessions onto a single timeline. Designed around real academic ' +
-          'workflows, it keeps a full semester legible at a glance.',
+          'An inventory system for premium casino beverage operations: bottle and case ' +
+          'tracking, a full audit trail of every movement, analytics over custom date ' +
+          'ranges and branded PDF invoicing. Next.js with server actions over a ' +
+          'serverless Postgres database, in a gold-and-black interface built to match ' +
+          'the floor it runs on.',
       },
-      signal: {
-        title: 'Signal — API Monitor',
+      'notarias-sabado': {
+        title: 'Notarías Sábado — Public Records Finder',
         description:
-          'A lightweight uptime and latency monitor for small teams. It polls ' +
-          'endpoints on a schedule, records response health over time and surfaces ' +
-          'incidents through a compact, information-dense dashboard.',
+          'Colombia’s Supernotariado publishes which notary offices open on Saturdays, ' +
+          'but the official site is hard to navigate and its records arrive duplicated ' +
+          'and stale. This app scrapes that source live, filters the noise and makes it ' +
+          'searchable by date, department and city. Open source, scoring 100 across ' +
+          'every Lighthouse category and ranking in Google’s top 50 within a day of ' +
+          'launch.',
       },
     },
   },

@@ -52,6 +52,10 @@ export interface SiteCopy {
     readonly subtitle: string;
     readonly repositoryLabel: string;
     readonly liveDemoLabel: string;
+    /** Shown in place of a repository link when the source cannot be shared. */
+    readonly privateSourceLabel: string;
+    /** Address-bar stand-in for a project with no public site. */
+    readonly privateSiteLabel: string;
     readonly previewAlt: (project: string) => string;
     readonly openInNewTab: (url: string) => string;
     readonly actionAria: (action: string, project: string) => string;

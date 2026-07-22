@@ -1,11 +1,11 @@
 <article class="project-card" [class.project-card--reversed]="reversed()">
   <div class="project-card__media">
     <app-browser-preview
-      [url]="project().previewUrl"
+      [url]="project().previewUrl ?? copy().privateSiteLabel"
       [href]="project().liveDemo"
       [imageSrc]="project().previewImage"
       [imageAlt]="copy().previewAlt(project().title)"
-      [linkLabel]="copy().openInNewTab(project().previewUrl)"
+      [linkLabel]="copy().openInNewTab(project().previewUrl ?? '')"
     />
   </div>
 
@@ -21,14 +21,21 @@
     </ul>
 
     <div class="project-card__actions">
-      <app-button
-        [href]="project().repository"
-        variant="neutral"
-        [ariaLabel]="copy().actionAria(copy().repositoryLabel, project().title)"
-      >
-        <app-brand-icon name="github" />
-        {{ copy().repositoryLabel }}
-      </app-button>
+      @if (project().repository; as repo) {
+        <app-button
+          [href]="repo"
+          variant="neutral"
+          [ariaLabel]="copy().actionAria(copy().repositoryLabel, project().title)"
+        >
+          <app-brand-icon name="github" />
+          {{ copy().repositoryLabel }}
+        </app-button>
+      } @else if (project().privateSource) {
+        <p class="project-card__private">
+          <app-ui-icon name="lock" />
+          {{ copy().privateSourceLabel }}
+        </p>
+      }
 
       @if (project().liveDemo; as demo) {
         <app-button
