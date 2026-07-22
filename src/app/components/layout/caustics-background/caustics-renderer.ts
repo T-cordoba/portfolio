@@ -3,29 +3,29 @@
  * `--opacity-caustics` token in `src/styles/_tokens.scss`.
  */
 export const CAUSTICS_CONFIG = {
-  /** Drift speed. Higher = faster. ~0.10–0.15 gives the slow 35–45s feel. */
+  /** Drift speed. Higher = faster. ~0.10-0.15 gives the slow 35-45s feel. */
   speed: 0.20,
-  /** Pattern density / zoom. Higher = smaller, tighter cells. Try 1.4–3.0. */
+  /** Pattern density / zoom. Higher = smaller, tighter cells. Try 1.4-3.0. */
   scale: 1,
-  /** Ripple layers folded together. Higher = more detail, more GPU. 2–8. */
+  /** Ripple layers folded together. Higher = more detail, more GPU. 2-8. */
   iterations: 4,
   /** Base vein thickness/brightness. Smaller = thinner, crisper veins. */
   intensity: 0.005,
-  /** Contrast exponent applied to the field. Try 1.2–1.8. */
+  /** Contrast exponent applied to the field. Try 1.2-1.8. */
   contrast: 1.4,
-  /** Vein sharpness. Higher = thinner, brighter lines. Try 5–10. */
+  /** Vein sharpness. Higher = thinner, brighter lines. Try 5-10. */
   sharpness: 8.0,
-  /** Colour in the dim areas (deep ocean blue), as linear RGB 0–1. */
+  /** Colour in the dim areas (deep ocean blue), as linear RGB 0-1. */
   tintLow: [0.09, 0.32, 0.52] as const,
-  /** Colour at the bright vein peaks (interface accent cyan), RGB 0–1. */
+  /** Colour at the bright vein peaks (interface accent cyan), RGB 0-1. */
   tintHigh: [0.29, 0.91, 0.89] as const,
   /** Pointer light. Multiplies the veins only, so dim water stays dim. */
   mouseGlow: {
     /** Peak extra brightness at the cursor. 0 disables the effect. */
     strength: 2.2,
-    /** Falloff radius, in units of viewport height. Try 0.15–0.45. */
+    /** Falloff radius, in units of viewport height. Try 0.15-0.45. */
     radius: 0.3,
-    /** Per-frame easing of the light towards the cursor (0–1). */
+    /** Per-frame easing of the light towards the cursor (0-1). */
     ease: 0.12,
   },
 };

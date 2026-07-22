@@ -97,7 +97,7 @@ export class Navbar {
     });
   }
 
-  /** Mirrors the `tablet` breakpoint in `_mixins.scss` — keep the two in sync. */
+  /** Mirrors the `tablet` breakpoint in `_mixins.scss` - keep the two in sync. */
   private trackBreakpoint(): void {
     const mobile = window.matchMedia('(max-width: 900px)');
     const sync = () => this.isMobile.set(mobile.matches);
@@ -156,7 +156,7 @@ export class Navbar {
     }
   }
 
-  /** Places the indicator using `offsetLeft/Top` — the list's own coordinate space. */
+  /** Places the indicator using `offsetLeft/Top` - the list's own coordinate space. */
   private placeIndicator(): void {
     const menu = this.menuRef()?.nativeElement;
     const links = this.menuLinks();

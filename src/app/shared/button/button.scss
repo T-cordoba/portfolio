@@ -71,7 +71,7 @@
 
 // Specular reflection catching the top edge. Its intensity increases on hover
 // to read as "more light glancing off the surface". Driven by the element's
-// own `opacity` (which transitions) — never by a custom property (which does
+// own `opacity` (which transitions) - never by a custom property (which does
 // not), so the hover change is a smooth fade, not a jump.
 .button__bevel {
   position: absolute;

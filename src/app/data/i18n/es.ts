@@ -5,9 +5,9 @@ export const ES: SiteCopy = {
   role: 'Desarrollador Web Full Stack',
 
   meta: {
-    title: 'Tomás Córdoba Urquijo — Desarrollador Web Full Stack',
+    title: 'Tomás Córdoba Urquijo - Desarrollador Web Full Stack',
     description:
-      'Tomás Córdoba Urquijo — Desarrollador Web Full Stack y estudiante de ' +
+      'Tomás Córdoba Urquijo - Desarrollador Web Full Stack y estudiante de ' +
       'Ingeniería de Sistemas que construye herramientas que la gente realmente usa.',
   },
 
@@ -34,7 +34,7 @@ export const ES: SiteCopy = {
       'Siempre aprendiendo. Siempre construyendo.',
     ],
     resumeLabel: 'Descargar CV',
-    resumePending: 'CV próximamente — aún no está publicado.',
+    resumePending: 'CV próximamente - aún no está publicado.',
     scrollHint: 'Ver más',
     scrollHintAria: 'Desplazarse a la siguiente sección',
     profileAria: (network) => `Perfil de ${network}`,
@@ -69,10 +69,10 @@ export const ES: SiteCopy = {
     privateSiteLabel: 'Producto privado',
     previewAlt: (project) => `Vista previa de ${project}`,
     openInNewTab: (url) => `Abrir ${url} en una pestaña nueva`,
-    actionAria: (action, project) => `${action} — ${project}`,
+    actionAria: (action, project) => `${action} - ${project}`,
     items: {
       lymon: {
-        title: 'Lymon — Plataforma de reserva directa',
+        title: 'Lymon - Plataforma de reserva directa',
         description:
           'Una plataforma hotelera que permite a los alojamientos independientes recibir ' +
           'reservas directas, sin intermediarios ni comisiones ocultas. Su panel LyHost ' +
@@ -82,7 +82,7 @@ export const ES: SiteCopy = {
           'de modo que el dominio no depende del framework que lo rodea.',
       },
       'beverage-ledger': {
-        title: 'Beverage Ledger — Inventario para casinos',
+        title: 'Beverage Ledger - Inventario para casinos',
         description:
           'Un sistema de inventario para operaciones de bebidas en casinos premium: ' +
           'control de botellas y cajas, trazabilidad completa de cada movimiento, ' +
@@ -91,7 +91,7 @@ export const ES: SiteCopy = {
           'interfaz en negro y dorado a la altura del salón donde opera.',
       },
       'notarias-sabado': {
-        title: 'Notarías Sábado — Consulta de atención sabatina',
+        title: 'Notarías Sábado - Consulta de atención sabatina',
         description:
           'El Supernotariado publica qué notarías atienden los sábados, pero su sitio ' +
           'oficial es difícil de navegar y los registros llegan duplicados y ' +
@@ -113,7 +113,7 @@ export const ES: SiteCopy = {
     copyEmail: 'Copiar correo',
     copyEmailAria: 'Copiar la dirección de correo al portapapeles',
     copySuccess: 'Correo copiado al portapapeles',
-    copyFailure: 'No se pudo copiar — la dirección está arriba.',
+    copyFailure: 'No se pudo copiar - la dirección está arriba.',
   },
 
   toast: {

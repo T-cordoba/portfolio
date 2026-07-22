@@ -37,7 +37,7 @@ export class CausticsBackground {
     try {
       this.renderer = new CausticsRenderer(canvas);
     } catch {
-      // WebGL unavailable — leave the static polymer background in place.
+      // WebGL unavailable - leave the static polymer background in place.
       return;
     }
 

@@ -5,7 +5,7 @@ Context for working on this repository.
 ## What this is
 
 A personal portfolio for Tomás Córdoba Urquijo, built to feel like a **premium
-physical object** rather than a website — a restrained *modern skeuomorphism*:
+physical object** rather than a website - a restrained *modern skeuomorphism*:
 matte polymer surfaces, real bevels, layered shadows, tactile physical buttons,
 over a procedural WebGL water-caustics backdrop.
 
@@ -42,7 +42,7 @@ src/
     directives/    reveal-on-scroll (IntersectionObserver entrance) ·
                    scroll-fade (+ registry: one rAF loop dims departing sections)
     data/          site-content · projects.data · tech-stack.data ·
-                   i18n/ (en · es · site-copy.model — the translation contract)
+                   i18n/ (en · es · site-copy.model - the translation contract)
     models/        typed interfaces
   styles/          _tokens · _mixins · _reset · _layout · _animations
   public/images/projects/   preview mockups (SVG)
@@ -53,7 +53,7 @@ src/
 - **Standalone components + `ChangeDetectionStrategy.OnPush` everywhere.**
 - Signal `input()` / `output()`; `viewChild()` for element refs.
 - Zoneless: `provideZonelessChangeDetection()` in `app.config.ts`. Signal writes
-  from `IntersectionObserver`/`rAF` callbacks correctly schedule CD — no zone.
+  from `IntersectionObserver`/`rAF` callbacks correctly schedule CD - no zone.
 - Use `afterNextRender()` for DOM measurement and observer setup, with
   `DestroyRef.onDestroy()` for teardown.
 - One responsibility per file. Prefer composition over duplication. Keep
@@ -63,7 +63,7 @@ src/
 
 **Comments help a reader locate themselves. They are not documentation.**
 
-Keep them short — a line, occasionally two. A file or section marker naming what
+Keep them short - a line, occasionally two. A file or section marker naming what
 a block *is*, a unit or coordinate space, a value that must stay in sync with
 somewhere else. Enough to navigate by, and nothing more.
 
@@ -78,13 +78,22 @@ Do **not** write:
 **Rationale lives in this file, not in the source.** The gotchas below are the
 record of what was tried and broke; that is the one place to write it down, and
 it is why the code itself does not need to. When a fix is subtle enough to be at
-risk of regressing, add it to that list — do not narrate it inline.
+risk of regressing, add it to that list - do not narrate it inline.
 
 If a comment is only needed because the code is unclear, rename the thing instead.
 
+### Text
+
+**Never use an em dash (`—`) or an en dash (`–`). Use a plain hyphen (`-`).**
+
+This covers everything written in the repo: UI copy in both languages, comments,
+identifiers, documentation and commit messages. A hyphen with spaces around it
+(` - `) does the job of an em dash; a hyphen without them does the job of a range
+(`2-8`, `3-8 files`).
+
 ## Commits
 
-Format — a single line, imperative, in English:
+Format - a single line, imperative, in English:
 
 ```
 <action>: <what changed, how, and why>
@@ -98,7 +107,7 @@ opening the diff, short enough to stay one line (~110 chars). Add a body only
 when the *why* genuinely does not fit.
 
 **Never add a co-author, trailer or tooling attribution.** No `Co-Authored-By`,
-no "generated with" line, no bot signature — regardless of who or what wrote the
+no "generated with" line, no bot signature - regardless of who or what wrote the
 change. The message describes the change and ends there.
 
 ```
@@ -107,7 +116,7 @@ fix: anchor backdrops to lvh instead of dvh to stop the jump when mobile browser
 refactor: move hero/footer observation into ViewportStateService so nothing is observed twice
 ```
 
-Not this — states *what* but never *how* or *why*:
+Not this - states *what* but never *how* or *why*:
 
 ```
 feat: add navbar indicator
@@ -116,11 +125,11 @@ update files
 ```
 
 **Grouping.** One coherent change per commit: a component with its template and
-styles belongs together; unrelated changes do not. Aim for roughly 3–8 files —
+styles belongs together; unrelated changes do not. Aim for roughly 3-8 files -
 split anything sprawling into steps that each stand on their own, and order them
 so every commit builds on the last (primitives before the things that use them).
 
-## Design system — the rules
+## Design system - the rules
 
 **Never hardcode colors, spacing, radii, font sizes, shadows, or durations.**
 Everything resolves through CSS custom properties in `src/styles/_tokens.scss`.
@@ -143,11 +152,11 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
 
 ### Key mixins (`_mixins.scss`)
 
-- `polymer-surface($radius)` — raised convex panel (top highlight, bottom bevel,
+- `polymer-surface($radius)` - raised convex panel (top highlight, bottom bevel,
   layered ambient shadow).
-- `polymer-well($radius)` — recessed inset well.
-- `specular-sheen` — for a `::before` overlay; fine plastic sheen.
-- `below('laptop'|'tablet'|'mobile')` — **desktop-first** max-width queries.
+- `polymer-well($radius)` - recessed inset well.
+- `specular-sheen` - for a `::before` overlay; fine plastic sheen.
+- `below('laptop'|'tablet'|'mobile')` - **desktop-first** max-width queries.
 - `content-container`, `focus-visible-ring`, `bare-button`.
 
 > ⚠️ **`polymer-surface` sets `position: relative`.** If an element must be
@@ -155,11 +164,11 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
 > silently overrides it. This caused a real bug: `.tile__label` became a grid
 > item, widened the tile track and pushed the icons off-center.
 
-## Non-obvious gotchas (all previously hit and fixed — don't regress)
+## Non-obvious gotchas (all previously hit and fixed - don't regress)
 
 1. **One `<ng-content>` per component.** `Button` renders `<a>` or `<button>` via
    `@if`. Two `<ng-content>` slots (one per branch) makes Angular project into
-   the *last-declared* one — which lives in the inactive branch — so all content
+   the *last-declared* one - which lives in the inactive branch - so all content
    vanishes. Fixed with a single `<ng-content>` inside an `<ng-template #body>`
    stamped by `ngTemplateOutlet` in both branches.
 2. **`.button` must reset native chrome** (`appearance: none; border: 0`).
@@ -168,21 +177,21 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
 3. **Don't animate a CSS custom property.** Custom properties do not transition.
    The button's hover sheen animates the bevel element's own `opacity`
    (`--btn-sheen` is only its resting value).
-4. **`entry.isIntersecting` ignores `threshold`** — it is `true` for *any*
+4. **`entry.isIntersecting` ignores `threshold`** - it is `true` for *any*
    overlap. To act on "mostly visible", compare `entry.intersectionRatio` and
    supply **dense thresholds** (the navbar uses 21 steps) so the callback fires
    near the midpoint. A single threshold leaves large gaps with no callbacks.
 5. **`body` uses `overflow-x: clip`, not `hidden`.** `hidden` makes `<body>` a
    scroll container and breaks `position: sticky`/fixed descendants.
-6. **The navbar is `fixed`, not `sticky`** — sticky occupies flow space and
+6. **The navbar is `fixed`, not `sticky`** - sticky occupies flow space and
    pushed the hero down, breaking its vertical centering.
 7. **Nothing full-viewport may use `dvh`** (or plain `inset: 0` / a fixed
-   background) — those track the mobile browser bars *live*, so every time the
+   background) - those track the mobile browser bars *live*, so every time the
    URL bar hides or returns the element is resized mid-scroll and the page
    appears to jump. Two different anchors, by role:
-   - **Hero: `100svh`** (bars shown, the smallest) — the content box must never
+   - **Hero: `100svh`** (bars shown, the smallest) - the content box must never
      be taller than what is actually visible.
-   - **Backdrops: `100lvh`** (bars hidden, the largest) — the gradient
+   - **Backdrops: `100lvh`** (bars hidden, the largest) - the gradient
      (`body::before`), the grain (`body::after`) and the caustics host must
      always cover the viewport. The gradient is a fixed pseudo-element rather
      than `background-attachment: fixed` on `body` precisely so its height can
@@ -195,15 +204,15 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
    keeps it squeezed. This drives `--nav-compact-width` and
    `--nav-brandmark-width`.
 9. **Center absolutely-positioned elements with `inset-inline: 0; margin-inline:
-   auto; width: fit-content`** — `left: 50% + translateX(-50%)` drifted off-center
+   auto; width: fit-content`** - `left: 50% + translateX(-50%)` drifted off-center
    against the padding box.
 10. **`space-between` does not center the middle item** unless the outer items
     are equal width. The footer uses a `1fr auto 1fr` grid instead.
 11. Prefer non-required `viewChild()` + guards over `viewChild.required()` in
-    async callbacks (`fonts.ready`, `resize`) — a destroyed view throws `NG0951`.
+    async callbacks (`fonts.ready`, `resize`) - a destroyed view throws `NG0951`.
 12. **A `box-shadow` list only interpolates when both states declare the same
     number of layers, in the same order and of the same type.** Mismatched lists
-    snap with *no* animation — this is why the button's hover had no transition
+    snap with *no* animation - this is why the button's hover had no transition
     despite one being declared. Every state of `.button` and of the
     `physical-press` mixin now declares an identical layer stack, padding with
     `0 0 0 rgba(0,0,0,0)` where a layer is not wanted. Gradients can't be
@@ -216,7 +225,7 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
     and hosts set them.
 14. **Icons beside a label need an optical lift** (`--icon-optical-shift`).
     Centring on the line box leaves them a measurable fraction *below* the
-    cap-height band the text reads on — always downwards.
+    cap-height band the text reads on - always downwards.
 15. **`justify-self` also aligns absolutely positioned boxes.** The mobile
     dropdown inherited `justify-self: end` from the desktop grid layout, so
     despite `left: 0; right: 0` it shrink-wrapped its links and hugged the right
@@ -228,10 +237,10 @@ press `120ms`, sections `500ms`, hero entrance `900ms`.
     `appRevealOnScroll` sets.** `transition` is a single property: a
     component-scoped rule wins over the global `.reveal` on specificity
     (Angular's `[_ngcontent]` attribute adds to it) and takes the
-    `transition-delay` with it — so the entrance runs at the *hover* duration
+    `transition-delay` with it - so the entrance runs at the *hover* duration
     with no stagger at all. The tech tiles hid this for a long time: they looked
     like they animated, just far too fast. Entrance and interaction must not
-    share an element when both animate `transform` — the tile carries `.reveal`
+    share an element when both animate `transform` - the tile carries `.reveal`
     and declares no transition, and `.tile__surface` owns the hover.
 
 ## Navbar: compact ↔ expanded
@@ -244,11 +253,11 @@ Two shapes with a real **expansion** animation (not a fade):
 
 The bar is a 3-track grid `[brandmark] [spacer] [links]`. Expansion interpolates
 `grid-template-columns` (spacer `0fr → 1fr`, brandmark `0px → var(--nav-brandmark-width)`)
-plus `max-width`. Track values must stay **interpolable** — px↔px and fr↔fr; an
+plus `max-width`. Track values must stay **interpolable** - px↔px and fr↔fr; an
 `auto` track that changes will not animate.
 
-The bar's `max-width` is `--nav-max-width` — the content container *minus* its
-gutters — so it lines up with the projects beneath it rather than overhanging.
+The bar's `max-width` is `--nav-max-width` - the content container *minus* its
+gutters - so it lines up with the projects beneath it rather than overhanging.
 
 Below the `tablet` breakpoint the whole compact/expand behaviour is dropped in
 favour of the hamburger + dropdown panel.
@@ -264,20 +273,20 @@ nowhere to travel, so the active link carries the well itself.
 
 ## Caustics background
 
-`components/layout/caustics-background/` — a WebGL fragment shader (iterative
+`components/layout/caustics-background/` - a WebGL fragment shader (iterative
 domain-warped caustics). No video, GIF, or sprites.
 
 - **All tunables live in `CAUSTICS_CONFIG`** (`caustics-renderer.ts`): `speed`,
   `scale`, `iterations`, `intensity`, `contrast`, `sharpness`, `tintLow/High`,
   `mouseGlow`. They are fed to the shader as uniforms; `iterations` is injected
   as a `#define`.
-- The pointer light **multiplies the veins**, never the background — dim water
+- The pointer light **multiplies the veins**, never the background - dim water
   stays dim, so it reads as light catching the ripples, not a glowing blob. The
   cursor is converted into the shader's aspect-corrected uv space (normalised by
   *height* on both axes, origin bottom-left) and eased towards each frame.
   Mouse-only (`pointer: fine`).
 - Overall visibility is separate: the `--opacity-caustics` token.
-- `precision highp float` is required — mobile GPUs default to `mediump` and the
+- `precision highp float` is required - mobile GPUs default to `mediump` and the
   gradients render blocky.
 - Renders at 0.5× device pixels, throttled to ~30fps, paused when the tab is
   hidden, and reduced to a single static frame under `prefers-reduced-motion`.
@@ -290,7 +299,7 @@ domain-warped caustics). No video, GIF, or sprites.
   caret blinks only while idle. Reduced motion shows the first phrase, static.
 - **Hero centring is literal**: one centred column, so the CV button, the copy
   and the social buttons read as a single block on the viewport's centre line.
-  (A `1fr auto 1fr` grid that centred the *copy* alone was tried and reverted —
+  (A `1fr auto 1fr` grid that centred the *copy* alone was tried and reverted -
   it also forced the two outer rows to match, which inflated the hero past the
   viewport on small phones.)
 - **Section anchors rest on the heading, not the box.** `.section` subtracts its
@@ -300,14 +309,14 @@ domain-warped caustics). No video, GIF, or sprites.
 - **Sections fade as they leave.** `appScrollFade` on each `<section>`, driven by
   `ScrollFadeRegistry`: one rAF-throttled scroll listener for all of them,
   writing `opacity`/`transform` straight to the element (no change detection).
-  `IntersectionObserver` cannot express this — a section taller than the viewport
+  `IntersectionObserver` cannot express this - a section taller than the viewport
   never leaves ratio 1. It bottoms out at 0.15, never 0.
 - **Edge fades** leave *before* the page bottoms out: the top one on the same
   boundary that expands the navbar, the bottom one when the footer appears.
 
 ## Toasts
 
-`shared/toast/` — `ToastService` (signal queue) + `ToastHost` (mounted once in
+`shared/toast/` - `ToastService` (signal queue) + `ToastHost` (mounted once in
 the app shell, bottom-right, `aria-live` region). Tap anywhere to dismiss, plus a
 real close button; 2500ms; a progress bar counts the lifetime down.
 
@@ -322,13 +331,13 @@ in place.
 viewBox) and `UiIcon` (Lucide-style stroked, `currentColor`).
 
 - Size and vertical trim come from the inherited `--icon-size` /
-  `--icon-optical-shift` custom properties (see gotchas 13–14), not from
+  `--icon-optical-shift` custom properties (see gotchas 13-14), not from
   selectors in the host component.
 
 - `brand-icon-data.generated.ts` is **generated** from `simple-icons` to keep the
   package out of the bundle. `brand-icon-data.custom.ts` holds glyphs
   simple-icons omits for trademark reasons (`css3`, `vscode`, `linkedin`).
-- **Adding a technology requires adding its icon key to the generated file** —
+- **Adding a technology requires adding its icon key to the generated file** -
   otherwise the tile renders empty and silently. Regenerate with:
 
 ```bash
@@ -346,7 +355,7 @@ require('fs').writeFileSync('src/app/shared/icons/brand-icon-data.generated.ts',
 
 ## Internationalisation
 
-English and Spanish, resolved at **runtime** through signals — not
+English and Spanish, resolved at **runtime** through signals - not
 `@angular/localize`, which builds one bundle per locale and cannot switch
 without a reload (that would restart the hero entrance and drop the shader).
 
@@ -358,10 +367,10 @@ without a reload (that would restart the hero entrance and drop the shader).
   `localStorage`; every access is wrapped, since it throws outright in Safari
   private mode.
 - An `effect` mirrors the locale onto `<html lang>`, `document.title` and the
-  meta description — the document is translated content too.
+  meta description - the document is translated content too.
 - **The type is the contract.** Every locale file is annotated `: SiteCopy`, so
-  a key added to `site-copy.model.ts` — or a new `SectionId` / `ProjectId` /
-  `TechGroupId` — fails to compile until *both* languages supply it. Missing
+  a key added to `site-copy.model.ts` - or a new `SectionId` / `ProjectId` /
+  `TechGroupId` - fails to compile until *both* languages supply it. Missing
   translations cannot ship silently.
 - Interpolated strings are **functions**, not templates with placeholders
   (`profileAria: (network) => …`), so each language controls its own word order.
@@ -379,19 +388,19 @@ without a reload (that would restart the hero entrance and drop the shader).
 
 ## Editing content
 
-All copy and data live in `src/app/data/` — the only files to touch for content:
+All copy and data live in `src/app/data/` - the only files to touch for content:
 
-- `i18n/en.ts` · `i18n/es.ts` — **all prose**: role, taglines, bio, section
+- `i18n/en.ts` · `i18n/es.ts` - **all prose**: role, taglines, bio, section
   titles, button labels, toasts and every ARIA string. Edit both, or the build
   fails (see Internationalisation above).
-- `site-content.ts` — locale-independent identity: `PERSONAL` (name, email,
+- `site-content.ts` - locale-independent identity: `PERSONAL` (name, email,
   username), `RESUME`, `SOCIAL_LINKS`, `NAVIGATION_ITEMS` (section order).
   - `RESUME.url` is empty on purpose: until a CV is published the hero button
     explains itself in a toast. Filling the URL in is the whole change needed.
-- `projects.data.ts` — links, tags and assets per project (alternate layout
+- `projects.data.ts` - links, tags and assets per project (alternate layout
   automatically); the title and description live in `i18n`, keyed by `id`. A
   project with a `liveDemo` turns its browser-mockup address bar into a link.
-- `tech-stack.data.ts` — grouped technologies (see Icons above); group titles
+- `tech-stack.data.ts` - grouped technologies (see Icons above); group titles
   live in `i18n`, keyed by `id`.
 
 ## Accessibility & performance targets

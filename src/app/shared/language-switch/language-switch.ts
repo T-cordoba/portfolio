@@ -7,7 +7,7 @@ interface LanguageOption {
   readonly locale: Locale;
   /** Two-letter code shown on the segment. */
   readonly code: string;
-  /** Endonym — always written in its own language. */
+  /** Endonym - always written in its own language. */
   readonly name: string;
 }
 

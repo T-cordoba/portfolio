@@ -14,7 +14,7 @@
 
 // The raised body, shared by both segments: changing language translates it
 // onto the other one, so it travels the way the navbar's indicator does.
-// Its width is derived, not measured — every segment is the same two-letter
+// Its width is derived, not measured - every segment is the same two-letter
 // width, so the track's own geometry is enough.
 .switch__thumb {
   @include polymer-surface(var(--radius-pill));

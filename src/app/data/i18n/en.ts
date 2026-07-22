@@ -5,9 +5,9 @@ export const EN: SiteCopy = {
   role: 'Full Stack Web Developer',
 
   meta: {
-    title: 'Tomás Córdoba Urquijo — Full Stack Web Developer',
+    title: 'Tomás Córdoba Urquijo - Full Stack Web Developer',
     description:
-      'Tomás Córdoba Urquijo — Full Stack Web Developer and Computer Engineering ' +
+      'Tomás Córdoba Urquijo - Full Stack Web Developer and Computer Engineering ' +
       'student building tools people actually use.',
   },
 
@@ -34,7 +34,7 @@ export const EN: SiteCopy = {
       'Always learning. Always building.',
     ],
     resumeLabel: 'Download CV',
-    resumePending: 'CV coming soon — it is not published yet.',
+    resumePending: 'CV coming soon - it is not published yet.',
     scrollHint: 'See more',
     scrollHintAria: 'Scroll to the next section',
     profileAria: (network) => `${network} profile`,
@@ -69,10 +69,10 @@ export const EN: SiteCopy = {
     privateSiteLabel: 'Private product',
     previewAlt: (project) => `Preview of ${project}`,
     openInNewTab: (url) => `Open ${url} in a new tab`,
-    actionAria: (action, project) => `${action} — ${project}`,
+    actionAria: (action, project) => `${action} - ${project}`,
     items: {
       lymon: {
-        title: 'Lymon — Direct Booking Platform',
+        title: 'Lymon - Direct Booking Platform',
         description:
           'A hospitality platform that lets independent hotels take bookings directly, ' +
           'without intermediaries or hidden commission. Its LyHost panel joins ' +
@@ -82,7 +82,7 @@ export const EN: SiteCopy = {
           'framework around it.',
       },
       'beverage-ledger': {
-        title: 'Beverage Ledger — Casino Inventory System',
+        title: 'Beverage Ledger - Casino Inventory System',
         description:
           'An inventory system for premium casino beverage operations: bottle and case ' +
           'tracking, a full audit trail of every movement, analytics over custom date ' +
@@ -91,7 +91,7 @@ export const EN: SiteCopy = {
           'the floor it runs on.',
       },
       'notarias-sabado': {
-        title: 'Notarías Sábado — Public Records Finder',
+        title: 'Notarías Sábado - Public Records Finder',
         description:
           'Colombia’s Supernotariado publishes which notary offices open on Saturdays, ' +
           'but the official site is hard to navigate and its records arrive duplicated ' +
@@ -113,7 +113,7 @@ export const EN: SiteCopy = {
     copyEmail: 'Copy Email',
     copyEmailAria: 'Copy email address to clipboard',
     copySuccess: 'Email copied to clipboard',
-    copyFailure: 'Could not copy — the address is above.',
+    copyFailure: 'Could not copy - the address is above.',
   },
 
   toast: {

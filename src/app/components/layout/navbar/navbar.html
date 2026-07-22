@@ -4,7 +4,7 @@
       #brandmark
       class="brandmark"
       href="#home"
-      [attr.aria-label]="personal.name + ' — ' + copy().nav.backToTop"
+      [attr.aria-label]="personal.name + ' - ' + copy().nav.backToTop"
       [attr.tabindex]="brandmarkHidden() ? -1 : null"
       [attr.aria-hidden]="brandmarkHidden() ? 'true' : null"
       (click)="closeMenu()"

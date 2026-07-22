@@ -81,7 +81,7 @@ export type UiIconName =
   `,
   styles: [
     `
-      /* Sized through custom properties — see the note in brand-icon.ts. */
+      /* Sized through custom properties - see the note in brand-icon.ts. */
       :host {
         display: inline-flex;
         width: var(--icon-size, 1em);

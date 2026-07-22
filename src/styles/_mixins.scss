@@ -45,7 +45,7 @@ $breakpoints: (
 }
 
 // Fine plastic grain / specular sheen overlay. Apply to a ::before/::after that
-// covers the element. Purely a material detail — has no layout impact.
+// covers the element. Purely a material detail - has no layout impact.
 @mixin specular-sheen {
   content: '';
   position: absolute;

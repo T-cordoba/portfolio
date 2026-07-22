@@ -1,8 +1,8 @@
-// Design tokens — the single source of truth for every visual value.
+// Design tokens - the single source of truth for every visual value.
 // Components resolve through these and never hardcode raw values.
 
 :root {
-  // --- COLOR — surfaces (dark polymer material stack, ambient -> raised) ----
+  // --- COLOR - surfaces (dark polymer material stack, ambient -> raised) ----
   --color-background: #12191c;
   --color-surface: #1c282d;
   --color-surface-elevated: #25353c;
@@ -29,7 +29,7 @@
   --edge-shadow-strong: rgba(0, 0, 0, 0.72);
   --hairline: rgba(255, 255, 255, 0.06);
 
-  // --- SPACING — strict 8px system ---------------------------------------
+  // --- SPACING - strict 8px system ---------------------------------------
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -57,7 +57,7 @@
   --radius-card: 32px;
   --radius-pill: 999px;
 
-  // --- SHADOWS — layered, physically-motivated. Never a single soft blur. ----
+  // --- SHADOWS - layered, physically-motivated. Never a single soft blur. ----
   // Ambient shadow cast by a raised surface onto the page.
   --shadow-soft:
     0 1px 2px rgba(0, 0, 0, 0.4),
@@ -133,7 +133,7 @@
   --z-overlay: 200;
 
   // --- OPACITY -----------------------------------------------------------
-  --opacity-caustics: 0.12; // animated caustic veins — subtle but perceptible
+  --opacity-caustics: 0.12; // animated caustic veins - subtle but perceptible
   --opacity-disabled: 0.4;
   --opacity-grain: 0.05;
 }

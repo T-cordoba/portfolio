@@ -4,7 +4,7 @@ import { DestroyRef, Injectable, inject } from '@angular/core';
 const FADE_START = 0.55;
 /** Viewport fraction at which it reaches its dimmest state. */
 const FADE_END = 0.06;
-/** Never fade fully out — a blank gap reads as a rendering fault, not depth. */
+/** Never fade fully out - a blank gap reads as a rendering fault, not depth. */
 const MIN_OPACITY = 0.15;
 /** How far the element drifts up at full fade, in pixels. */
 const DRIFT = 18;

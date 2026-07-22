@@ -40,7 +40,7 @@ export class Hero {
   protected readonly taglines = computed(() => this.copy().hero.taglines);
   /** Currently visible slice of the active tagline. */
   protected readonly typed = signal('');
-  /** True only while characters are being added — pauses the caret blink. */
+  /** True only while characters are being added - pauses the caret blink. */
   protected readonly isTyping = signal(false);
   /** Rendered invisibly in flow, to reserve the tagline's box. */
   protected readonly longestTagline = computed(() =>

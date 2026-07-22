@@ -4,7 +4,7 @@ export type TechGroupId = 'languages' | 'frameworks' | 'tools';
 export interface Technology {
   /** Brand icon key registered in the brand icon registry. */
   readonly icon: string;
-  /** Product name — a proper noun, so it is the same in every locale. */
+  /** Product name - a proper noun, so it is the same in every locale. */
   readonly name: string;
 }
 
