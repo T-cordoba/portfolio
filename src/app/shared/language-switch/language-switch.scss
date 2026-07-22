@@ -10,6 +10,7 @@
 
 .switch__option {
   @include bare-button;
+  position: relative; // containing block for the accent rim overlay
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -39,4 +40,28 @@
 .switch__option.is-active {
   @include polymer-surface(var(--radius-pill));
   color: var(--color-text-primary);
+}
+
+// The same breathing accent rim the navbar's active link carries — the one cue
+// that marks a live control in an otherwise monochrome interface, and what
+// makes the switch read as operable rather than as a static label.
+//
+// On an overlay, not the segment: `polymer-surface` above owns the segment's
+// box-shadow, and animating that property on the element itself would replace
+// the bevel and ambient shadow with the rim, flattening the key into the track.
+.switch__option.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: accent-rim-breathe var(--duration-breathe) var(--ease-standard) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch__option.is-active::after {
+    animation: none;
+    // Hold the rim at the midpoint of the pulse, so the cue survives without motion.
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
 }
