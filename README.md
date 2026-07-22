@@ -21,14 +21,14 @@ npm run build      # production build → dist/app/browser
 - **Materials** — every surface is premium polymer: soft matte body, top
   highlight, bottom bevel, layered ambient + inset shadows. No glass, no blur,
   no flat/neumorphic/material styling.
-- **Colour** — mostly monochromatic warm-dark palette; the cyan accent is used
-  sparingly (see `src/styles/_tokens.scss`).
+- **Colour** — mostly monochromatic dark slate/teal palette; the rose accent
+  (`#d45488`) is used sparingly (see `src/styles/_tokens.scss`).
 - **Typography** — Geist (sans) + JetBrains Mono, self-hosted via Fontsource.
 - **Motion** — subtle and physical: 200ms hover, 120ms press, 500ms section
   reveals, 900ms hero entrance. All motion respects `prefers-reduced-motion`.
 - **Background** — a procedural caustics field generated in a WebGL fragment
-  shader (Worley cellular noise + FBM UV distortion), composited with `screen`
-  blending at ~2.8% opacity. No videos, GIFs or sprites.
+  shader (iterative domain warping), composited with `screen` blending at 12%
+  opacity (`--opacity-caustics`). No videos, GIFs or sprites.
 
 ## Architecture
 
