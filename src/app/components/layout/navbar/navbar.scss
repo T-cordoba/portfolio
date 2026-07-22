@@ -1,0 +1,430 @@
+@use 'mixins' as *;
+
+.navbar {
+  // Fixed (not sticky) so it does not occupy flow space — otherwise it would
+  // push the hero down and break its vertical centering in the viewport.
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-navbar);
+  padding: var(--space-2) var(--content-gutter);
+
+  @include below('mobile') {
+    padding-inline: var(--space-3);
+  }
+}
+
+// The floating polymer pill. Laid out as a 3-track grid:
+//   [ brandmark ] [ spacer ] [ links ]
+// Expanding between compact and full is a genuine motion: the spacer track
+// grows 0fr -> 1fr (pushing the links across), the bar's max-width grows, and
+// the brandmark scales in — all interpolated, not faded.
+.navbar__bar {
+  @include polymer-surface(var(--radius-pill));
+  display: grid;
+  grid-template-columns: var(--nav-brandmark-width, 210px) 1fr auto;
+  align-items: center;
+  width: 100%;
+  // Aligns with a section's *content box* (the container minus its gutters), so
+  // the bar is never visually wider than the projects beneath it.
+  max-width: var(--nav-max-width);
+  margin-inline: auto;
+  padding: 10px var(--space-2);
+
+  transition:
+    grid-template-columns var(--duration-section) var(--ease-out),
+    max-width var(--duration-section) var(--ease-out);
+}
+
+// Compact pill: brandmark + spacer tracks collapse, bar hugs the links width.
+.navbar__bar.is-compact {
+  grid-template-columns: 0px 0fr auto;
+  max-width: var(--nav-compact-width, 620px);
+}
+
+.navbar__spacer {
+  // Purely a grid spacer; the growing 1fr track is what drives the expansion.
+  min-width: 0;
+}
+
+// --- Brand monogram ----------------------------------------------------------
+.brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow: hidden; // clip the badge + text as the track collapses to 0
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  transform-origin: left center;
+  transition:
+    opacity var(--duration-section) var(--ease-out),
+    transform var(--duration-section) var(--ease-out);
+  @include focus-visible-ring(4px);
+}
+
+// Name (emphasised) with the role as a subtitle beneath it.
+.brandmark__meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  // Never shrink, so the brandmark's measured intrinsic width is the true
+  // content width (badge + name/role) and the text is not clipped.
+  flex: none;
+  line-height: 1.2;
+}
+
+.brandmark__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.brandmark__role {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.navbar__bar.is-compact .brandmark {
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+.brandmark__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  @include polymer-well(var(--radius-sm));
+
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+// --- Links -------------------------------------------------------------------
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: end;
+  min-width: 0;
+}
+
+.menu {
+  position: relative; // containing block for the sliding indicator
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.menu__link {
+  position: relative;
+  z-index: 1; // above the indicator sliding beneath it
+  display: inline-flex;
+  align-items: center;
+  padding: 10px var(--space-2);
+  border-radius: var(--radius-sm);
+
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap; // never wrap, so the compact pill hugs a stable width
+  color: var(--color-text-secondary);
+  transition: color var(--duration-hover) var(--ease-standard);
+
+  @include focus-visible-ring(2px);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.menu__link.is-active {
+  color: var(--color-text-primary);
+}
+
+// --- Sliding active indicator ------------------------------------------------
+// One shared background for the whole menu: changing section translates and
+// resizes it onto the next link, so the highlight physically travels instead of
+// vanishing here and reappearing there.
+.menu__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--indicator-w, 0);
+  height: var(--indicator-h, 0);
+  transform: translate3d(var(--indicator-x, 0), var(--indicator-y, 0), 0);
+  pointer-events: none;
+  opacity: 0;
+
+  @include polymer-well(var(--radius-sm));
+  // Breathing neon rim in the accent colour — replaces the static dot the
+  // active link used to carry in its ::after.
+  animation: indicator-breathe 3.2s var(--ease-standard) infinite;
+
+  transition:
+    transform var(--duration-indicator) var(--ease-settle),
+    width var(--duration-indicator) var(--ease-settle),
+    height var(--duration-indicator) var(--ease-settle),
+    opacity var(--duration-hover) var(--ease-standard);
+}
+
+// Shown only once measured, so it never slides in from the list's origin.
+.menu__indicator.is-ready {
+  opacity: 1;
+}
+
+@keyframes indicator-breathe {
+  0%,
+  100% {
+    box-shadow:
+      var(--shadow-inset-well),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
+      0 0 5px color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+  50% {
+    box-shadow:
+      var(--shadow-inset-well),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 78%, transparent),
+      0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+}
+
+// --- GitHub icon button ------------------------------------------------------
+.navbar__github {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-md);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  @include polymer-surface(var(--radius-sm));
+  @include physical-press;
+
+  @include focus-visible-ring(3px);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+// --- Mobile toggle -----------------------------------------------------------
+.navbar__toggle {
+  @include bare-button;
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-lg);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  @include polymer-surface(var(--radius-sm));
+  @include physical-press;
+
+  @include focus-visible-ring(3px);
+}
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE — on small screens the grid expansion is replaced by a different
+// one, on the same hero-visibility boundary:
+//
+//  - **Compact** (hero on screen): the bar has no body at all. The badge and the
+//    hamburger are left floating in their corners, each on its own surface.
+//  - **Expanded**: the polymer bar materialises around them and the brandmark's
+//    name + role wipe open, matching what desktop shows.
+// -----------------------------------------------------------------------------
+@include below('tablet') {
+  .navbar__toggle {
+    display: grid;
+  }
+
+  .navbar__bar,
+  .navbar__bar.is-compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    grid-template-columns: none;
+    max-width: var(--nav-max-width);
+    // The body itself lives on the pseudo-element below.
+    background: none;
+    box-shadow: none;
+    transition: padding var(--duration-section) var(--ease-out);
+  }
+
+  // The polymer body is moved onto a pseudo-element so it can genuinely
+  // dissolve: a gradient cannot be transitioned, and neither can a box-shadow
+  // list that changes length. Fading and retracting an overlay sidesteps both.
+  .navbar__bar::before {
+    @include polymer-surface(var(--radius-pill));
+    content: '';
+    // MUST follow the mixin, which sets `position: relative`.
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform-origin: top center;
+    transition:
+      opacity var(--duration-section) var(--ease-out),
+      transform var(--duration-section) var(--ease-settle);
+  }
+
+  // Compact: the body is gone and the padding collapses, so the two controls
+  // sit right on the page gutters.
+  .navbar__bar.is-compact {
+    padding-inline: 0;
+  }
+
+  .navbar__bar.is-compact::before {
+    opacity: 0;
+    transform: scale(0.8, 0.55);
+  }
+
+  // Opening the menu materialises the bar even over the hero — a panel hanging
+  // off two floating controls reads as a rendering fault.
+  .navbar__bar.is-compact.is-menu-open {
+    padding-inline: var(--space-2);
+  }
+
+  .navbar__bar.is-compact.is-menu-open::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .navbar__spacer {
+    display: none;
+  }
+
+  // The badge is on screen in both states here (it is what floats in the
+  // corner), so it never fades out the way it does on desktop.
+  .brandmark,
+  .navbar__bar.is-compact .brandmark {
+    opacity: 1;
+    transform: none;
+    overflow: visible;
+    pointer-events: auto;
+  }
+
+  // Name + role wipe open from the badge as the bar takes shape. `max-width`
+  // (not `width`) keeps the track interpolable while the text stays intrinsic.
+  .brandmark__meta {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 320px;
+    overflow: hidden;
+    transition:
+      max-width var(--duration-section) var(--ease-out),
+      opacity var(--duration-section) var(--ease-out),
+      transform var(--duration-section) var(--ease-settle);
+  }
+
+  // Narrow phones truncate rather than push the hamburger off the bar.
+  .brandmark__name,
+  .brandmark__role {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar__bar.is-compact:not(.is-menu-open) .brandmark__meta {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  // Out of flow, and pinned to the bar's own edges so the panel can never
+  // stretch the bar or spill past the page gutters.
+  .navbar__links {
+    @include polymer-surface(var(--radius-card));
+    // MUST come after the mixin: `polymer-surface` sets `position: relative`,
+    // and when it won, the panel stayed in flow and stretched the bar to half
+    // the screen height.
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    left: 0;
+    width: auto;
+    // `justify-self` also aligns *absolutely positioned* boxes: inherited from
+    // the desktop layout, `end` made the panel shrink-wrap its links and hug
+    // the right edge instead of spanning `left: 0`/`right: 0`.
+    justify-self: stretch;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: var(--space-2);
+
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-hover) var(--ease-out),
+      transform var(--duration-hover) var(--ease-out);
+  }
+
+  .navbar__links.is-open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  // Fill the stacked row, so both the label and the active well are centred
+  // instead of hugging the left edge of the panel.
+  .menu__link {
+    width: 100%;
+    justify-content: center;
+    padding: var(--space-2);
+  }
+
+  // Stacked, the highlight has nowhere meaningful to travel, so the active link
+  // simply carries the well (and the same breathing rim) itself.
+  .menu__indicator {
+    display: none;
+  }
+
+  .menu__link.is-active {
+    @include polymer-well(var(--radius-sm));
+    animation: indicator-breathe 3.2s var(--ease-standard) infinite;
+  }
+
+  .navbar__github {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__bar,
+  .navbar__bar::before,
+  .brandmark,
+  .brandmark__meta,
+  .menu__indicator {
+    transition: none;
+  }
+
+  .menu__indicator,
+  .menu__link.is-active {
+    animation: none;
+  }
+
+  .menu__indicator {
+    box-shadow:
+      var(--shadow-inset-well),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+}

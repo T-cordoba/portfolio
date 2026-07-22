@@ -1,0 +1,74 @@
+<nav class="navbar" aria-label="Primary">
+  <div class="navbar__bar" [class.is-compact]="isCompact()" [class.is-menu-open]="isMenuOpen()">
+    <a
+      #brandmark
+      class="brandmark"
+      href="#home"
+      [attr.aria-label]="personal.name + ' — back to top'"
+      [attr.tabindex]="brandmarkHidden() ? -1 : null"
+      [attr.aria-hidden]="brandmarkHidden() ? 'true' : null"
+      (click)="closeMenu()"
+    >
+      <span class="brandmark__badge" aria-hidden="true">{{ initials }}</span>
+      <span class="brandmark__meta" aria-hidden="true">
+        <span class="brandmark__name">{{ personal.name }}</span>
+        <span class="brandmark__role">{{ personal.role }}</span>
+      </span>
+    </a>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="primary-menu"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <app-ui-icon [name]="isMenuOpen() ? 'close' : 'menu'" />
+    </button>
+
+    <span class="navbar__spacer" aria-hidden="true"></span>
+
+    <div class="navbar__links" id="primary-menu" #links [class.is-open]="isMenuOpen()">
+      <ul class="menu" role="list" #menu>
+        <!-- Shared active background: it travels to the next link rather than
+             re-painting in place. Sized/positioned from the measured link. -->
+        <li
+          class="menu__indicator"
+          [class.is-ready]="indicator() !== null"
+          [style.--indicator-x.px]="indicator()?.x"
+          [style.--indicator-y.px]="indicator()?.y"
+          [style.--indicator-w.px]="indicator()?.width"
+          [style.--indicator-h.px]="indicator()?.height"
+          aria-hidden="true"
+        ></li>
+
+        @for (item of items; track item.sectionId) {
+          <li>
+            <a
+              #menuLink
+              class="menu__link"
+              [href]="'#' + item.sectionId"
+              [class.is-active]="activeSection() === item.sectionId"
+              [attr.aria-current]="activeSection() === item.sectionId ? 'true' : null"
+              (click)="closeMenu()"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <a
+        class="navbar__github"
+        [href]="github.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="github.label"
+        (click)="closeMenu()"
+      >
+        <app-brand-icon [name]="github.icon" />
+      </a>
+    </div>
+  </div>
+</nav>
