@@ -1,0 +1,76 @@
+<section id="home" class="hero" aria-labelledby="hero-name">
+  <div class="hero__inner">
+    <!-- Row 1. Sits directly above the copy, but is not part of what gets
+         optically centred — the text block is. -->
+    <div class="hero__lead">
+      <!-- Until a CV is published `RESUME.url` is empty and the button explains
+           itself in a toast; filling the URL in makes it a real download. -->
+      @if (resume.url) {
+        <app-button
+          class="hero__cv anim"
+          variant="neutral"
+          [href]="resume.url"
+          [ariaLabel]="resume.label"
+        >
+          <app-ui-icon name="download" />
+          {{ resume.label }}
+        </app-button>
+      } @else {
+        <app-button
+          class="hero__cv anim"
+          variant="neutral"
+          [ariaLabel]="resume.label"
+          (action)="downloadResume()"
+        >
+          <app-ui-icon name="download" />
+          {{ resume.label }}
+        </app-button>
+      }
+    </div>
+
+    <!-- Row 2. The optical centre of the viewport. -->
+    <div class="hero__copy">
+      <h1 id="hero-name" class="hero__name anim">{{ personal.name }}</h1>
+
+      <p class="hero__role anim">{{ personal.role }}</p>
+
+      <p class="hero__tagline anim">
+        <!-- Reserves the box of the longest phrase so typing never reflows. -->
+        <span class="hero__tagline-ghost" aria-hidden="true">{{ longestTagline }}</span>
+        <!-- The caret lives *inside* the text flow, so it follows the last
+             character onto a second line instead of floating beside the block. -->
+        <span class="hero__tagline-live" aria-hidden="true">
+          <span class="hero__tagline-text"
+            >{{ typed() }}<span class="hero__caret" [class.is-idle]="!isTyping()"></span
+          ></span>
+        </span>
+        <span class="visually-hidden">{{ personal.tagline }}</span>
+      </p>
+    </div>
+
+    <!-- Row 3. Mirrors row 1, keeping the copy dead-centre. -->
+    <div class="hero__actions anim">
+      <app-button [href]="github.url" variant="neutral" size="lg" [ariaLabel]="'GitHub profile'">
+        <app-brand-icon [name]="github.icon" [colored]="false" />
+        {{ github.label }}
+      </app-button>
+
+      <app-button [href]="linkedin.url" variant="neutral" size="lg" [ariaLabel]="'LinkedIn profile'">
+        <app-brand-icon [name]="linkedin.icon" [colored]="false" />
+        {{ linkedin.label }}
+      </app-button>
+    </div>
+  </div>
+
+  <button
+    class="hero__scroll-hint anim"
+    type="button"
+    aria-label="Scroll to the next section"
+    (click)="scrollToNext()"
+  >
+    <span class="hero__scroll-label">See more</span>
+    <span class="hero__scroll-arrow" aria-hidden="true">
+      <app-ui-icon name="arrow-down" />
+    </span>
+  </button>
+</section>

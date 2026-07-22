@@ -1,0 +1,277 @@
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  // `svh` is the viewport with the mobile browser bars *shown* — the smallest
+  // it ever gets, and crucially a value that does not change while scrolling.
+  // `dvh` tracked the bars live, so every time the URL bar hid or reappeared
+  // the hero resized, shoving the rest of the page and reading as a scroll
+  // jump. `svh` never clips the hero either; it just leaves a little slack
+  // underneath once the bars retract. `vh` is the fallback for older engines.
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  @include content-container;
+  // Symmetric padding keeps the content centered on the true viewport centre
+  // (the navbar is fixed and no longer consumes vertical space).
+  padding-block: var(--space-10);
+}
+
+// Everything is centred as one block: the CV button, the copy and the social
+// buttons read as a single unit sitting on the viewport's centre line.
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+}
+
+.hero__lead {
+  margin-bottom: var(--space-4);
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// --- Copy --------------------------------------------------------------------
+.hero__name {
+  font-size: var(--text-hero);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.hero__role {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-secondary);
+
+  @include below('mobile') {
+    font-size: var(--text-lg);
+  }
+}
+
+// --- Tagline (typed) ---------------------------------------------------------
+// The longest phrase is rendered invisibly, in flow, to reserve the box; the
+// live text is overlaid on top of it. Typing therefore never reflows the page
+// and the copy's centre line stays perfectly still.
+.hero__tagline {
+  position: relative;
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+.hero__tagline-ghost {
+  display: block;
+  visibility: hidden;
+}
+
+.hero__tagline-live {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// A single flex item holding the whole phrase: the text wraps normally inside
+// it and the caret, being inline, rides along to wherever the last character
+// ended up. (As a sibling flex item the caret sat beside the *block*, so it
+// stayed on the first line's centre as soon as the phrase wrapped.)
+.hero__tagline-text {
+  display: block;
+  text-align: center;
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+// Blink only while the writer is idle (holding, or between phrases); a caret
+// that blinks *during* typing reads as a rendering glitch.
+.hero__caret.is-idle {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// --- Actions -----------------------------------------------------------------
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+// --- Scroll hint -------------------------------------------------------------
+.hero__scroll-hint {
+  @include bare-button;
+  position: absolute;
+  bottom: var(--space-5);
+  // Centre symmetrically within the hero's padding box (left:50% + translate
+  // drifted off-centre against the asymmetric containing block).
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  // The arrow falls out of its box on every cycle; the extra bottom padding is
+  // the room it travels through, so it never lands on the label above it.
+  padding: var(--space-1) var(--space-2) 14px;
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-pressed) var(--ease-out);
+
+  @include focus-visible-ring(3px);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+  &:active {
+    transform: translateY(2px);
+  }
+
+  @include below('mobile') {
+    bottom: var(--space-3);
+    font-size: 0.625rem;
+  }
+
+  // The hint is an affordance, not content, so it yields whenever the hero is
+  // too short to hold it clear of the buttons. Both limits are measured, not
+  // guessed: at these sizes the action row reaches into the hint's band.
+  //  - short windows of any width (landscape phones, squat desktop windows);
+  //  - small phones, where the social buttons wrap onto two rows and the
+  //    hero already overflows — the cut-off content is its own affordance.
+  @media (max-height: 620px) {
+    display: none;
+  }
+
+  @media (max-width: 600px) and (max-height: 700px) {
+    display: none;
+  }
+}
+
+// The accent arrow inherits the cadence the scroll thumb used to have: it falls
+// away from the label and dissolves.
+.hero__scroll-arrow {
+  display: inline-flex;
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  animation: scroll-arrow 2s var(--ease-standard) infinite;
+}
+
+@keyframes scroll-arrow {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// ENTRANCE — a staggered rise that also resolves out of a slight blur and
+// scale, so the page assembles itself instead of simply fading in.
+// -----------------------------------------------------------------------------
+.anim {
+  opacity: 0;
+  animation: hero-rise var(--duration-entrance) var(--ease-settle) both;
+  will-change: opacity, transform, filter;
+}
+
+.hero__cv.anim {
+  animation-delay: 120ms;
+}
+.hero__name.anim {
+  animation-delay: 240ms;
+}
+.hero__role.anim {
+  animation-delay: 400ms;
+}
+.hero__tagline.anim {
+  animation-delay: 560ms;
+}
+.hero__actions.anim {
+  animation-delay: 700ms;
+}
+.hero__scroll-hint.anim {
+  animation-delay: 1200ms;
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+  .hero__caret,
+  .hero__scroll-arrow {
+    animation: none;
+  }
+  .hero__scroll-hint:active {
+    transform: none;
+  }
+}
