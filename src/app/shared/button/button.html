@@ -1,0 +1,31 @@
+@if (href(); as link) {
+  <a
+    class="button"
+    [class]="'button--' + variant() + ' button--' + size()"
+    [href]="link"
+    [attr.target]="target()"
+    [attr.rel]="rel()"
+    [attr.aria-label]="ariaLabel() ?? null"
+    [attr.aria-disabled]="disabled() ? true : null"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+} @else {
+  <button
+    class="button"
+    [class]="'button--' + variant() + ' button--' + size()"
+    [type]="type()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel() ?? null"
+    (click)="onActivate()"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+  </button>
+}
+
+<!-- Single projection target, shared by both host variants above. -->
+<ng-template #body>
+  <span class="button__bevel" aria-hidden="true"></span>
+  <span class="button__face" aria-hidden="true"></span>
+  <span class="button__content"><ng-content></ng-content></span>
+</ng-template>

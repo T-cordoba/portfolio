@@ -1,0 +1,43 @@
+<div class="monitor">
+  <div class="monitor__bezel">
+    <div class="chrome">
+      <div class="chrome__controls" aria-hidden="true">
+        <span class="dot dot--close"></span>
+        <span class="dot dot--min"></span>
+        <span class="dot dot--max"></span>
+      </div>
+      <div class="chrome__address">
+        <span class="chrome__lock" aria-hidden="true"></span>
+        <!-- When the project has a live demo the address bar is the real
+             thing and navigates there; otherwise it stays display-only. -->
+        @if (href(); as link) {
+          <a
+            class="chrome__url chrome__url--link"
+            [href]="link"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'Open ' + url() + ' in a new tab'"
+            >{{ url() }}</a
+          >
+        } @else {
+          <span class="chrome__url">{{ url() }}</span>
+        }
+      </div>
+      <div class="chrome__spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="screen">
+      <img
+        class="screen__image"
+        [src]="imageSrc()"
+        [alt]="imageAlt()"
+        width="1200"
+        height="760"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="screen__glare" aria-hidden="true"></span>
+    </div>
+  </div>
+  <span class="monitor__stand" aria-hidden="true"></span>
+</div>
