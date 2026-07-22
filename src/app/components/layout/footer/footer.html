@@ -1,0 +1,28 @@
+<footer id="site-footer" class="footer">
+  <div class="footer__inner">
+    <div class="footer__identity">
+      <p class="footer__name">{{ personal.name }}</p>
+      <p class="footer__role">{{ personal.role }}</p>
+    </div>
+
+    <ul class="footer__socials" role="list">
+      @for (social of socials; track social.label) {
+        <li>
+          <a
+            class="footer__social"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+          >
+            <app-brand-icon [name]="social.icon" />
+          </a>
+        </li>
+      }
+    </ul>
+
+    <p class="footer__colophon">
+      © {{ year }} · {{ personal.username }}
+    </p>
+  </div>
+</footer>

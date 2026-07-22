@@ -1,0 +1,16 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PERSONAL, SOCIAL_LINKS } from '../../../data/site-content';
+import { BrandIcon } from '../../../shared/icons/brand-icon';
+
+@Component({
+  selector: 'app-footer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BrandIcon],
+  templateUrl: './footer.html',
+  styleUrl: './footer.scss',
+})
+export class Footer {
+  protected readonly personal = PERSONAL;
+  protected readonly socials = [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin];
+  protected readonly year = new Date().getFullYear();
+}

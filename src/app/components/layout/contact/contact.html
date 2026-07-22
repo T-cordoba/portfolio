@@ -1,0 +1,46 @@
+<section id="contact" class="section contact" aria-labelledby="contact-title" appScrollFade>
+  <div class="contact__inner" appRevealOnScroll>
+    <app-section-title
+      class="contact__heading"
+      kicker="Contact"
+      index="03"
+      title="Let’s build something"
+      subtitle="Open to internships, freelance work and interesting collaborations."
+      titleId="contact-title"
+    />
+
+    <div class="contact__panel">
+      <div class="contact__row">
+        <div class="contact__field">
+          <span class="contact__label">LinkedIn</span>
+          <span class="contact__value">/in/tomas-córdoba</span>
+        </div>
+        <app-button
+          [href]="linkedin.url"
+          variant="neutral"
+          [ariaLabel]="'Open LinkedIn profile'"
+        >
+          <app-brand-icon [name]="linkedin.icon" />
+          Open Profile
+        </app-button>
+      </div>
+
+      <div class="contact__divider" role="presentation"></div>
+
+      <div class="contact__row">
+        <div class="contact__field">
+          <span class="contact__label">Email</span>
+          <span class="contact__value">{{ personal.email }}</span>
+        </div>
+        <app-button
+          variant="accent"
+          [ariaLabel]="'Copy email address to clipboard'"
+          (action)="copyEmail()"
+        >
+          <app-ui-icon name="copy" />
+          Copy Email
+        </app-button>
+      </div>
+    </div>
+  </div>
+</section>
