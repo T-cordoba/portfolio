@@ -47,7 +47,9 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "stylePreprocessorOptions": {
-              "includePaths": ["src/styles"]
+              "includePaths": [
+                "src/styles"
+              ]
             },
             "assets": [
               {
@@ -56,10 +58,7 @@
               }
             ],
             "styles": [
-              "@fontsource/geist-sans/400.css",
-              "@fontsource/geist-sans/500.css",
-              "@fontsource/geist-sans/600.css",
-              "@fontsource/geist-sans/700.css",
+              "@fontsource-variable/figtree/wght.css",
               "@fontsource/jetbrains-mono/400.css",
               "@fontsource/jetbrains-mono/500.css",
               "src/styles.scss"

@@ -23,9 +23,15 @@ npm start        # dev server (http://localhost:4200)
 npm run build    # production build -> dist/app/browser
 ```
 
-Dependencies are deliberately minimal: `@fontsource/geist-sans`,
+Dependencies are deliberately minimal: `@fontsource-variable/figtree`,
 `@fontsource/jetbrains-mono` (self-hosted fonts, registered in `angular.json`
 `styles`), and `simple-icons` (used only at build time, see Icons below).
+
+Figtree is the **variable** cut: one 20 kB file covers the whole 300-900 range,
+where four static weights cost 139 kB. Its family name is `Figtree Variable`,
+not `Figtree`. Changing `angular.json` needs `ng serve` restarted - the dev
+server only reads it at startup, and the page silently falls back to `system-ui`
+until then.
 
 ## Architecture
 
@@ -409,6 +415,6 @@ Semantic landmarks, ARIA labels, keyboard navigation, visible focus rings, skip
 link, AA contrast, and **every** animation gated on `prefers-reduced-motion`.
 
 Targets: Lighthouse Performance ≥95, Accessibility/Best Practices/SEO = 100.
-Keep the bundle lean (currently ~68 kB transferred), avoid layout shift (images
+Keep the bundle lean (currently ~75 kB transferred), avoid layout shift (images
 carry explicit `width`/`height`), and keep animations on GPU-friendly properties
 (`opacity`, `transform`).
