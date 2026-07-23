@@ -113,19 +113,12 @@
 }
 
 .brandmark__badge {
-  display: grid;
-  place-items: center;
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-sm);
-  @include polymer-well(var(--radius-sm));
-
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.04em;
-  color: var(--color-accent);
+  // The reset's `img { max-width: 100% }` collapses this to 0 while the
+  // brandmark track is closed, which is the state the width is measured in.
+  max-width: none;
 }
 
 // --- Links -------------------------------------------------------------------

@@ -41,7 +41,6 @@ export class Navbar {
   protected readonly items = NAVIGATION_ITEMS;
   protected readonly github = SOCIAL_LINKS.github;
   protected readonly personal = PERSONAL;
-  protected readonly initials = deriveInitials(PERSONAL.name);
   protected readonly copy = inject(LocaleService).copy;
 
   protected readonly activeSection = signal<SectionId>(NAVIGATION_ITEMS[0]);
@@ -194,11 +193,4 @@ export class Navbar {
     document.fonts?.ready.then(measure);
     this.destroyRef.onDestroy(() => window.removeEventListener('resize', measure));
   }
-}
-
-function deriveInitials(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  const first = parts.at(0)?.charAt(0) ?? '';
-  const last = parts.length > 1 ? (parts.at(-1)?.charAt(0) ?? '') : '';
-  return (first + last).toUpperCase();
 }

@@ -9,7 +9,13 @@
       [attr.aria-hidden]="brandmarkHidden() ? 'true' : null"
       (click)="closeMenu()"
     >
-      <span class="brandmark__badge" aria-hidden="true">{{ initials }}</span>
+      <img
+        class="brandmark__badge"
+        src="images/projects/T-small.png"
+        alt=""
+        width="40"
+        height="40"
+      />
       <span class="brandmark__meta" aria-hidden="true">
         <span class="brandmark__name">{{ personal.name }}</span>
         <span class="brandmark__role">{{ copy().role }}</span>
