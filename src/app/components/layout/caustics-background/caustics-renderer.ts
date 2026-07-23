@@ -97,7 +97,7 @@ export class CausticsRenderer {
   private strength = 0;
 
   constructor(
-    private readonly canvas: HTMLCanvasElement,
+    private readonly canvas: HTMLCanvasElement | OffscreenCanvas,
     private readonly config: CausticsConfig = CAUSTICS_CONFIG,
   ) {
     const gl = canvas.getContext('webgl', {
@@ -107,7 +107,7 @@ export class CausticsRenderer {
       stencil: false,
       powerPreference: 'low-power',
       preserveDrawingBuffer: false,
-    });
+    }) as WebGLRenderingContext | null;
 
     if (!gl) {
       throw new Error('WebGL is not supported.');
