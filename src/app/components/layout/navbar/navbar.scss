@@ -31,6 +31,14 @@
   transform: translateY(calc(100% + var(--space-1)));
 }
 
+// Past here `--nav-max-width` caps the bar before it reaches the switch's lane,
+// so there is nothing to dodge. Measured: they touch at ~1566px.
+@media (min-width: 1600px) {
+  .navbar__language.is-below {
+    transform: none;
+  }
+}
+
 .navbar__language.is-hidden {
   opacity: 0;
   transform: scale(0.8);
