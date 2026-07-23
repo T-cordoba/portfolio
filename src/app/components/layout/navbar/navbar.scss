@@ -116,8 +116,6 @@
   flex: none;
   width: 40px;
   height: 40px;
-  // The reset's `img { max-width: 100% }` collapses this to 0 while the
-  // brandmark track is closed, which is the state the width is measured in.
   max-width: none;
 }
 
