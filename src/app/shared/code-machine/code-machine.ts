@@ -40,6 +40,9 @@ const BOARD_LEFT = 152;
 const START = 1.0;
 const END = 0.05;
 
+// The pressed key is released this long after the scroll stops changing.
+const RELEASE_MS = 500;
+
 @Component({
   selector: 'app-code-machine',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +57,11 @@ export class CodeMachine {
   private readonly total = this.fullText.length;
 
   private readonly progress = signal(0);
+
+  // The key currently held down: the character's key while typing forward,
+  // 'backspace' while scrolling back, and null once the scroll rests.
+  protected readonly activeKey = signal<string | null>(null);
+  private idle: ReturnType<typeof setTimeout> | undefined;
 
   protected readonly keys = this.placeKeys();
 
@@ -75,13 +83,6 @@ export class CodeMachine {
     return out;
   });
 
-  protected readonly pressedKey = computed<string | null>(() => {
-    const limit = Math.round(this.progress() * this.total);
-    if (limit <= 0) return null;
-    const char = this.fullText[limit - 1];
-    return CHAR_TO_KEY.get(char.toLowerCase()) ?? null;
-  });
-
   constructor() {
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -100,7 +101,12 @@ export class CodeMachine {
       const start = window.innerHeight * START;
       const end = window.innerHeight * END;
       const value = (start - top) / (start - end);
-      this.progress.set(Math.min(Math.max(value, 0), 1));
+      const next = Math.min(Math.max(value, 0), 1);
+      const prev = this.progress();
+      if (next !== prev) {
+        this.progress.set(next);
+        this.press(next > prev);
+      }
     };
     const schedule = (): void => {
       if (frame) return;
@@ -115,7 +121,21 @@ export class CodeMachine {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);
+      clearTimeout(this.idle);
     });
+  }
+
+  // Light the key for the current edit, then arm the idle release.
+  private press(forward: boolean): void {
+    if (forward) {
+      const limit = Math.round(this.progress() * this.total);
+      const char = limit > 0 ? this.fullText[limit - 1] : '';
+      this.activeKey.set(char ? (CHAR_TO_KEY.get(char.toLowerCase()) ?? null) : null);
+    } else {
+      this.activeKey.set('backspace');
+    }
+    clearTimeout(this.idle);
+    this.idle = setTimeout(() => this.activeKey.set(null), RELEASE_MS);
   }
 
   private placeKeys(): readonly PlacedKey[] {

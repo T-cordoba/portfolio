@@ -38,7 +38,7 @@
       <rect class="deck" x="162" y="362" width="700" height="240" rx="12" />
 
       @for (key of keys; track key.id) {
-        <g class="key" [class.is-pressed]="pressedKey() === key.id">
+        <g class="key" [class.is-pressed]="activeKey() === key.id">
           <rect
             class="key__cap"
             [attr.x]="key.x"
