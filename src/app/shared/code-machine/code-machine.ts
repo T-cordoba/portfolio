@@ -1,0 +1,148 @@
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  CHAR_TO_KEY,
+  CODE_TOKENS,
+  CodeToken,
+  KEY_ROWS,
+} from './code-machine.data';
+
+interface PlacedKey {
+  readonly id: string;
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly cx: number; // label anchor, key centre
+  readonly cy: number;
+}
+
+// SVG user-space geometry. The keyboard is generated from KEY_ROWS; the monitor
+// is authored directly in the template. Screen rect: x=200 y=30 w=624 h=248.
+const PITCH = 46;
+const GAP = 6;
+const PAD = 18;
+const KEY_H = 40;
+const BOARD_TOP = 352;
+const BOARD_LEFT = 152;
+
+// Typing progress is mapped directly from the machine's own position: it starts
+// when the top edge reaches START of the viewport height and completes at END.
+const START = 1.0;
+const END = 0.05;
+
+@Component({
+  selector: 'app-code-machine',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './code-machine.html',
+  styleUrl: './code-machine.scss',
+})
+export class CodeMachine {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly fullText = CODE_TOKENS.map((token) => token.text).join('');
+  private readonly total = this.fullText.length;
+
+  private readonly progress = signal(0);
+
+  protected readonly keys = this.placeKeys();
+
+  protected readonly typed = computed<readonly CodeToken[]>(() => {
+    const limit = Math.round(this.progress() * this.total);
+    const out: CodeToken[] = [];
+    let count = 0;
+    for (const token of CODE_TOKENS) {
+      if (count >= limit) break;
+      const remaining = limit - count;
+      if (token.text.length <= remaining) {
+        out.push(token);
+        count += token.text.length;
+      } else {
+        out.push({ text: token.text.slice(0, remaining), kind: token.kind });
+        break;
+      }
+    }
+    return out;
+  });
+
+  protected readonly pressedKey = computed<string | null>(() => {
+    const limit = Math.round(this.progress() * this.total);
+    if (limit <= 0) return null;
+    const char = this.fullText[limit - 1];
+    return CHAR_TO_KEY.get(char.toLowerCase()) ?? null;
+  });
+
+  constructor() {
+    afterNextRender(() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.progress.set(1);
+        return;
+      }
+      this.bindScroll();
+    });
+  }
+
+  private bindScroll(): void {
+    let frame = 0;
+    const update = (): void => {
+      frame = 0;
+      const { top } = this.host.nativeElement.getBoundingClientRect();
+      const start = window.innerHeight * START;
+      const end = window.innerHeight * END;
+      const value = (start - top) / (start - end);
+      this.progress.set(Math.min(Math.max(value, 0), 1));
+    };
+    const schedule = (): void => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    schedule();
+
+    this.destroyRef.onDestroy(() => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    });
+  }
+
+  private placeKeys(): readonly PlacedKey[] {
+    const keys: PlacedKey[] = [];
+    const innerLeft = BOARD_LEFT + PAD;
+    const innerTop = BOARD_TOP + PAD;
+
+    KEY_ROWS.forEach((row, r) => {
+      let x = innerLeft;
+      const y = innerTop + r * PITCH;
+      for (const key of row) {
+        const units = key.w ?? 1;
+        const w = units * PITCH - GAP;
+        keys.push({
+          id: key.id,
+          label: key.label,
+          x,
+          y,
+          w,
+          h: KEY_H,
+          cx: x + w / 2,
+          cy: y + KEY_H / 2,
+        });
+        x += units * PITCH;
+      }
+    });
+
+    return keys;
+  }
+}

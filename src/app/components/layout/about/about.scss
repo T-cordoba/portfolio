@@ -9,15 +9,26 @@
   margin-bottom: var(--space-6);
 }
 
-.about__bio {
-  max-width: 760px;
+.about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
   margin-bottom: var(--space-10);
+}
+
+.about__bio {
   padding: var(--space-6);
   @include polymer-surface(var(--radius-card));
 
   &::before {
     @include specular-sheen;
   }
+}
+
+.about__machine {
+  display: block;
+  width: 100%;
 }
 
 .about__paragraph {
@@ -34,6 +45,13 @@
 
 .about__paragraph:first-child {
   color: var(--color-text-primary);
+}
+
+@include below('tablet') {
+  .about__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
 }
 
 @include below('mobile') {

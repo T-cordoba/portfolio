@@ -1,0 +1,65 @@
+<div class="machine" aria-hidden="true">
+  <svg class="machine__svg" viewBox="0 0 1024 620" role="presentation" focusable="false">
+    <defs>
+      <linearGradient id="cm-shell" x1="0" y1="0" x2="0" y2="1">
+        <stop class="cm-stop-raised" offset="0" />
+        <stop class="cm-stop-surface" offset="1" />
+      </linearGradient>
+      <linearGradient id="cm-cap" x1="0" y1="0" x2="0" y2="1">
+        <stop class="cm-stop-elevated" offset="0" />
+        <stop class="cm-stop-surface" offset="1" />
+      </linearGradient>
+      <linearGradient id="cm-face" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="rgba(255,255,255,0.16)" offset="0" />
+        <stop stop-color="rgba(255,255,255,0.03)" offset="0.16" />
+        <stop stop-color="rgba(0,0,0,0)" offset="0.52" />
+        <stop stop-color="rgba(0,0,0,0.28)" offset="1" />
+      </linearGradient>
+      <radialGradient id="cm-glare" cx="0.3" cy="0" r="1">
+        <stop class="cm-stop-glare" offset="0" />
+        <stop class="cm-stop-glare-out" offset="0.6" />
+      </radialGradient>
+    </defs>
+
+    <!-- Monitor -->
+    <polygon class="stand" points="482,296 542,296 554,332 470,332" />
+    <rect class="stand stand--foot" x="426" y="326" width="172" height="16" rx="8" />
+    <rect class="shell" x="175" y="8" width="674" height="300" rx="16" />
+    <rect class="shell__bevel" x="175" y="8" width="674" height="300" rx="16" />
+    <rect class="screen-well" x="200" y="30" width="624" height="248" rx="8" />
+    <rect class="screen-glare" x="200" y="30" width="624" height="248" rx="8" />
+
+    <!-- Keyboard -->
+    <rect class="shell" x="152" y="352" width="720" height="260" rx="18" />
+    <rect class="shell__bevel" x="152" y="352" width="720" height="260" rx="18" />
+    <rect class="deck" x="162" y="362" width="700" height="240" rx="12" />
+
+    @for (key of keys; track key.id) {
+      <g class="key" [class.is-pressed]="pressedKey() === key.id">
+        <rect
+          class="key__cap"
+          [attr.x]="key.x"
+          [attr.y]="key.y"
+          [attr.width]="key.w"
+          [attr.height]="key.h"
+          rx="6"
+        />
+        <rect
+          class="key__face"
+          [attr.x]="key.x"
+          [attr.y]="key.y"
+          [attr.width]="key.w"
+          [attr.height]="key.h"
+          rx="6"
+        />
+        @if (key.label) {
+          <text class="key__label" [attr.x]="key.cx" [attr.y]="key.cy">{{ key.label }}</text>
+        }
+      </g>
+    }
+  </svg>
+
+  <div class="screen">
+    <pre class="screen__code"><code>@for (token of typed(); track $index) {<span [class]="'screen__tok screen__tok--' + token.kind">{{ token.text }}</span>}</code><span class="screen__caret"></span></pre>
+  </div>
+</div>
