@@ -52,7 +52,6 @@
   height: 64px;
   font-size: 30px; // drives icon size (icon is 1em)
 
-  // Read by `.reveal`; the tiles land slower than a standard reveal.
   --duration-reveal: var(--duration-reveal-slow);
 }
 
@@ -84,7 +83,6 @@
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
 }
 
-// Floating caption revealed on hover - a small tactile flourish.
 .tile__label {
   position: absolute;
   bottom: calc(100% + var(--space-1));
@@ -94,7 +92,6 @@
   padding: 5px 10px;
   @include polymer-surface(var(--radius-xs));
   // `polymer-surface` sets `position: relative`; restore absolute placement so
-  // the caption floats above the tile instead of becoming a grid item.
   position: absolute;
 
   font-family: var(--font-mono);

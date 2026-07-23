@@ -2,15 +2,8 @@ import { ProjectCopy, ProjectId } from '../../models/project.model';
 import { SectionId } from '../../models/section.model';
 import { TechGroupId } from '../../models/tech-stack.model';
 
-/**
- * Every translatable string. Each locale file is annotated with this type, so a
- * key added here fails to compile until every language supplies it. Interpolated
- * strings are functions, so each locale controls its own word order.
- */
 export interface SiteCopy {
-  /** Endonym shown on the language switch (always in its own language). */
   readonly localeName: string;
-  /** Professional role, used in the hero, the brandmark and the footer. */
   readonly role: string;
 
   readonly meta: {
@@ -30,7 +23,6 @@ export interface SiteCopy {
   };
 
   readonly hero: {
-    /** Cycled by the typing animation; the first shows under reduced motion. */
     readonly taglines: readonly string[];
     readonly resumeLabel: string;
     readonly resumePending: string;
@@ -52,9 +44,7 @@ export interface SiteCopy {
     readonly subtitle: string;
     readonly repositoryLabel: string;
     readonly liveDemoLabel: string;
-    /** Shown in place of a repository link when the source cannot be shared. */
     readonly privateSourceLabel: string;
-    /** Address-bar stand-in for a project with no public site. */
     readonly privateSiteLabel: string;
     readonly previewAlt: (project: string) => string;
     readonly openInNewTab: (url: string) => string;

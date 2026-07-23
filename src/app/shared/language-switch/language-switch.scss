@@ -12,10 +12,6 @@
   @include polymer-well(var(--radius-pill));
 }
 
-// The raised body, shared by both segments: changing language translates it
-// onto the other one, so it travels the way the navbar's indicator does.
-// Its width is derived, not measured - every segment is the same two-letter
-// width, so the track's own geometry is enough.
 .switch__thumb {
   @include polymer-surface(var(--radius-pill));
   // MUST follow the mixin, which sets `position: relative`.
@@ -33,7 +29,6 @@
   transition: transform var(--duration-indicator) var(--ease-settle);
 }
 
-// The navbar's breathing rim, on an overlay so the thumb keeps its own shadows.
 .switch__thumb::after {
   content: '';
   position: absolute;
@@ -79,7 +74,6 @@
 
   .switch__thumb::after {
     animation: none;
-    // Hold the rim at the midpoint of the pulse.
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
   }
 }

@@ -1,6 +1,3 @@
-// Global entry: tokens, reset and the base page material.
-// Fonts are registered in angular.json `styles` (self-hosted via Fontsource).
-
 @use 'styles/tokens';
 @use 'styles/reset';
 @use 'styles/layout';
@@ -14,12 +11,9 @@ body {
   letter-spacing: var(--tracking-normal);
 
   background-color: var(--color-background);
-  // `clip`, not `hidden`: `hidden` makes <body> a scroll container.
   overflow-x: clip;
 }
 
-// The soft top-lit gradient. On a pseudo-element pinned to `lvh` rather than a
-// fixed background, which mobile browser bars would resize mid-scroll.
 body::before {
   content: '';
   position: fixed;
@@ -37,7 +31,6 @@ body::before {
   );
 }
 
-// Plastic grain, above the base colour and the caustics. Same stable height.
 body::after {
   content: '';
   position: fixed;
@@ -57,7 +50,6 @@ body::after {
   color: var(--color-background);
 }
 
-// Global safety net; components still gate their own animation logic too.
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

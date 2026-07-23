@@ -31,7 +31,6 @@
 
     <div class="navbar__links" id="primary-menu" #links [class.is-open]="isMenuOpen()">
       <ul class="menu" role="list" #menu>
-        <!-- Shared active background; sized and positioned from the active link. -->
         <li
           class="menu__indicator"
           [class.is-ready]="indicator() !== null"
@@ -71,8 +70,6 @@
     </div>
   </div>
 
-  <!-- Anchored to the nav, not the bar. Declared after the bar: the mobile
-       rules select it as a sibling. -->
   <div
     class="navbar__language"
     [class.is-below]="!isMobile() && !isCompact()"

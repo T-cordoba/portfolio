@@ -1,32 +1,17 @@
-/**
- * Every tunable for the caustics field. On-screen visibility is separate: the
- * `--opacity-caustics` token in `src/styles/_tokens.scss`.
- */
+// Useful ranges, since the numbers give no hint of where they stop looking right.
 export const CAUSTICS_CONFIG = {
-  /** Drift speed. Higher = faster. ~0.10-0.15 gives the slow 35-45s feel. */
-  speed: 0.20,
-  /** Pattern density / zoom. Higher = smaller, tighter cells. Try 1.4-3.0. */
-  scale: 1,
-  /** Ripple layers folded together. Higher = more detail, more GPU. 2-8. */
-  iterations: 4,
-  /** Base vein thickness/brightness. Smaller = thinner, crisper veins. */
-  intensity: 0.005,
-  /** Contrast exponent applied to the field. Try 1.2-1.8. */
-  contrast: 1.4,
-  /** Vein sharpness. Higher = thinner, brighter lines. Try 5-10. */
-  sharpness: 8.0,
-  /** Colour in the dim areas (deep ocean blue), as linear RGB 0-1. */
-  tintLow: [0.09, 0.32, 0.52] as const,
-  /** Colour at the bright vein peaks (interface accent cyan), RGB 0-1. */
+  speed: 0.2, // 0.10-0.15 reads as a slow 35-45s drift
+  scale: 1, // 1.4-3.0
+  iterations: 4, // 2-8; each one costs GPU
+  intensity: 0.005, // smaller = thinner veins
+  contrast: 1.4, // 1.2-1.8
+  sharpness: 8.0, // 5-10
+  tintLow: [0.09, 0.32, 0.52] as const, // linear RGB 0-1
   tintHigh: [0.29, 0.91, 0.89] as const,
-  /** Pointer light. Multiplies the veins only, so dim water stays dim. */
   mouseGlow: {
-    /** Peak extra brightness at the cursor. 0 disables the effect. */
-    strength: 2.2,
-    /** Falloff radius, in units of viewport height. Try 0.15-0.45. */
-    radius: 0.3,
-    /** Per-frame easing of the light towards the cursor (0-1). */
-    ease: 0.12,
+    strength: 2.2, // 0 disables
+    radius: 0.3, // 0.15-0.45, in viewport heights
+    ease: 0.12, // 0-1
   },
 };
 
@@ -62,7 +47,6 @@ uniform float u_mouseRadius;
 #define CAUSTIC_ITERATIONS ${Math.max(1, Math.round(config.iterations))}
 
 void main() {
-  // Aspect-corrected, tiled sampling space.
   vec2 uv = gl_FragCoord.xy / u_resolution.xy;
   uv.x *= u_resolution.x / u_resolution.y;
 
@@ -84,10 +68,8 @@ void main() {
   c /= float(CAUSTIC_ITERATIONS);
   c = 1.17 - pow(c, u_contrast);
 
-  // Sharpen into thin, bright veins.
   float veins = pow(abs(c), u_sharpness);
 
-  // Radial falloff multiplying the veins, so it never casts a halo.
   float distanceToMouse = length(uv - u_mouse) / max(u_mouseRadius, 0.001);
   float glow = exp(-distanceToMouse * distanceToMouse);
   veins *= 1.0 + u_mouseStrength * glow;
@@ -109,7 +91,6 @@ export class CausticsRenderer {
   private readonly mouseStrengthLocation: WebGLUniformLocation | null;
   private readonly renderScale = 0.5;
 
-  // Rendered values chase the targets each frame, so the light trails the cursor.
   private mouseTarget: [number, number] = [-1, -1];
   private mouse: [number, number] = [-1, -1];
   private strengthTarget = 0;
@@ -134,7 +115,6 @@ export class CausticsRenderer {
     this.gl = gl;
     this.program = this.buildProgram();
 
-    // Full-screen triangle strip quad.
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(
@@ -163,18 +143,15 @@ export class CausticsRenderer {
     this.mouseTarget = [x / cssHeight, 1 - y / cssHeight];
     this.strengthTarget = this.config.mouseGlow.strength;
 
-    // Start where the cursor already is, so there is no initial sweep.
     if (this.mouse[0] < 0) {
       this.mouse = [...this.mouseTarget];
     }
   }
 
-  /** Fade the pointer light out (cursor left the window, or coarse pointer). */
   clearPointer(): void {
     this.strengthTarget = 0;
   }
 
-  /** Resize the backing buffer to the CSS size, scaled down for efficiency. */
   resize(cssWidth: number, cssHeight: number, devicePixelRatio: number): void {
     const scale = Math.min(devicePixelRatio, 1.5) * this.renderScale;
     const width = Math.max(1, Math.floor(cssWidth * scale));
@@ -187,7 +164,6 @@ export class CausticsRenderer {
     }
   }
 
-  /** Draw a single frame for the given elapsed time (seconds). */
   render(timeSeconds: number): void {
     const gl = this.gl;
     this.easePointer();
@@ -199,7 +175,6 @@ export class CausticsRenderer {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  /** Moves the light a fraction of the way towards the cursor, once per frame. */
   private easePointer(): void {
     const { ease } = this.config.mouseGlow;
     this.mouse = [
@@ -214,7 +189,6 @@ export class CausticsRenderer {
     loseContext?.loseContext();
   }
 
-  /** The look parameters, uploaded once; they never change per frame. */
   private setStaticUniforms(): void {
     const gl = this.gl;
     const { config, program } = this;

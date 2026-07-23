@@ -7,7 +7,6 @@ import {
   input,
 } from '@angular/core';
 
-/** Adds `is-revealed` the first time the host scrolls into view. */
 @Directive({
   selector: '[appRevealOnScroll]',
   host: {
@@ -16,7 +15,6 @@ import {
   },
 })
 export class RevealOnScrollDirective {
-  /** Stagger delay in ms; the bare attribute means zero. */
   readonly revealDelay = input(0, {
     alias: 'appRevealOnScroll',
     transform: (value: number | string): number => {

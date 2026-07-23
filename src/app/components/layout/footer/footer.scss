@@ -6,8 +6,6 @@
 
 .footer__inner {
   @include content-container;
-  // 1fr | auto | 1fr keeps the socials truly centred regardless of the
-  // differing widths of the identity and colophon on either side.
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;

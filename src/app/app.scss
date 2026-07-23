@@ -8,9 +8,6 @@ main {
   display: block;
 }
 
-// Subtle black vignette at the top and bottom edges. Sits above the content but
-// below the navbar, and fades away as the corresponding end of the page comes
-// into view (driven by `is-hidden`, see `ViewportStateService`).
 .edge-fade {
   position: fixed;
   left: 0;
@@ -42,7 +39,6 @@ main {
   }
 }
 
-// Keyboard-only skip link: hidden until focused, then a physical accent chip.
 .skip-link {
   position: fixed;
   top: var(--space-2);

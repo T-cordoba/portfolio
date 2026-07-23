@@ -9,7 +9,6 @@ import { ScrollFadeDirective } from '../../../directives/scroll-fade.directive';
 import { LocaleService } from '../../../shared/locale.service';
 import { ToastService } from '../../../shared/toast/toast.service';
 
-/** Contact section; the email is copied to the clipboard rather than mailto'd. */
 @Component({
   selector: 'app-contact',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,7 +35,6 @@ export class Contact {
   protected copyEmail(): void {
     const email = this.personal.email;
 
-    // The legacy path must stay inside the click's user-gesture context.
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(email).then(
         () => this.onCopySuccess(),
@@ -60,7 +58,6 @@ export class Contact {
   }
 }
 
-/** Legacy clipboard copy via a hidden textarea and `execCommand`. */
 function legacyCopy(text: string): boolean {
   try {
     const textarea = document.createElement('textarea');

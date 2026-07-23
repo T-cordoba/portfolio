@@ -6,11 +6,8 @@ export interface Toast {
   readonly id: number;
   readonly message: string;
   readonly variant: ToastVariant;
-  /** Lifetime in ms; drives both the dismiss timer and the progress bar. */
   readonly timeout: number;
-  /** Bumped when an identical toast is re-triggered, to restart the progress bar. */
   readonly cycle: number;
-  /** True while the exit transition plays, just before removal. */
   readonly leaving: boolean;
 }
 
@@ -18,7 +15,6 @@ const DEFAULT_TIMEOUT = 2500;
 /** Must match the exit transition in `toast-host.scss`. */
 const EXIT_DURATION = 220;
 
-/** Toast queue on signals. A duplicate restarts the live toast instead of stacking. */
 @Injectable({ providedIn: 'root' })
 export class ToastService {
   readonly toasts = signal<readonly Toast[]>([]);
@@ -50,7 +46,6 @@ export class ToastService {
     this.scheduleDismiss(toast.id, timeout);
   }
 
-  /** Start the exit transition, then remove the toast from the queue. */
   dismiss(id: number): void {
     const toast = this.toasts().find((candidate) => candidate.id === id);
     if (!toast || toast.leaving) {

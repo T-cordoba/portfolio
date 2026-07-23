@@ -36,7 +36,6 @@ $breakpoints: (
     var(--bevel-bottom);
 }
 
-// A subtly recessed well carved into the material (used for insets/tracks).
 @mixin polymer-well($radius: var(--radius-md)) {
   border-radius: $radius;
   background:
@@ -44,8 +43,6 @@ $breakpoints: (
   box-shadow: var(--shadow-inset-well);
 }
 
-// Fine plastic grain / specular sheen overlay. Apply to a ::before/::after that
-// covers the element. Purely a material detail - has no layout impact.
 @mixin specular-sheen {
   content: '';
   position: absolute;
@@ -130,7 +127,6 @@ $breakpoints: (
   }
 }
 
-// Utility: strip default button chrome without losing accessibility.
 @mixin bare-button {
   appearance: none;
   border: 0;

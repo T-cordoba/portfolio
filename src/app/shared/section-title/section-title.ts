@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** Section heading with a monospaced accent kicker above the title. */
 @Component({
   selector: 'app-section-title',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,10 +21,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class SectionTitle {
   readonly kicker = input<string>();
-  /** Optional two-digit section index shown before the kicker (e.g. "01"). */
   readonly index = input<string>();
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
-  /** Optional id applied to the heading (useful for aria-labelledby). */
   readonly titleId = input<string>();
 }

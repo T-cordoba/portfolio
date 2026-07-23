@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { CausticsRenderer } from './caustics-renderer';
 
-/** Full-viewport procedural caustics, behind all content at a very low opacity. */
 @Component({
   selector: 'app-caustics-background',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,13 +36,11 @@ export class CausticsBackground {
     try {
       this.renderer = new CausticsRenderer(canvas);
     } catch {
-      // WebGL unavailable - leave the static polymer background in place.
       return;
     }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Cached, so the pointer handler never forces layout.
     let cssWidth = 0;
     let cssHeight = 0;
 
@@ -58,7 +55,6 @@ export class CausticsBackground {
 
     const resizeObserver = new ResizeObserver(() => {
       applySize();
-      // Re-render, so a resize never leaves a blank frame.
       if (prefersReducedMotion.matches) {
         this.renderer?.render(0);
       }
@@ -85,7 +81,6 @@ export class CausticsBackground {
     document.addEventListener('visibilitychange', onVisibilityChange);
     prefersReducedMotion.addEventListener('change', onMotionPreferenceChange);
 
-    // Mouse only: on touch there is no hover position to follow.
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     const onPointerMove = (event: PointerEvent) =>
       this.renderer?.setPointer(event.clientX, event.clientY, cssWidth, cssHeight);

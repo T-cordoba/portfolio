@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** A desktop-browser mockup: polymer bezel, chrome bar and a recessed screen. */
 @Component({
   selector: 'app-browser-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -9,10 +8,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class BrowserPreview {
   readonly url = input.required<string>();
-  /** Optional destination; when set, the address bar becomes a real link. */
   readonly href = input<string>();
   readonly imageSrc = input.required<string>();
   readonly imageAlt = input.required<string>();
-  /** Accessible label for the address bar when `href` makes it a real link. */
   readonly linkLabel = input<string>();
 }

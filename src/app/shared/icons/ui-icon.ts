@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** Names of the functional (stroke) UI icons this component can render. */
 export type UiIconName =
   | 'copy'
   | 'check'
@@ -14,7 +13,6 @@ export type UiIconName =
   | 'arrow-down'
   | 'lock';
 
-/** Functional line icons: Lucide-style, 24px grid, stroked with `currentColor`. */
 @Component({
   selector: 'app-ui-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -3,12 +3,10 @@
   top: 0;
   left: 0;
   right: 0;
-  // `lvh`, not `inset: 0`: mobile browser bars would resize the host mid-scroll.
   height: 100vh;
   height: 100lvh;
   z-index: var(--z-background);
   pointer-events: none;
-  // Faint reflected light added onto the dark surface beneath it.
   mix-blend-mode: screen;
   opacity: var(--opacity-caustics);
 }
@@ -21,7 +19,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   :host {
-    // Pull the static frame further back still.
     opacity: calc(var(--opacity-caustics) * 0.6);
   }
 }

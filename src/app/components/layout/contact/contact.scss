@@ -10,7 +10,6 @@
   display: block;
   margin-bottom: var(--space-6);
 
-  // Center the section title within this narrower, centered section.
   ::ng-deep .kicker {
     justify-content: center;
   }
@@ -19,7 +18,6 @@
   }
 }
 
-// Contact details on a single raised polymer console.
 .contact__panel {
   padding: var(--space-4) var(--space-6);
   text-align: left;
@@ -73,8 +71,6 @@
 }
 
 @include below('mobile') {
-  // Stacked, there is no second column to align against, so the panel reads as
-  // a centred card like the heading above it.
   .contact__panel {
     text-align: center;
   }

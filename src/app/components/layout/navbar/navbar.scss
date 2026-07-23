@@ -1,7 +1,6 @@
 @use 'mixins' as *;
 
 .navbar {
-  // Fixed, not sticky: sticky occupies flow space and pushes the hero down.
   position: fixed;
   top: 0;
   left: 0;
@@ -15,9 +14,6 @@
 }
 
 // --- Language switch ---------------------------------------------------------
-// Always on screen on desktop; mobile hides it off the hero, where the bar
-// would otherwise sit underneath it. Spans the nav's content box vertically, so
-// it aligns with the bar without hardcoding the bar's height.
 .navbar__language {
   position: absolute;
   top: var(--space-2);
@@ -31,10 +27,6 @@
     transform var(--duration-section) var(--ease-out);
 }
 
-// The expanded bar spans the whole content width, up to the same gutter the
-// switch sits on, and would cover its GitHub button. Drop the switch clear
-// instead of hiding it. `100%` is its own height, which is the bar's: both span
-// the nav's content box, so nothing hardcodes the bar's height.
 .navbar__language.is-below {
   transform: translateY(calc(100% + var(--space-1)));
 }
@@ -45,15 +37,12 @@
   pointer-events: none;
 }
 
-// The floating pill: a 3-track grid, [ brandmark ] [ spacer ] [ links ].
-// Compact -> expanded interpolates the tracks; it is not a fade.
 .navbar__bar {
   @include polymer-surface(var(--radius-pill));
   display: grid;
   grid-template-columns: var(--nav-brandmark-width, 210px) 1fr auto;
   align-items: center;
   width: 100%;
-  // The content container minus its gutters, so it lines up with the projects.
   max-width: var(--nav-max-width);
   margin-inline: auto;
   padding: 10px var(--space-2);
@@ -63,7 +52,6 @@
     max-width var(--duration-section) var(--ease-out);
 }
 
-// Compact pill: brandmark + spacer tracks collapse, bar hugs the links width.
 .navbar__bar.is-compact {
   grid-template-columns: 0px 0fr auto;
   max-width: var(--nav-compact-width, 620px);
@@ -193,12 +181,10 @@
     opacity var(--duration-hover) var(--ease-standard);
 }
 
-// Shown only once measured, so it never slides in from the list's origin.
 .menu__indicator.is-ready {
   opacity: 1;
 }
 
-// Breathing accent rim, on an overlay so the well keeps its own inset shadow.
 .menu__indicator::after {
   content: '';
   position: absolute;
@@ -246,21 +232,17 @@
 }
 
 // --- Responsive --------------------------------------------------------------
-// Compact here means no bar at all: the badge and hamburger float in their
-// corners, and the polymer body materialises around them when expanded.
 @include below('tablet') {
   .navbar__toggle {
     display: grid;
   }
 
-  // Centred between the two floating controls (badge left, hamburger right).
   .navbar__language {
     inset-inline: 0;
     margin-inline: auto;
     width: fit-content;
   }
 
-  // The expanded bar would sit underneath the switch.
   .navbar__bar.is-menu-open ~ .navbar__language {
     opacity: 0;
     pointer-events: none;
@@ -274,13 +256,11 @@
     gap: var(--space-2);
     grid-template-columns: none;
     max-width: var(--nav-max-width);
-    // The body itself lives on the pseudo-element below.
     background: none;
     box-shadow: none;
     transition: padding var(--duration-section) var(--ease-out);
   }
 
-  // On a pseudo-element so it can dissolve: gradients cannot be transitioned.
   .navbar__bar::before {
     @include polymer-surface(var(--radius-pill));
     content: '';
@@ -294,7 +274,6 @@
       transform var(--duration-section) var(--ease-settle);
   }
 
-  // The padding collapses, so the two controls sit on the page gutters.
   .navbar__bar.is-compact {
     padding-inline: 0;
   }
@@ -304,7 +283,6 @@
     transform: scale(0.8, 0.55);
   }
 
-  // Opening the menu materialises the bar even over the hero.
   .navbar__bar.is-compact.is-menu-open {
     padding-inline: var(--space-2);
   }
@@ -318,7 +296,6 @@
     display: none;
   }
 
-  // The badge floats in the corner in both states, so it never fades out here.
   .brandmark,
   .navbar__bar.is-compact .brandmark {
     opacity: 1;
@@ -327,7 +304,6 @@
     pointer-events: auto;
   }
 
-  // `max-width`, not `width`: interpolable while the text stays intrinsic.
   .brandmark__meta {
     display: flex;
     flex: 0 1 auto;
@@ -340,7 +316,6 @@
       transform var(--duration-section) var(--ease-settle);
   }
 
-  // Narrow phones truncate rather than push the hamburger off the bar.
   .brandmark__name,
   .brandmark__role {
     overflow: hidden;
@@ -353,7 +328,6 @@
     transform: translateX(-16px);
   }
 
-  // Pinned to the bar's edges, so the panel cannot stretch it.
   .navbar__links {
     @include polymer-surface(var(--radius-card));
     // MUST come after the mixin, which sets `position: relative`.
@@ -362,7 +336,6 @@
     right: 0;
     left: 0;
     width: auto;
-    // `justify-self` aligns absolute boxes too; reset the desktop `end`.
     justify-self: stretch;
     flex-direction: column;
     align-items: stretch;
@@ -390,14 +363,12 @@
     gap: var(--space-1);
   }
 
-  // Fill the stacked row, so the label and the well are centred.
   .menu__link {
     width: 100%;
     justify-content: center;
     padding: var(--space-2);
   }
 
-  // Stacked, the highlight has nowhere to travel; the link carries the well.
   .menu__indicator {
     display: none;
   }
@@ -429,7 +400,6 @@
     transition: none;
   }
 
-  // Hold the rim at the midpoint of the pulse.
   .menu__indicator::after,
   .menu__link.is-active::after {
     animation: none;

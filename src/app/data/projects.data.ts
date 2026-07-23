@@ -1,6 +1,5 @@
 import { Project } from '../models/project.model';
 
-/** The locale-independent half; titles and descriptions come from `i18n`, keyed by `id`. */
 export const PROJECTS: readonly Project[] = [
   {
     id: 'lymon',

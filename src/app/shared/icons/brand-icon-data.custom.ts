@@ -1,6 +1,5 @@
 import { BrandIconDefinition } from './brand-icon-data.generated';
 
-/** Glyphs simple-icons omits for trademark reasons. Same 24x24 viewBox convention. */
 export const CUSTOM_BRAND_ICON_DATA: Record<string, BrandIconDefinition> = {
   css3: {
     title: 'CSS3',

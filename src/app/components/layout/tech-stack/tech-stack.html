@@ -10,8 +10,6 @@
             [appRevealOnScroll]="groupIndex * 140 + i * 65"
             [attr.aria-label]="tech.name"
           >
-            <!-- The surface carries the hover; the tile itself carries the
-                 reveal. Sharing one element made the two fight over `transform`. -->
             <span class="tile__surface">
               <app-brand-icon class="tile__icon" [name]="tech.icon" [colored]="true" />
             </span>

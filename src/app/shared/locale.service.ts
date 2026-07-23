@@ -4,7 +4,6 @@ import { DEFAULT_LOCALE, isLocale, Locale } from '../models/locale.model';
 
 const STORAGE_KEY = 'portfolio-locale';
 
-/** The active language, and the copy that follows from it. */
 @Injectable({ providedIn: 'root' })
 export class LocaleService {
   private readonly current = signal<Locale>(detectLocale());
@@ -17,7 +16,6 @@ export class LocaleService {
       const locale = this.current();
       const { meta } = this.copy();
 
-      // The document is translated content too.
       document.documentElement.lang = locale;
       document.title = meta.title;
       document
@@ -33,7 +31,6 @@ export class LocaleService {
   }
 }
 
-/** A stored choice wins; otherwise the browser's ranked preferences decide. */
 function detectLocale(): Locale {
   const stored = read();
   if (isLocale(stored)) {
@@ -45,7 +42,6 @@ function detectLocale(): Locale {
     : [navigator.language];
 
   for (const tag of preferences) {
-    // Primary subtag only: `es-CO` and `es-419` both resolve to `es`.
     const base = tag.toLowerCase().split('-')[0];
     if (isLocale(base)) {
       return base;
@@ -68,6 +64,5 @@ function persist(locale: Locale): void {
   try {
     localStorage.setItem(STORAGE_KEY, locale);
   } catch {
-    // The preference simply will not survive the session.
   }
 }

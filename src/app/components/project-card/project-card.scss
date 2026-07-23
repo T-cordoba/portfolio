@@ -14,7 +14,6 @@
   }
 }
 
-// Mirrored layout: media on the right, body on the left.
 .project-card--reversed .project-card__media {
   order: 2;
 }
@@ -81,8 +80,6 @@
   margin-top: var(--space-5);
 }
 
-// Stands in for the repository button on work whose source cannot be shared.
-// Deliberately not a button: there is nothing to press.
 .project-card__private {
   --icon-size: 1em;
   --icon-optical-shift: -0.06em;
@@ -99,7 +96,6 @@
 }
 
 // -----------------------------------------------------------------------------
-// RESPONSIVE - collapse to a single column, media always on top.
 // -----------------------------------------------------------------------------
 @include below('tablet') {
   .project-card {

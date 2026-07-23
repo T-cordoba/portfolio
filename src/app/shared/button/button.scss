@@ -31,7 +31,6 @@
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  // Reset native <button> chrome so button/anchor variants look identical.
   appearance: none;
   border: 0;
 
@@ -53,8 +52,6 @@
   @include focus-visible-ring(3px);
 }
 
-// Convex body gloss: a bright top band fading to a shaded bottom, giving the
-// cap its rounded, top-lit plastic appearance.
 .button__face {
   position: absolute;
   inset: 0;
@@ -69,10 +66,6 @@
   );
 }
 
-// Specular reflection catching the top edge. Its intensity increases on hover
-// to read as "more light glancing off the surface". Driven by the element's
-// own `opacity` (which transitions) - never by a custom property (which does
-// not), so the hover change is a smooth fade, not a jump.
 .button__bevel {
   position: absolute;
   inset: 0;
@@ -94,20 +87,13 @@
   align-items: center;
   gap: var(--space-1);
 
-  // Projected icons are stamped with the *caller's* style scope, so a
-  // descendant selector here never matched them (they silently rendered at
-  // 1em). Custom properties inherit through projection, so the icon components
-  // read their size and optical offset from these instead.
   --icon-size: 1.2em;
-  // The line box sits below the cap-height band; lift the icon back onto it.
   --icon-optical-shift: -0.03em;
 }
 
 // --- Hover: lift slightly, brighten reflections, deepen the cast shadow ------
 .button:hover {
   transform: translateY(-1px);
-  // `filter` carries the body brightening: the gradient background itself
-  // cannot be transitioned, so animating light this way keeps hover smooth.
   filter: brightness(1.05);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.45),

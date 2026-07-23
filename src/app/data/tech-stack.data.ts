@@ -1,6 +1,5 @@
 import { TechnologyGroup } from '../models/tech-stack.model';
 
-/** Grouped technology stacks shown in the About section. Titles come from the copy. */
 export const TECH_STACK_GROUPS: readonly TechnologyGroup[] = [
   {
     id: 'languages',

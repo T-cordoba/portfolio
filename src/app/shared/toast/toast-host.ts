@@ -3,7 +3,6 @@ import { ToastService } from './toast.service';
 import { UiIcon } from '../icons/ui-icon';
 import { LocaleService } from '../locale.service';
 
-/** The live toast queue, bottom-right. Mounted once, at the app shell level. */
 @Component({
   selector: 'app-toast-host',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -19,7 +19,6 @@ import { LocaleService } from '../../../shared/locale.service';
 import { SectionId } from '../../../models/section.model';
 import { ViewportStateService } from '../../../shared/viewport-state.service';
 
-/** Geometry of the sliding active-link background, relative to the menu list. */
 interface IndicatorBox {
   readonly x: number;
   readonly y: number;
@@ -27,7 +26,6 @@ interface IndicatorBox {
   readonly height: number;
 }
 
-/** Fixed top bar; expands between a compact pill and the full-width shape. */
 @Component({
   selector: 'app-navbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,18 +46,14 @@ export class Navbar {
 
   protected readonly activeSection = signal<SectionId>(NAVIGATION_ITEMS[0]);
   protected readonly isMenuOpen = signal(false);
-  /** Width the compact pill needs to hug its content, in px. */
   protected readonly compactWidth = signal<number | null>(null);
-  /** Width of the expanded brandmark (badge + name/role), in px. */
   protected readonly brandmarkWidth = signal<number | null>(null);
-  /** `null` until first measured. */
   protected readonly indicator = signal<IndicatorBox | null>(null);
 
   private readonly viewportState = inject(ViewportStateService);
   protected readonly isCompact = this.viewportState.heroMostlyVisible;
   protected readonly isMobile = signal(false);
 
-  /** On mobile the badge stays on screen while compact, so it stays reachable. */
   protected readonly brandmarkHidden = computed(() => this.isCompact() && !this.isMobile());
 
   private readonly linksRef = viewChild<ElementRef<HTMLElement>>('links');
@@ -68,7 +62,6 @@ export class Navbar {
   private readonly menuLinks = viewChildren<ElementRef<HTMLElement>>('menuLink');
   private readonly destroyRef = inject(DestroyRef);
 
-  /** Bumped whenever something that can move the links has settled. */
   private readonly layoutVersion = signal(0);
 
   private remeasure?: () => void;
@@ -80,8 +73,6 @@ export class Navbar {
       this.placeIndicator();
     });
 
-    // Translated labels change width. Deferred a frame, so the new labels are
-    // in the DOM before anything is measured.
     effect(() => {
       this.copy();
       const measure = this.remeasure;
@@ -124,7 +115,6 @@ export class Navbar {
       return;
     }
 
-    // Only a trigger to re-evaluate; the entries themselves decide nothing.
     const observer = new IntersectionObserver(() => this.resolveActiveSection(sections), {
       rootMargin: '-45% 0px -45% 0px',
       threshold: 0,
@@ -134,7 +124,6 @@ export class Navbar {
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
-  /** The section nearest the viewport's midline, measured live. */
   private resolveActiveSection(sections: readonly HTMLElement[]): void {
     const midline = window.innerHeight / 2;
     let winner: HTMLElement | null = null;
@@ -142,7 +131,6 @@ export class Navbar {
 
     for (const section of sections) {
       const { top, bottom } = section.getBoundingClientRect();
-      // Zero while the section spans the midline; true for exactly one.
       const distance = top > midline ? top - midline : bottom < midline ? midline - bottom : 0;
 
       if (distance < shortest) {
@@ -156,7 +144,6 @@ export class Navbar {
     }
   }
 
-  /** Places the indicator using `offsetLeft/Top` - the list's own coordinate space. */
   private placeIndicator(): void {
     const menu = this.menuRef()?.nativeElement;
     const links = this.menuLinks();
@@ -178,7 +165,6 @@ export class Navbar {
     });
   }
 
-  /** Intrinsic widths driving the bar's animated tracks. `scrollWidth`, not layout width. */
   private measureWidths(): void {
     const BAR_HORIZONTAL_PADDING = 32; // 16px each side, matches the SCSS
 
@@ -210,7 +196,6 @@ export class Navbar {
   }
 }
 
-/** Two-letter monogram from the first and last name parts. */
 function deriveInitials(fullName: string): string {
   const parts = fullName.trim().split(/\s+/);
   const first = parts.at(0)?.charAt(0) ?? '';

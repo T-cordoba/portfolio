@@ -5,13 +5,10 @@ import { LocaleService } from '../locale.service';
 
 interface LanguageOption {
   readonly locale: Locale;
-  /** Two-letter code shown on the segment. */
   readonly code: string;
-  /** Endonym - always written in its own language. */
   readonly name: string;
 }
 
-/** Two-segment language selector; the active locale sits raised out of the track. */
 @Component({
   selector: 'app-language-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +50,6 @@ export class LanguageSwitch {
     name: SITE_COPY[locale].localeName,
   }));
 
-  /** Which segment the sliding thumb sits on. */
   protected readonly activeIndex = computed(() =>
     this.options.findIndex((option) => option.locale === this.locale()),
   );

@@ -15,12 +15,9 @@ import { UiIcon } from '../../../shared/icons/ui-icon';
 import { LocaleService } from '../../../shared/locale.service';
 import { ToastService } from '../../../shared/toast/toast.service';
 
-/** Typing cadence, in milliseconds. */
 const TYPE_STEP = 52;
 const DELETE_STEP = 26;
-/** How long a finished phrase holds before it is erased. */
 const HOLD = 1900;
-/** Beat between erasing a phrase and typing the next. */
 const GAP = 420;
 
 @Component({
@@ -38,11 +35,8 @@ export class Hero {
   protected readonly copy = inject(LocaleService).copy;
 
   protected readonly taglines = computed(() => this.copy().hero.taglines);
-  /** Currently visible slice of the active tagline. */
   protected readonly typed = signal('');
-  /** True only while characters are being added - pauses the caret blink. */
   protected readonly isTyping = signal(false);
-  /** Rendered invisibly in flow, to reserve the tagline's box. */
   protected readonly longestTagline = computed(() =>
     this.taglines().reduce((longest, phrase) =>
       phrase.length > longest.length ? phrase : longest,
@@ -57,7 +51,6 @@ export class Hero {
   private started = false;
 
   constructor() {
-    // Restart the loop when the language replaces the phrases.
     effect(() => {
       const taglines = this.taglines();
       this.phraseIndex = 0;
@@ -76,7 +69,6 @@ export class Hero {
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.started = true;
 
-      // Under reduced motion the first phrase simply stays put.
       if (this.reducedMotion) {
         return;
       }
@@ -95,7 +87,6 @@ export class Hero {
     });
   }
 
-  /** The CV is not published yet; explain rather than offer a dead download. */
   protected downloadResume(): void {
     this.toasts.show(this.copy().hero.resumePending);
   }

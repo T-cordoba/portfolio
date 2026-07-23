@@ -67,26 +67,28 @@ src/
 
 ### Comments
 
-**Comments help a reader locate themselves. They are not documentation.**
+**The default is no comment.** Write one only if its absence would cause someone
+to break the code. Everything else gets deleted on sight.
 
-Keep them short - a line, occasionally two. A file or section marker naming what
-a block *is*, a unit or coordinate space, a value that must stay in sync with
-somewhere else. Enough to navigate by, and nothing more.
+That leaves four kinds, and nothing else:
 
-Do **not** write:
+1. A constraint that breaks silently - `MUST come after the mixin, which sets
+   position: relative`, `declares no transition of its own, or it replaces the
+   reveal's`.
+2. A value that must stay in sync with somewhere else - the `tablet` breakpoint
+   duplicated in TS and SCSS, `EXIT_DURATION` and the exit transition.
+3. A unit, coordinate space, or useful range - `CSS px, origin bottom-left`,
+   `0.15-0.45, in viewport heights`.
+4. A `// --- Section ---` marker, to navigate a long file.
 
-- explanations of a bug, or why an earlier attempt failed
-- narration of a new implementation, or the alternatives not taken
-- doc comments restating the identifier (`/** Visible label. */` over `label: string`)
-- class docs that re-list the template
-- banners separating two lines of code, or commented-out code
+Never write: what the code already says, why an approach was chosen, what was
+tried before, how something reads or feels, a doc comment on a self-evident type
+or input, or a class doc that re-lists the template. **Design intent and
+rationale go in this file, not the source.** The gotchas below are that record.
 
-**Rationale lives in this file, not in the source.** The gotchas below are the
-record of what was tried and broke; that is the one place to write it down, and
-it is why the code itself does not need to. When a fix is subtle enough to be at
-risk of regressing, add it to that list - do not narrate it inline.
-
-If a comment is only needed because the code is unclear, rename the thing instead.
+Keep it to one line. If a comment is needed because the code is unclear, rename
+the thing instead. As a rough gauge, comments sit near **2%** of non-blank lines;
+if a file is drifting well past that, the extra ones are noise.
 
 ### Text
 

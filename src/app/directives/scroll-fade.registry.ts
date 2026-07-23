@@ -1,15 +1,10 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
 
-/** Viewport fraction at which a departing element starts to fade. */
 const FADE_START = 0.55;
-/** Viewport fraction at which it reaches its dimmest state. */
 const FADE_END = 0.06;
-/** Never fade fully out - a blank gap reads as a rendering fault, not depth. */
 const MIN_OPACITY = 0.15;
-/** How far the element drifts up at full fade, in pixels. */
 const DRIFT = 18;
 
-/** Drives every `ScrollFadeDirective` from one rAF-throttled scroll listener. */
 @Injectable({ providedIn: 'root' })
 export class ScrollFadeRegistry {
   private readonly elements = new Set<HTMLElement>();
@@ -78,7 +73,6 @@ export class ScrollFadeRegistry {
     const end = viewportHeight * FADE_END;
 
     for (const element of this.elements) {
-      // Tracks `bottom`, so it works for sections of any height.
       const { bottom } = element.getBoundingClientRect();
       const progress = clamp((start - bottom) / (start - end), 0, 1);
 

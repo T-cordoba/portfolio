@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { getBrandIcon } from './brand-icon-registry';
 
-/** A single brand glyph as inline SVG, sized through `--icon-size`. */
 @Component({
   selector: 'app-brand-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,11 +36,8 @@ import { getBrandIcon } from './brand-icon-registry';
   ],
 })
 export class BrandIcon {
-  /** Registry key of the brand icon to render. */
   readonly name = input.required<string>();
-  /** When true, paint with the official brand colour; otherwise currentColor. */
   readonly colored = input(false);
-  /** Decorative by default: hidden from assistive tech. */
   readonly decorative = input(true);
 
   protected readonly icon = computed(() => getBrandIcon(this.name()));
@@ -53,13 +49,11 @@ export class BrandIcon {
     if (!hex) {
       return 'currentColor';
     }
-    // Near-black marks would vanish on the dark polymer.
     return isDarkColor(hex) ? 'var(--color-text-primary)' : hex;
   });
   protected readonly ariaHidden = computed(() => this.decorative());
 }
 
-/** Perceived-luminance check for `#rrggbb` colours (Rec. 709 weights). */
 function isDarkColor(hex: string): boolean {
   const value = hex.replace('#', '');
   const r = parseInt(value.slice(0, 2), 16);

@@ -5,8 +5,6 @@
   width: 100%;
 }
 
-// Outer monitor: a thick polymer bezel with a soft top highlight and deep
-// ambient shadow, so it reads as a solid physical display.
 .monitor {
   position: relative;
 }
@@ -93,9 +91,6 @@
   }
 }
 
-// On very narrow phones the fixed address width plus the window controls
-// overflowed the bezel. Below the mobile breakpoint the bar gives up its
-// centring and simply takes the space that is left.
 @include below('mobile') {
   .chrome {
     grid-template-columns: auto minmax(0, 1fr);
@@ -130,7 +125,6 @@
   object-fit: cover;
 }
 
-// Faint diagonal screen glare - a functional display reflection, kept subtle.
 .screen__glare {
   position: absolute;
   inset: 0;
@@ -143,7 +137,6 @@
   );
 }
 
-// A short, weighty stand foot grounding the monitor.
 .monitor__stand {
   display: block;
   width: 22%;
