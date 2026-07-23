@@ -28,35 +28,39 @@
     <rect class="shell__bevel" x="175" y="8" width="674" height="300" rx="16" />
     <rect class="screen-well" x="200" y="30" width="624" height="248" rx="8" />
     <rect class="screen-glare" x="200" y="30" width="624" height="248" rx="8" />
+    <circle class="power-led" cx="822" cy="294" r="4" />
 
-    <!-- Keyboard -->
-    <rect class="shell" x="152" y="352" width="720" height="260" rx="18" />
-    <rect class="shell__bevel" x="152" y="352" width="720" height="260" rx="18" />
-    <rect class="deck" x="162" y="362" width="700" height="240" rx="12" />
+    <!-- Keyboard: scaled about its own centre (512,482) so any scale keeps it
+         centred under the monitor; the smaller scale also opens the gap. -->
+    <g class="keyboard" transform="translate(512 482) scale(0.7) translate(-512 -482)">
+      <rect class="shell" x="152" y="352" width="720" height="260" rx="18" />
+      <rect class="shell__bevel" x="152" y="352" width="720" height="260" rx="18" />
+      <rect class="deck" x="162" y="362" width="700" height="240" rx="12" />
 
-    @for (key of keys; track key.id) {
-      <g class="key" [class.is-pressed]="pressedKey() === key.id">
-        <rect
-          class="key__cap"
-          [attr.x]="key.x"
-          [attr.y]="key.y"
-          [attr.width]="key.w"
-          [attr.height]="key.h"
-          rx="6"
-        />
-        <rect
-          class="key__face"
-          [attr.x]="key.x"
-          [attr.y]="key.y"
-          [attr.width]="key.w"
-          [attr.height]="key.h"
-          rx="6"
-        />
-        @if (key.label) {
-          <text class="key__label" [attr.x]="key.cx" [attr.y]="key.cy">{{ key.label }}</text>
-        }
-      </g>
-    }
+      @for (key of keys; track key.id) {
+        <g class="key" [class.is-pressed]="pressedKey() === key.id">
+          <rect
+            class="key__cap"
+            [attr.x]="key.x"
+            [attr.y]="key.y"
+            [attr.width]="key.w"
+            [attr.height]="key.h"
+            rx="6"
+          />
+          <rect
+            class="key__face"
+            [attr.x]="key.x"
+            [attr.y]="key.y"
+            [attr.width]="key.w"
+            [attr.height]="key.h"
+            rx="6"
+          />
+          @if (key.label) {
+            <text class="key__label" [attr.x]="key.cx" [attr.y]="key.cy">{{ key.label }}</text>
+          }
+        </g>
+      }
+    </g>
   </svg>
 
   <div class="screen">

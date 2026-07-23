@@ -59,6 +59,12 @@
   pointer-events: none;
 }
 
+// Power-on LED in the monitor's bottom-right chin.
+.power-led {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
 // --- Keys ------------------------------------------------------------------
 // The recessed deck the caps sit in, so each cap reads as a raised button
 // against a darker socket, matching the Button component's material.
@@ -68,8 +74,10 @@
   stroke-width: 1.5;
 }
 
+// Short press transition (--duration-tap, not --duration-pressed) so the state
+// still animates but stays quick enough to read at fast scrub.
 .key {
-  transition: transform var(--duration-pressed) var(--ease-out);
+  transition: transform var(--duration-tap) var(--ease-out);
 
   // Cap body: same elevated -> surface gradient as `.button`, a bright top rim
   // and a dark seat below.
@@ -78,15 +86,15 @@
     stroke: var(--edge-highlight);
     stroke-width: 1;
     transition:
-      fill var(--duration-pressed) var(--ease-out),
-      filter var(--duration-pressed) var(--ease-out);
+      fill var(--duration-tap) var(--ease-out),
+      filter var(--duration-tap) var(--ease-out);
   }
 
   // Convex sheen: light at the top edge, dark at the foot (mirrors .button__face).
   .key__face {
     fill: url(#cm-face);
     pointer-events: none;
-    transition: opacity var(--duration-pressed) var(--ease-out);
+    transition: opacity var(--duration-tap) var(--ease-out);
   }
 
   .key__label {
@@ -96,7 +104,7 @@
     text-anchor: middle;
     dominant-baseline: central;
     pointer-events: none;
-    transition: fill var(--duration-pressed) var(--ease-out);
+    transition: fill var(--duration-tap) var(--ease-out);
   }
 }
 
