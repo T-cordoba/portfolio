@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tcordoba",
+  "compatibility_date": "2026-07-22",
+  "assets": {
+    // Angular's default output; `outputPath` is unset in angular.json.
+    "directory": "./dist/app/browser"
+  }
+}
