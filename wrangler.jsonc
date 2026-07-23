@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "tcordoba",
+  "name": "portfolio",
   "compatibility_date": "2026-07-22",
   "assets": {
     // Angular's default output; `outputPath` is unset in angular.json.
