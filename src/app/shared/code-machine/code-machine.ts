@@ -38,10 +38,21 @@ const BOARD_LEFT = 152;
 // Typing progress is mapped directly from the machine's own position: it starts
 // when the top edge reaches START of the viewport height and completes at END.
 const START = 1.0;
-const END = 0.05;
+const END = 0.2;
 
-// The pressed key is released this long after the scroll stops changing.
+// The pressed key is released this long after the queue drains and the scroll
+// stops changing.
 const RELEASE_MS = 500;
+
+// A coarse scroll (a wheel notch jumping several lines) advances the text by
+// many characters at once. The keys those characters skipped are replayed one
+// by one at this cadence, so every press between the old and new position shows
+// instead of only the last.
+const STEP_MS = 45;
+
+// A very fast, sustained scroll outruns that replay; rather than fall ever
+// further behind the text, the backlog is trimmed to the most recent this many.
+const MAX_QUEUE = 16;
 
 @Component({
   selector: 'app-code-machine',
@@ -62,6 +73,12 @@ export class CodeMachine {
   // 'backspace' while scrolling back, and null once the scroll rests.
   protected readonly activeKey = signal<string | null>(null);
   private idle: ReturnType<typeof setTimeout> | undefined;
+
+  // Replay of the keys a coarse scroll skipped: `queue` holds the pending key
+  // ids, `cursor` is the last character index already enqueued, `step` drains it.
+  private readonly queue: string[] = [];
+  private cursor = 0;
+  private step: ReturnType<typeof setInterval> | undefined;
 
   protected readonly keys = this.placeKeys();
 
@@ -122,18 +139,55 @@ export class CodeMachine {
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(frame);
       clearTimeout(this.idle);
+      clearInterval(this.step);
     });
   }
 
-  // Light the key for the current edit, then arm the idle release.
+  // Enqueue every key crossed since the last frame - forward, each new
+  // character's key; backward, one 'backspace' per removed character - then let
+  // the stepper replay them so a coarse jump still plays each press in turn.
   private press(forward: boolean): void {
+    const limit = Math.round(this.progress() * this.total);
     if (forward) {
-      const limit = Math.round(this.progress() * this.total);
-      const char = limit > 0 ? this.fullText[limit - 1] : '';
-      this.activeKey.set(char ? (CHAR_TO_KEY.get(char.toLowerCase()) ?? null) : null);
+      for (let i = this.cursor; i < limit; i++) {
+        const key = CHAR_TO_KEY.get(this.fullText[i].toLowerCase());
+        if (key) this.queue.push(key);
+      }
     } else {
-      this.activeKey.set('backspace');
+      for (let i = this.cursor; i > limit; i--) this.queue.push('backspace');
     }
+    this.cursor = limit;
+
+    if (this.queue.length > MAX_QUEUE) {
+      this.queue.splice(0, this.queue.length - MAX_QUEUE);
+    }
+    clearTimeout(this.idle);
+    this.drain();
+  }
+
+  // Flash the queued keys one at a time; when the queue empties, arm the idle
+  // release that clears the last key once the scroll has also rested.
+  private drain(): void {
+    if (this.step) return;
+    if (this.queue.length === 0) {
+      this.armRelease();
+      return;
+    }
+    const tick = (): void => {
+      const key = this.queue.shift();
+      if (key === undefined) {
+        clearInterval(this.step);
+        this.step = undefined;
+        this.armRelease();
+        return;
+      }
+      this.activeKey.set(key);
+    };
+    tick();
+    this.step = setInterval(tick, STEP_MS);
+  }
+
+  private armRelease(): void {
     clearTimeout(this.idle);
     this.idle = setTimeout(() => this.activeKey.set(null), RELEASE_MS);
   }

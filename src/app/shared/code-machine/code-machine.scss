@@ -74,27 +74,34 @@
   stroke-width: 1.5;
 }
 
-// Short press transition (--duration-tap, not --duration-pressed) so the state
-// still animates but stays quick enough to read at fast scrub.
+// Timing is asymmetric: press-in is a quick tap (`.is-pressed` overrides the
+// duration below), the light release is slow so each key's accent glow lingers
+// and fades over ~0.5s. Under a scroll several caps sit mid-fade at once - that
+// spread of fading glows is the trail across the board.
 .key {
-  transition: transform var(--duration-tap) var(--ease-out);
+  transition: transform var(--duration-hover) var(--ease-out);
 
   // Cap body: same elevated -> surface gradient as `.button`, a bright top rim
-  // and a dark seat below.
+  // and a dark seat below. The resting filter matches the lit layer stack (a
+  // no-op brightness + two zero glows) so the glow interpolates instead of
+  // snapping - see gotcha 12.
   .key__cap {
     fill: url(#cm-cap);
     stroke: var(--edge-highlight);
     stroke-width: 1;
+    filter:
+      brightness(1)
+      drop-shadow(0 0 0 transparent)
+      drop-shadow(0 0 0 transparent);
     transition:
-      fill var(--duration-tap) var(--ease-out),
-      filter var(--duration-tap) var(--ease-out);
+      stroke var(--duration-section) var(--ease-standard),
+      filter var(--duration-section) var(--ease-standard);
   }
 
   // Convex sheen: light at the top edge, dark at the foot (mirrors .button__face).
   .key__face {
     fill: url(#cm-face);
     pointer-events: none;
-    transition: opacity var(--duration-tap) var(--ease-out);
   }
 
   .key__label {
@@ -104,29 +111,29 @@
     text-anchor: middle;
     dominant-baseline: central;
     pointer-events: none;
-    transition: fill var(--duration-tap) var(--ease-out);
+    transition: fill var(--duration-section) var(--ease-standard);
   }
 }
 
-// Pressed: the cap sinks and darkens like the Button's :active state (it keeps
-// its own colour, not the accent), with a faint accent glow cast underneath.
+// Lit: the cap brightens and casts an accent glow radiating outward (backlight),
+// with an accent rim and label. The quick tap applies only going in; leaving
+// falls back to the slow release on `.key` above, which leaves the trail.
 .key.is-pressed {
-  transform: translateY(2px);
+  transform: translateY(1px);
+  transition-duration: var(--duration-tap);
 
   .key__cap {
-    fill: url(#cm-cap);
-    stroke: var(--edge-shadow);
+    stroke: var(--color-accent);
     filter:
-      brightness(0.72)
-      drop-shadow(0 3px 5px color-mix(in srgb, var(--color-accent) 55%, transparent));
-  }
-
-  .key__face {
-    opacity: 0.18;
+      brightness(1.2)
+      drop-shadow(0 0 4px color-mix(in srgb, var(--color-accent) 80%, transparent))
+      drop-shadow(0 0 12px color-mix(in srgb, var(--color-accent) 50%, transparent));
+    transition-duration: var(--duration-tap);
   }
 
   .key__label {
-    fill: var(--color-text-primary);
+    fill: var(--color-accent);
+    transition-duration: var(--duration-tap);
   }
 }
 
