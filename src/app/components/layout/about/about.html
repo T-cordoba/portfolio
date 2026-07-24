@@ -9,10 +9,14 @@
       titleId="about-title"
     />
 
-    <div class="about__bio" appRevealOnScroll>
-      @for (paragraph of copy().paragraphs; track $index) {
-        <p class="about__paragraph">{{ paragraph }}</p>
-      }
+    <div class="about__body">
+      <div class="about__bio" appRevealOnScroll>
+        @for (paragraph of copy().paragraphs; track $index) {
+          <p class="about__paragraph">{{ paragraph }}</p>
+        }
+      </div>
+
+      <app-code-machine class="about__machine" />
     </div>
 
     <div class="about__stack">

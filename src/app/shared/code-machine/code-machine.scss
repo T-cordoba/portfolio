@@ -1,0 +1,206 @@
+@use 'mixins' as *;
+
+.machine {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+
+.machine__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// --- Gradient stops (fills resolve through the token variables) ------------
+.cm-stop-raised {
+  stop-color: var(--color-surface-raised);
+}
+.cm-stop-elevated {
+  stop-color: var(--color-surface-elevated);
+}
+.cm-stop-surface {
+  stop-color: var(--color-surface);
+}
+.cm-stop-glare {
+  stop-color: rgba(255, 255, 255, 0.1);
+}
+.cm-stop-glare-out {
+  stop-color: rgba(255, 255, 255, 0);
+}
+
+// --- Shell (monitor bezel + keyboard slab) ---------------------------------
+.shell {
+  fill: url(#cm-shell);
+}
+
+.shell__bevel {
+  fill: none;
+  stroke: var(--edge-highlight);
+  stroke-width: 1;
+}
+
+.stand {
+  fill: var(--color-surface);
+}
+
+.stand--foot {
+  fill: var(--color-surface-elevated);
+}
+
+.screen-well {
+  fill: var(--color-background);
+  stroke: rgba(0, 0, 0, 0.5);
+  stroke-width: 1.5;
+}
+
+.screen-glare {
+  fill: url(#cm-glare);
+  pointer-events: none;
+}
+
+// Power-on LED in the monitor's bottom-right chin.
+.power-led {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
+// --- Keys ------------------------------------------------------------------
+// The recessed deck the caps sit in, so each cap reads as a raised button
+// against a darker socket, matching the Button component's material.
+.deck {
+  fill: var(--color-background);
+  stroke: rgba(0, 0, 0, 0.5);
+  stroke-width: 1.5;
+}
+
+// Short press transition (--duration-tap, not --duration-pressed) so the state
+// still animates but stays quick enough to read at fast scrub.
+.key {
+  transition: transform var(--duration-tap) var(--ease-out);
+
+  // Cap body: same elevated -> surface gradient as `.button`, a bright top rim
+  // and a dark seat below.
+  .key__cap {
+    fill: url(#cm-cap);
+    stroke: var(--edge-highlight);
+    stroke-width: 1;
+    transition:
+      fill var(--duration-tap) var(--ease-out),
+      filter var(--duration-tap) var(--ease-out);
+  }
+
+  // Convex sheen: light at the top edge, dark at the foot (mirrors .button__face).
+  .key__face {
+    fill: url(#cm-face);
+    pointer-events: none;
+    transition: opacity var(--duration-tap) var(--ease-out);
+  }
+
+  .key__label {
+    fill: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    transition: fill var(--duration-tap) var(--ease-out);
+  }
+}
+
+// Pressed: the cap sinks and darkens like the Button's :active state (it keeps
+// its own colour, not the accent), with a faint accent glow cast underneath.
+.key.is-pressed {
+  transform: translateY(2px);
+
+  .key__cap {
+    fill: url(#cm-cap);
+    stroke: var(--edge-shadow);
+    filter:
+      brightness(0.72)
+      drop-shadow(0 3px 5px color-mix(in srgb, var(--color-accent) 55%, transparent));
+  }
+
+  .key__face {
+    opacity: 0.18;
+  }
+
+  .key__label {
+    fill: var(--color-text-primary);
+  }
+}
+
+// --- Screen: the code typed onto the glass ---------------------------------
+// Percentages track the screen rect (x=200 y=30 w=624 h=248) inside the
+// 1024x620 viewBox, so the overlay stays aligned as the SVG scales.
+.screen {
+  position: absolute;
+  left: 19.53%;
+  top: 4.84%;
+  width: 60.94%;
+  height: 40%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2cqw 2cqw;
+  border-radius: 6px;
+}
+
+.screen__code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2.6cqw;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-text-secondary);
+  white-space: pre;
+  text-align: left;
+}
+
+.screen__tok--keyword {
+  color: var(--color-accent);
+}
+.screen__tok--fn {
+  color: var(--color-text-primary);
+}
+.screen__tok--string {
+  color: var(--color-success);
+}
+.screen__tok--tag {
+  color: var(--color-accent);
+}
+.screen__tok--attr {
+  color: var(--color-text-muted);
+}
+.screen__tok--num {
+  color: var(--color-success);
+}
+
+.screen__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  translate: 0 0.18em;
+  background: var(--color-accent);
+  animation: cm-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key,
+  .key .key__cap,
+  .key .key__label {
+    transition: none;
+  }
+
+  .screen__caret {
+    animation: none;
+  }
+}
